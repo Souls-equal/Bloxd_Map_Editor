@@ -20,6 +20,18 @@ const T = {
         drop: 'Drop .schem / .schematic / .litematic here',
         dims: 'Dimensions', blocks: 'blocks', chunks: 'chunks',
         single_file: '1 .bloxdschem file', parts_zip: 'part(s) → ZIP (Bloxd 160-chunk limit)',
+        export_single: 'One .bloxdschem file',
+        export_split: 'Split for Bloxd',
+        export_single_note: 'Everything in one file, even above 160 chunks. For reuse in another tool; Bloxd may reject it.',
+        export_split_note: 'One file if ≤160 chunks; otherwise a ZIP of parts named _x…_z…, to load in game at the same Y.',
+        export_choose: 'Choose the output format',
+        export_summary: '{chunks} chunks · {blocks} blocks',
+        export_parts: '{n} part(s) → ZIP',
+        export_oversize: '⚠ {n} chunks: above the Bloxd limit (~160 per file).',
+        export_impossible: '⚠ Y is too tall to split (more than 160 chunks along Y).',
+        export_single_small: '≤160 chunks: both options produce a single .bloxdschem.',
+        export_ok: 'OK', export_cancel: 'Cancel', export_go: 'Download', file: 'file', units: 'files',
+        err_huge: 'Too large: {n} chunks',
         unmapped: 'block type(s) without Bloxd equivalent → Dirt', adjust: 'Adjust mappings',
         map_title: 'Block mappings',
         map_note: 'These Minecraft blocks have no Bloxd equivalent and were replaced with Dirt. Choose a Bloxd block for each (the choice is remembered), then re-convert.',
@@ -34,7 +46,7 @@ const T = {
         sg_title: 'Minecraft → Bloxd',
         sg_1: 'Drop a .schem (Sponge), a .schematic (MCEdit) or a .litematic (Litematica).',
         sg_2: 'Blocks with no Bloxd equivalent become Dirt — change them in Mappings.',
-        sg_3: 'Download a .bloxdschem. Above 160 chunks you get a .zip: Schem Placer re-merges the parts.',
+        sg_3: 'Download a .bloxdschem, or split it for Bloxd (ZIP above 160 chunks). Choose the format at export.',
         sg_note: 'This is not a terrain editor. To sculpt, open Terrain Editor next and import the .bloxdschem.',
         sg_btn: 'Choose a Minecraft file',
     },
@@ -43,6 +55,18 @@ const T = {
         drop: 'Déposez votre .schem / .schematic / .litematic ici',
         dims: 'Dimensions', blocks: 'blocs', chunks: 'chunks',
         single_file: '1 fichier .bloxdschem', parts_zip: 'partie(s) → ZIP (limite de 160 chunks Bloxd)',
+        export_single: 'Un seul .bloxdschem',
+        export_split: 'Découpé pour Bloxd',
+        export_single_note: 'Tout dans un fichier, même au-delà de 160 chunks. Pour réutiliser dans un autre outil ; Bloxd peut le refuser.',
+        export_split_note: 'Un fichier si ≤160 chunks ; sinon un ZIP de parties nommées _x…_z…, à charger en jeu au même Y.',
+        export_choose: 'Choisir le format de sortie',
+        export_summary: '{chunks} chunks · {blocks} blocs',
+        export_parts: '{n} partie(s) → ZIP',
+        export_oversize: '⚠ {n} chunks : au-delà de la limite Bloxd (~160 par fichier).',
+        export_impossible: '⚠ La hauteur est trop grande pour un découpage (plus de 160 chunks en Y).',
+        export_single_small: '≤160 chunks : les deux options donnent un seul .bloxdschem.',
+        export_ok: 'OK', export_cancel: 'Annuler', export_go: 'Télécharger', file: 'fichier', units: 'fichiers',
+        err_huge: 'Trop volumineux : {n} chunks',
         unmapped: 'type(s) de bloc sans équivalent Bloxd → Dirt', adjust: 'Ajuster les correspondances',
         map_title: 'Correspondances de blocs',
         map_note: 'Ces blocs Minecraft n\'ont pas d\'équivalent Bloxd et ont été remplacés par de la Dirt. Choisissez un bloc Bloxd pour chacun (le choix est mémorisé), puis re-convertissez.',
@@ -57,7 +81,7 @@ const T = {
         sg_title: 'Minecraft → Bloxd',
         sg_1: 'Dépose un .schem (Sponge), un .schematic (MCEdit) ou un .litematic (Litematica).',
         sg_2: 'Les blocs sans équivalent deviennent de la Dirt — tu peux les changer dans Correspondances.',
-        sg_3: 'Télécharge un .bloxdschem. Au-delà de 160 chunks, tu reçois un .zip : Schem Placer recolle les parties.',
+        sg_3: 'Télécharge un .bloxdschem, ou découpe-le pour Bloxd (ZIP au-delà de 160 chunks). Le format se choisit à l\'export.',
         sg_note: 'Ce n’est pas un éditeur de terrain. Pour sculpter, ouvre ensuite Terrain Editor et importe le .bloxdschem.',
         sg_btn: 'Choisir un fichier Minecraft',
     },
@@ -66,6 +90,18 @@ const T = {
         drop: '.schem / .schematic / .litematic をドロップ',
         dims: 'サイズ', blocks: 'ブロック', chunks: 'チャンク',
         single_file: '.bloxdschem 1ファイル', parts_zip: '分割 → ZIP（Bloxdの160チャンク制限）',
+        export_single: '.bloxdschem 1ファイル',
+        export_split: 'Bloxd用に分割',
+        export_single_note: '160チャンクを超えても1ファイルにまとめます。別ツールでの再利用用；Bloxdが拒否する場合があります。',
+        export_split_note: '160チャンク以下なら1ファイル、それ以上なら _x…_z… 名のZIPに分割。ゲーム内では同じYで読み込みます。',
+        export_choose: '出力形式を選択',
+        export_summary: '{chunks}チャンク · {blocks}ブロック',
+        export_parts: '{n}パート → ZIP',
+        export_oversize: '⚠ {n}チャンク：Bloxdの上限（1ファイル約160）を超えています。',
+        export_impossible: '⚠ 高さ方向が大きすぎて分割できません（Yが160チャンク超）。',
+        export_single_small: '160チャンク以下では、どちらも1ファイルになります。',
+        export_ok: 'OK', export_cancel: 'キャンセル', export_go: 'ダウンロード', file: 'ファイル', units: 'ファイル',
+        err_huge: '大きすぎます：{n}チャンク',
         unmapped: '対応するBloxdブロックがないタイプ → Dirt', adjust: '対応を調整',
         map_title: 'ブロック対応',
         map_note: 'これらのMinecraftブロックにはBloxdでの対応がなくDirtに置き換えられました。それぞれBloxdブロックを選択（保存されます）して再変換してください。',
@@ -80,7 +116,7 @@ const T = {
         sg_title: 'Minecraft → Bloxd',
         sg_1: '.schem（Sponge）/ .schematic（MCEdit）/ .litematic（Litematica）をドロップ。',
         sg_2: '対応のないブロックは Dirt になります。「ブロック対応」で変更できます。',
-        sg_3: '.bloxdschem をダウンロード。160チャンク超は ZIP。Schem Placer がパーツを再結合します。',
+        sg_3: '.bloxdschem をダウンロード、または Bloxd 用に分割（160チャンク超は ZIP）。形式はエクスポート時に選択。',
         sg_note: '地形エディタではありません。削るなら Terrain Editor で .bloxdschem をインポート。',
         sg_btn: 'Minecraftファイルを選ぶ',
     },
@@ -89,6 +125,18 @@ const T = {
         drop: '.schem / .schematic / .litematic 파일을 드롭',
         dims: '크기', blocks: '블록', chunks: '청크',
         single_file: '.bloxdschem 1개 파일', parts_zip: '분할 → ZIP (Bloxd 160청크 제한)',
+        export_single: '.bloxdschem 1개 파일',
+        export_split: 'Bloxd용으로 분할',
+        export_single_note: '160청크를 넘어도 하나의 파일로 묶습니다. 다른 도구에서 재사용할 때 사용하며, Bloxd가 거부할 수 있습니다.',
+        export_split_note: '160청크 이하이면 1개 파일, 그 이상이면 _x…_z… 이름의 ZIP으로 분할합니다. 게임에서는 같은 Y에서 불러오세요.',
+        export_choose: '출력 형식 선택',
+        export_summary: '{chunks}청크 · {blocks}블록',
+        export_parts: '{n}개 파트 → ZIP',
+        export_oversize: '⚠ {n}청크: Bloxd 제한(파일당 약 160)을 초과합니다.',
+        export_impossible: '⚠ 높이가 너무 커서 분할할 수 없습니다(Y가 160청크 초과).',
+        export_single_small: '160청크 이하에서는 두 옵션 모두 단일 파일입니다.',
+        export_ok: 'OK', export_cancel: '취소', export_go: '다운로드', file: '파일', units: '파일',
+        err_huge: '너무 큼: {n}청크',
         unmapped: 'Bloxd 대응 블록 없는 유형 → Dirt', adjust: '매핑 조정',
         map_title: '블록 매핑',
         map_note: '이 마인크래프트 블록들은 Bloxd 대응이 없어 Dirt로 대체되었습니다. 각각 Bloxd 블록을 선택(저장됨)한 뒤 다시 변환하세요.',
@@ -103,7 +151,7 @@ const T = {
         sg_title: 'Minecraft → Bloxd',
         sg_1: '.schem(Sponge) / .schematic(MCEdit) / .litematic(Litematica)을 드롭하세요.',
         sg_2: '대응 없는 블록은 Dirt가 됩니다. «블록 매핑»에서 바꿀 수 있습니다.',
-        sg_3: '.bloxdschem을 받습니다. 160청크를 넘으면 ZIP. Schem Placer가 파트를 다시 합칩니다.',
+        sg_3: '.bloxdschem을 받거나 Bloxd용으로 분할합니다(160청크 초과는 ZIP). 형식은 내보내기 때 선택합니다.',
         sg_note: '지형 에디터가 아닙니다. 깎으려면 Terrain Editor에서 .bloxdschem을 가져오세요.',
         sg_btn: '마인크래프트 파일 선택',
     },
@@ -112,6 +160,18 @@ const T = {
         drop: 'วางไฟล์ .schem / .schematic / .litematic ที่นี่',
         dims: 'ขนาด', blocks: 'บล็อก', chunks: 'ชังก์',
         single_file: 'ไฟล์ .bloxdschem 1 ไฟล์', parts_zip: 'ส่วน → ZIP (จำกัด 160 ชังก์ต่อไฟล์)',
+        export_single: '.bloxdschem ไฟล์เดียว',
+        export_split: 'แยกสำหรับ Bloxd',
+        export_single_note: 'รวมทั้งหมดในไฟล์เดียว แม้เกิน 160 ชังก์ เหมาะใช้นำไปใช้ในเครื่องมืออื่น; Bloxd อาจปฏิเสธไฟล์',
+        export_split_note: 'ไฟล์เดียวถ้า ≤160 ชังก์; มิฉะนั้นจะแยกเป็น ZIP ชิ้นส่วน _x…_z… โหลดในเกมที่ Y เดิม',
+        export_choose: 'เลือกรูปแบบการส่งออก',
+        export_summary: '{chunks} ชังก์ · {blocks} บล็อก',
+        export_parts: '{n} ส่วน → ZIP',
+        export_oversize: '⚠ {n} ชังก์: เกินขีดจำกัด Bloxd (ประมาณ 160 ต่อไฟล์)',
+        export_impossible: '⚠ สูงเกินกว่าจะแยกได้ (Y เกิน 160 ชังก์)',
+        export_single_small: 'เมื่อ ≤160 ชังก์ ทั้งสองทางจะได้ไฟล์เดียว',
+        export_ok: 'OK', export_cancel: 'ยกเลิก', export_go: 'ดาวน์โหลด', file: 'ไฟล์', units: 'ไฟล์',
+        err_huge: 'ใหญ่เกิน: {n} ชังก์',
         unmapped: 'ชนิดบล็อกที่ไม่มีตัวเทียบใน Bloxd → Dirt', adjust: 'ปรับการจับคู่',
         map_title: 'การจับคู่บล็อก',
         map_note: 'บล็อก Minecraft เหล่านี้ไม่มีตัวเทียบใน Bloxd จึงถูกแทนด้วย Dirt เลือกบล็อก Bloxd สำหรับแต่ละอัน (จะจดจำไว้) แล้วแปลงใหม่',
@@ -126,7 +186,7 @@ const T = {
         sg_title: 'Minecraft → Bloxd',
         sg_1: 'วางไฟล์ .schem (Sponge) / .schematic (MCEdit) / .litematic (Litematica)',
         sg_2: 'บล็อกที่ไม่มีตัวเทียบกลายเป็น Dirt — เปลี่ยนได้ที่การจับคู่บล็อก',
-        sg_3: 'ดาวน์โหลด .bloxdschem เกิน 160 ชังก์จะได้ ZIP Schem Placer รวมชิ้นส่วนกลับ',
+        sg_3: 'ดาวน์โหลด .bloxdschem หรือแยกสำหรับ Bloxd (ZIP เมื่อเกิน 160 ชังก์) เลือกรูปแบบตอนส่งออก',
         sg_note: 'นี่ไม่ใช่เครื่องมือปั้นภูมิประเทศ ถ้าจะปั้น เปิด Terrain Editor แล้วนำเข้า .bloxdschem',
         sg_btn: 'เลือกไฟล์ Minecraft',
     },
@@ -339,13 +399,10 @@ async function convertFile(file) {
         const result = await BloxdSchemConverter.convertBytes(buf, base, { userMap: USER_MAP });
         // garde-fou taille (comme Schem Placer : > 100 000 chunks refusé)
         const nCX = Math.ceil(result.width / 32), nCY = Math.ceil(result.height / 32), nCZ = Math.ceil(result.length / 32);
-        if (nCX * nCY * nCZ > 100000) throw new Error(fmt(t('err_toobig'), { n: nCX * nCY * nCZ }));
-        // Y/Z trop grands pour être découpés : erreur claire
-        if (nCY * nCZ > 160) throw new Error(fmt(t('err_toobig'), { n: nCX * nCY * nCZ }));
-        const parts = BloxdSchemConverter.buildOutputs(result);
+        if (nCX * nCY * nCZ > 100000) throw new Error(fmt(t('err_huge'), { n: nCX * nCY * nCZ }));
         // enlève des "unknown" ceux qui ont un mapping utilisateur
         for (const k in result.unknown) if (USER_MAP[k]) delete result.unknown[k];
-        RESULTS.push({ name: base, displayName: file.name, file, result, parts });
+        RESULTS.push({ name: base, displayName: file.name, file, result });
         selected = RESULTS.length - 1;
         showPreview(result);
     } catch (e) {
@@ -385,14 +442,24 @@ function renderPanel() {
                 <div class="file-meta" style="color:var(--danger)">✗ ${esc(r.message)}</div></div>`;
             return;
         }
-        const res = r.result, parts = r.parts;
-        const nChunks = Math.ceil(res.width / 32) * Math.ceil(res.height / 32) * Math.ceil(res.length / 32);
+        const res = r.result;
+        const nCX = Math.ceil(res.width / 32), nCY = Math.ceil(res.height / 32), nCZ = Math.ceil(res.length / 32);
+        const nChunks = nCX * nCY * nCZ;
         const nUnknown = Object.keys(res.unknown).length;
         const active = i === selected ? ' style="outline:1px solid var(--accent)"' : '';
+        let partsLine;
+        if (nChunks <= 160) {
+            partsLine = '📄 ' + t('single_file');
+        } else if (nCY > 160) {
+            partsLine = '⚠ ' + t('export_impossible');
+        } else {
+            const nParts = BloxdSchemConverter.partitionGridChunks(res.grid.chunks, nCX, nCY, nCZ, 160);
+            partsLine = nParts && nParts.length > 1 ? '📦 <b>' + nParts.length + '</b> ' + t('export_parts') : '📄 ' + t('single_file');
+        }
         html += `<div class="file-block" data-sel="${i}" style="cursor:pointer"${active}>
             <div class="file-name">📁 ${esc(r.displayName || r.name)}<span class="badge ok">${res.format}</span></div>
             <div class="file-meta"><b>${t('dims')}:</b> ${res.width} × ${res.height} × ${res.length} · 🧱 <b>${res.totalBlocks.toLocaleString()}</b> ${t('blocks')} · ${nChunks} ${t('chunks')}</div>
-            <div class="file-meta">${parts.length === 1 ? '📄 ' + t('single_file') : '📦 <b>' + parts.length + '</b> ' + t('parts_zip')}</div>`;
+            <div class="file-meta">${partsLine}</div>`;
         if (nUnknown > 0) {
             html += `<div class="warn-line">⚠ <b>${nUnknown}</b> ${t('unmapped')} — <a data-adjust="1">${t('adjust')}</a></div>`;
         }
@@ -415,7 +482,7 @@ function renderPanel() {
     const hasOutput = RESULTS.some(r => !r.error);
     $('btn-download').disabled = !hasOutput;
     const dlCount = RESULTS.filter(r => !r.error).length;
-    $('lbl-download').textContent = t('download') + (dlCount > 1 || (RESULTS[0] && RESULTS[0].parts && RESULTS[0].parts.length > 1) ? ' (ZIP)' : '');
+    $('lbl-download').textContent = t('download') + (dlCount > 1 ? ' (ZIP)' : '');
 }
 
 function consoleWarn(msg) {
@@ -438,11 +505,72 @@ function downloadBlob(blob, name) {
     setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-async function downloadAll() {
+function chunksOf(res) {
+    return Math.ceil(res.width / 32) * Math.ceil(res.height / 32) * Math.ceil(res.length / 32);
+}
+
+// Nombre de parties que produirait le découpage optimal (null si impossible).
+function splitCountOf(r) {
+    const res = r.result;
+    const nCX = Math.ceil(res.width / 32), nCY = Math.ceil(res.height / 32), nCZ = Math.ceil(res.length / 32);
+    if (nCY > 160) return null;
+    const rects = BloxdSchemConverter.partitionGridChunks(res.grid.chunks, nCX, nCY, nCZ, 160);
+    return rects ? rects.length : null;
+}
+
+function selectedExportMode() {
+    const el = document.querySelector('input[name="export-mode"]:checked');
+    return el ? el.value : 'split';
+}
+
+function openExportModal() {
+    const ok = RESULTS.filter(r => !r.error);
+    if (!ok.length) return;
+    let totalChunks = 0, totalBlocks = 0, splitParts = 0, impossible = false;
+    for (const r of ok) {
+        const res = r.result;
+        totalChunks += chunksOf(res);
+        totalBlocks += res.totalBlocks || 0;
+        const n = splitCountOf(r);
+        if (n === null) impossible = true;
+        else splitParts += n;
+    }
+    let summary = `<b>${ok.length}</b> ${ok.length > 1 ? t('units') : t('file')} · <b>${totalChunks}</b> ${t('chunks')} · 🧱 <b>${totalBlocks.toLocaleString()}</b> ${t('blocks')}`;
+    if (totalChunks > 160) summary += `<div class="warn">${fmt(t('export_oversize'), { n: totalChunks })}</div>`;
+    if (impossible) summary += `<div class="warn">${t('export_impossible')}</div>`;
+    else if (totalChunks > 160) summary += `<div>${t('export_split')} : <b>${splitParts}</b> ${t('export_parts')}</div>`;
+    $('export-summary').innerHTML = summary;
+    $('lbl-export-note').textContent = totalChunks <= 160 ? t('export_single_small') : t('export_choose');
+
+    const radios = document.querySelectorAll('input[name="export-mode"]');
+    radios.forEach(r => { r.checked = false; });
+    const splitRadio = document.querySelector('input[name="export-mode"][value="split"]');
+    if (impossible) {
+        splitRadio.closest('.radio-label').classList.add('disabled');
+        splitRadio.disabled = true;
+        document.querySelector('input[name="export-mode"][value="single"]').checked = true;
+    } else {
+        splitRadio.disabled = false;
+        splitRadio.closest('.radio-label').classList.remove('disabled');
+        splitRadio.checked = totalChunks > 160;
+        if (!splitRadio.checked) document.querySelector('input[name="export-mode"][value="single"]').checked = true;
+    }
+    $('export-modal').classList.add('active');
+}
+
+function closeExportModal() {
+    $('export-modal').classList.remove('active');
+}
+
+async function doExport(mode) {
+    closeExportModal();
     const ok = RESULTS.filter(r => !r.error);
     if (!ok.length) return;
     const allParts = [];
-    for (const r of ok) for (const p of r.parts) allParts.push(p);
+    for (const r of ok) {
+        const parts = BloxdSchemConverter.buildOutputs(r.result, { mode: mode });
+        for (const p of parts) allParts.push(p);
+    }
     if (ok.length === 1 && allParts.length === 1) {
         downloadBlob(new Blob([allParts[0].bytes], { type: 'application/octet-stream' }), allParts[0].filename);
         return;
@@ -540,6 +668,13 @@ async function boot() {
     $('lbl-import').textContent = t('import');
     $('lbl-mappings').textContent = t('mappings');
     $('lbl-download').textContent = t('download');
+    $('lbl-export-title').textContent = t('export_choose');
+    $('lbl-export-single-title').textContent = t('export_single');
+    $('lbl-export-single-note').textContent = t('export_single_note');
+    $('lbl-export-split-title').textContent = t('export_split');
+    $('lbl-export-split-note').textContent = t('export_split_note');
+    $('lbl-export-cancel').textContent = t('export_cancel');
+    $('lbl-export-go').textContent = t('export_go');
     $('drop-msg').textContent = '📥 ' + t('drop');
     $('lbl-map-title').textContent = t('map_title');
     $('lbl-map-reset').textContent = t('reset');
@@ -592,8 +727,11 @@ async function boot() {
         for (const f of e.dataTransfer.files) convertFile(f);
     });
 
-    $('btn-download').addEventListener('click', downloadAll);
-    $('btn-mappings').addEventListener('click', openMappingModal);
+    $('btn-download').addEventListener('click', openExportModal);
+    $('btn-export-cancel').addEventListener('click', closeExportModal);
+    $('btn-export-go').addEventListener('click', () => doExport(selectedExportMode()));
+    $('export-modal').addEventListener('click', e => { if (e.target === $('export-modal')) closeExportModal(); });
+    $('mapping-modal').addEventListener('click', e => { if (e.target === $('mapping-modal')) $('mapping-modal').classList.remove('active'); });
     $('btn-map-close').addEventListener('click', () => $('mapping-modal').classList.remove('active'));
     $('btn-map-save').addEventListener('click', saveMappings);
     $('btn-map-reset').addEventListener('click', () => {
@@ -602,7 +740,12 @@ async function boot() {
         reconvertAll();
     });
     $('mapping-modal').addEventListener('click', e => { if (e.target === $('mapping-modal')) $('mapping-modal').classList.remove('active'); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mapping-modal').classList.remove('active'); });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+            $('mapping-modal').classList.remove('active');
+            closeExportModal();
+        }
+    });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

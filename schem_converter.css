@@ -65,3 +65,15 @@ datalist{display:none;}
 /* Scrollbar discrète */
 #info-panel::-webkit-scrollbar,#map-list::-webkit-scrollbar{width:8px;}
 #info-panel::-webkit-scrollbar-thumb,#map-list::-webkit-scrollbar-thumb{background:var(--panel-2);border-radius:4px;}
+
+/* --- Modale d'export : un seul fichier ou découpé pour Bloxd --- */
+.radio-row{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px;}
+.radio-label{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;background:var(--panel-2);border:1px solid var(--border);border-radius:2px;cursor:pointer;font-size:12px;line-height:1.45;transition:border-color .12s,background .12s;}
+.radio-label:hover{border-color:var(--accent);}
+.radio-label input{margin:2px 0 0;accent-color:var(--accent);flex:0 0 auto;}
+.radio-label b{color:var(--text);font-size:12.5px;}
+.radio-label small{color:var(--muted);font-size:11px;line-height:1.45;}
+.radio-label.disabled{opacity:.45;cursor:not-allowed;}
+.export-summary{background:rgba(16,18,24,0.6);border:1px solid var(--border);border-radius:2px;padding:8px 10px;margin:4px 0 10px;font-size:11.5px;line-height:1.6;color:var(--muted);}
+.export-summary b{color:var(--text);}
+.export-summary .warn{color:var(--warn);}
