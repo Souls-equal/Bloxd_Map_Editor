@@ -17,9 +17,11 @@
         <input id="file-input" type="file" accept=".schem,.schematic,.litematic" multiple style="display:none">
         <span class="tbtn-sep"></span>
         <button class="tbtn" id="btn-mappings" title="Block mappings"><span>🧱</span> <span id="lbl-mappings">Mappings</span></button>
+        <button class="tbtn" id="btn-preview" title="Afficher / masquer l'aperçu 3D" aria-pressed="true"><span>👁</span> <span id="lbl-preview">Carte</span></button>
         <button class="tbtn success" id="btn-download" disabled><span>💾</span> <span id="lbl-download">Download</span></button>
     </div>
     <canvas id="converter-canvas"></canvas>
+    <div id="preview-note" class="preview-note hidden"></div>
     <div id="start-guide">
         <div class="start-card">
             <h2 id="sg-title">Minecraft → Bloxd</h2>
