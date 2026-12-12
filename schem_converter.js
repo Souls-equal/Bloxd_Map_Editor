@@ -41,6 +41,9 @@ const T = {
         err_toobig: 'Too large for Bloxd: {n} chunks (max ~160 per file, Y/Z cannot be split)',
         converted: 'converted', nothing: 'Nothing loaded',
         preview_too_big: 'Preview hidden (too many faces)',
+        preview: 'Map', preview_off: 'Map off',
+        preview_hidden: '3D preview hidden. Click “Map” to show it.',
+        preview_auto_hidden: '⚠ Preview hidden: {n} chunks (> 300). Click “Map” to load it (may lag).',
         attribution: 'Conversion logic & block mappings from M2B (RealSlothuLT3) and hansdiewurst/converter',
         guide: 'Schem parts exported by Schem Converter. Import them all at once in Schem Placer: they are re-merged automatically using the _x…_z… offsets in the file names.',
         sg_title: 'Minecraft → Bloxd',
@@ -76,6 +79,9 @@ const T = {
         err_toobig: 'Trop grand pour Bloxd : {n} chunks (max ~160 par fichier, Y/Z non fractionnables)',
         converted: 'converti', nothing: 'Rien de chargé',
         preview_too_big: 'Aperçu masqué (trop de faces)',
+        preview: 'Carte', preview_off: 'Carte masquée',
+        preview_hidden: 'Aperçu 3D masqué. Cliquez sur « Carte » pour l’afficher.',
+        preview_auto_hidden: '⚠ Aperçu masqué : {n} chunks (> 300). Cliquez sur « Carte » pour le recharger (peut ralentir).',
         attribution: 'Logique de conversion et tables de blocs issues de M2B (RealSlothuLT3) et hansdiewurst/converter',
         guide: 'Parties de schem exportées par Schem Converter. Importez-les toutes en même temps dans Schem Placer : elles sont refusionnées automatiquement grâce aux offsets _x…_z… des noms de fichiers.',
         sg_title: 'Minecraft → Bloxd',
@@ -111,6 +117,9 @@ const T = {
         err_toobig: 'Bloxdには大きすぎます：{n}チャンク（1ファイル最大約160、Y/Z分割不可）',
         converted: '変換済み', nothing: '未読込',
         preview_too_big: 'プレビュー非表示（面が多すぎ）',
+        preview: 'マップ', preview_off: 'マップ非表示',
+        preview_hidden: '3Dプレビューを隠しています。「マップ」で表示できます。',
+        preview_auto_hidden: '⚠ {n} チャンク（300超）のためプレビューを隠しました。「マップ」で読み込むと重くなる場合があります。',
         attribution: '変換ロジック・ブロック表：M2B (RealSlothuLT3) と hansdiewurst/converter より',
         guide: 'Schem Converterが分割出力したパーツ。Schem Placerにまとめてインポートすると、ファイル名の _x…_z… オフセットで自動再結合されます。',
         sg_title: 'Minecraft → Bloxd',
@@ -146,6 +155,9 @@ const T = {
         err_toobig: 'Bloxd에 너무 큼: {n}청크 (파일당 최대 약 160, Y/Z 분할 불가)',
         converted: '변환됨', nothing: '로드 없음',
         preview_too_big: '미리보기 숨김 (면이 너무 많음)',
+        preview: '맵', preview_off: '맵 숨김',
+        preview_hidden: '3D 미리보기가 숨겨져 있습니다. 「맵」을 눌러 표시하세요.',
+        preview_auto_hidden: '⚠ {n}청크(300 초과)로 미리보기를 숨겼습니다. 「맵」을 누르면 불러오지만 느려질 수 있습니다.',
         attribution: '변환 로직·블록 표: M2B (RealSlothuLT3) 및 hansdiewurst/converter',
         guide: 'Schem Converter가 분할 출력한 파트입니다. Schem Placer에 모두 가져오면 파일명의 _x…_z… 오프셋으로 자동 병합됩니다.',
         sg_title: 'Minecraft → Bloxd',
@@ -181,6 +193,9 @@ const T = {
         err_toobig: 'ใหญ่เกินไปสำหรับ Bloxd: {n} ชังก์ (สูงสุด ~160 ต่อไฟล์, แยก Y/Z ไม่ได้)',
         converted: 'แปลงแล้ว', nothing: 'ยังไม่โหลด',
         preview_too_big: 'ซ่อนพรีวิว (หน้าเยอะเกิน)',
+        preview: 'แผนที่', preview_off: 'ซ่อนแผนที่',
+        preview_hidden: 'ซ่อนตัวอย่าง 3D คลิก “แผนที่” เพื่อแสดง',
+        preview_auto_hidden: '⚠ ซ่อนตัวอย่าง: {n} ชังก์ (เกิน 300) คลิก “แผนที่” เพื่อโหลด (อาจช้า)',
         attribution: 'ตรรกะการแปลงและตารางบล็อกจาก M2B (RealSlothuLT3) และ hansdiewurst/converter',
         guide: 'ชิ้นส่วนสเคมที่ Schem Converter แยกออก นำเข้าทั้งหมดใน Schem Placer จะรวมกลับอัตโนมัติด้วยออฟเซ็ต _x…_z… ในชื่อไฟล์',
         sg_title: 'Minecraft → Bloxd',
@@ -250,7 +265,10 @@ const FACES = [
     { d: [0, 0, -1], c: [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 0]], n: [0, 0, -1] },
 ];
 const FACE_CAP = 1600000;
+const PREVIEW_CHUNK_LIMIT = 300;
 let buildJob = null;
+let previewVisible = true, previewUserHidden = false, previewAutoHidden = false;
+let currentPreviewResult = null;
 
 function initPreview() {
     const canvas = $('converter-canvas');
@@ -268,6 +286,7 @@ function initPreview() {
     const l2 = new BABYLON.HemisphericLight('l2', new BABYLON.Vector3(-0.4, -0.5, -0.3), scene);
     l2.intensity = 0.35;
     engine.runRenderLoop(() => {
+        if (!previewVisible) return;
         applyFlyKeys();
         if (buildJob) processBuildJob();
         scene.render();
@@ -278,11 +297,35 @@ function initPreview() {
 function clearPreview() {
     if (previewMesh) { previewMesh.dispose(); previewMesh = null; }
     buildJob = null;
+    currentPreviewResult = null;
 }
 
-function showPreview(result) {
-    clearPreview();
-    if (!scene || !result || result.error) return;
+function countBloxdChunks(result) {
+    return Math.ceil(result.width / 32) * Math.ceil(result.height / 32) * Math.ceil(result.length / 32);
+}
+
+function applyPreviewChrome() {
+    const canvas = $('converter-canvas');
+    if (canvas) canvas.classList.toggle('preview-off', !previewVisible);
+    const btn = $('btn-preview');
+    if (btn) {
+        btn.classList.toggle('off', !previewVisible);
+        btn.setAttribute('aria-pressed', String(previewVisible));
+    }
+    const lbl = $('lbl-preview');
+    if (lbl) lbl.textContent = previewVisible ? t('preview') : t('preview_off');
+    const note = $('preview-note');
+    if (!note) return;
+    if (!previewVisible) {
+        const n = currentPreviewResult ? countBloxdChunks(currentPreviewResult) : 0;
+        note.textContent = previewAutoHidden ? fmt(t('preview_auto_hidden'), { n: n }) : t('preview_hidden');
+        note.classList.remove('hidden');
+    } else {
+        note.classList.add('hidden');
+    }
+}
+
+function startPreviewBuild(result) {
     const grid = result.grid;
     const isSolid = (x, y, z) => {
         if (x < 0 || y < 0 || z < 0 || x >= grid.width || y >= grid.height || z >= grid.length) return false;
@@ -297,6 +340,41 @@ function showPreview(result) {
     const cxm = grid.width / 2, cym = grid.height / 2, czm = grid.length / 2;
     camera.target.set(cxm, cym, czm);
     camera.radius = Math.max(grid.width, grid.height, grid.length) * 1.35 + 4;
+}
+
+function setPreviewVisible(visible, userAction) {
+    previewVisible = visible;
+    if (userAction) previewUserHidden = !visible;
+    applyPreviewChrome();
+    if (visible && currentPreviewResult && !previewMesh && !buildJob && !previewAutoHidden) {
+        startPreviewBuild(currentPreviewResult);
+    }
+}
+
+function showPreview(result) {
+    clearPreview();
+    currentPreviewResult = result || null;
+    previewAutoHidden = false;
+    if (!scene || !result || result.error) {
+        if (!previewUserHidden) previewVisible = true;
+        applyPreviewChrome();
+        return;
+    }
+    const nChunks = countBloxdChunks(result);
+    if (nChunks > PREVIEW_CHUNK_LIMIT) {
+        previewAutoHidden = true;
+        previewVisible = false;
+        applyPreviewChrome();
+        return;
+    }
+    if (previewUserHidden) {
+        previewVisible = false;
+        applyPreviewChrome();
+        return;
+    }
+    previewVisible = true;
+    applyPreviewChrome();
+    startPreviewBuild(result);
 }
 
 const COLOR_CACHE = {};
@@ -667,6 +745,7 @@ async function boot() {
     // libellés i18n
     $('lbl-import').textContent = t('import');
     $('lbl-mappings').textContent = t('mappings');
+    $('lbl-preview').textContent = t('preview');
     $('lbl-download').textContent = t('download');
     $('lbl-export-title').textContent = t('export_choose');
     $('lbl-export-single-title').textContent = t('export_single');
@@ -727,6 +806,11 @@ async function boot() {
         for (const f of e.dataTransfer.files) convertFile(f);
     });
 
+    $('btn-preview').addEventListener('click', () => {
+        if (!currentPreviewResult) return;
+        if (previewAutoHidden && !previewVisible) previewAutoHidden = false;
+        setPreviewVisible(!previewVisible, true);
+    });
     $('btn-download').addEventListener('click', openExportModal);
     $('btn-export-cancel').addEventListener('click', closeExportModal);
     $('btn-export-go').addEventListener('click', () => doExport(selectedExportMode()));
