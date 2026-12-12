@@ -9,6 +9,7 @@ const TOOLS = {
     asset:      'asset_placer.html',
     splitter:   'schem_splitter.html',
     converter:  'schem_converter.html',
+    chunk:      'schem_chunk.html',
 };
 
 function getViewFromUrl() {
