@@ -35,6 +35,31 @@
     <div id="info-panel"></div>
     <div id="drop-overlay"><div class="drop-msg" id="drop-msg">📥 Drop .schem / .schematic / .litematic here</div></div>
 
+    <!-- Modale : choix du format d'export -->
+    <div id="export-modal" class="modal-mask">
+        <div class="modal-box" style="min-width:440px;">
+            <h3>💾 <span id="lbl-export-title">Exporter</span></h3>
+            <p class="map-note" id="lbl-export-note"></p>
+            <div id="export-summary" class="export-summary"></div>
+            <div class="radio-row">
+                <label class="radio-label">
+                    <input type="radio" name="export-mode" value="single">
+                    <span><b id="lbl-export-single-title">Un seul .bloxdschem</b><br>
+                    <small id="lbl-export-single-note"></small></span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="export-mode" value="split">
+                    <span><b id="lbl-export-split-title">Découpé pour Bloxd</b><br>
+                    <small id="lbl-export-split-note"></small></span>
+                </label>
+            </div>
+            <div class="modal-buttons">
+                <button class="tbtn" id="btn-export-cancel">✕ <span id="lbl-export-cancel">Annuler</span></button>
+                <button class="tbtn success" id="btn-export-go">📦 <span id="lbl-export-go">Télécharger</span></button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modale : correspondances de blocs manquantes -->
     <div id="mapping-modal" class="modal-mask">
         <div class="modal-box">

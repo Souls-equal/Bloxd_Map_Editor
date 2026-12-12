@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloxd Tools — Schem Chunk Editor v1.0.0</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAKlBMVEVHcEwAAAD///+mBwWPj4+6urr/AgDJBALgEhDdCQcAADVAQEAAANMwMDDLTWdNAAAAAXRSTlMAQObYZgAAAEVJREFUCNdjYMAGGAUgtKBkIYRvOK0dLMRomZYBFmKckZYGFhI2BgJDIEMkSElJ1RHECFwNZUSdxsmIvQthMAoCgQDCZgAI7xCncUnAaQAAAABJRU5ErkJggg==">
+    <link rel="stylesheet" href="schem_chunk.css">
+    <link rel="preconnect" href="https://cdn.babylonjs.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdn.babylonjs.com">
+    <link rel="preload" as="script" href="https://cdn.babylonjs.com/babylon.js">
+</head>
+<body>
+    <canvas id="chunk-canvas"></canvas>
+
+    <div id="topbar">
+        <a class="home-corner-btn" href="index.html?view=home" target="_top" title="⌂ Menu principal" onclick="try{localStorage.setItem('bloxdTools.lastView','home'); if(window.top && window.top.localStorage) window.top.localStorage.setItem('bloxdTools.lastView','home'); if(window.top && window.top.BloxdToolsHub && window.top.BloxdToolsHub.goHome){event.preventDefault(); window.top.BloxdToolsHub.goHome();} else if(window.top){try{window.top.postMessage({type:'bloxdTools:goHome'},'*');}catch(e){}}}catch(e){}">🏠</a>
+        <button class="tbtn primary" id="btn-import"><span>📂</span> <span id="lbl-import">Import .bloxdschem</span></button>
+        <input id="file-input" type="file" accept=".bloxdschem,.bin" style="display:none">
+        <span class="tbtn-sep"></span>
+        <button class="tbtn" id="btn-select-all" title="Tout sélectionner"><span>☑</span> <span id="lbl-select-all">Tout</span></button>
+        <button class="tbtn" id="btn-deselect-all" title="Tout désélectionner"><span>☐</span> <span id="lbl-deselect-all">Aucun</span></button>
+        <button class="tbtn" id="btn-invert" title="Inverser la sélection"><span>⇄</span> <span id="lbl-invert">Inverser</span></button>
+        <span class="tbtn-sep"></span>
+        <button class="tbtn" id="btn-view-3d" title="Vue 3D"><span>3D</span></button>
+        <button class="tbtn active" id="btn-view-2d" title="Vue du haut (colonnes x,z)"><span>▦</span> <span id="lbl-view-2d">Vue du haut</span></button>
+        <span class="tbtn-sep"></span>
+        <button class="tbtn success" id="btn-download" disabled><span>💾</span> <span id="lbl-download">Exporter</span></button>
+    </div>
+
+    <div id="info-panel"></div>
+
+    <!-- Vue du haut : une cellule = une colonne (x,z), tous ses chunks Y sont basculés ensemble. -->
+    <aside id="top-view-panel" class="top-view-panel">
+        <div class="top-view-head">
+            <span id="lbl-top-view">Vue du haut — colonnes (x,z)</span>
+            <button id="btn-top-view-close" title="Fermer la vue du haut">✕</button>
+        </div>
+        <div class="top-view-canvas-wrap">
+            <canvas id="top-view-canvas"></canvas>
+        </div>
+        <div class="top-view-status" id="top-view-status"></div>
+        <div class="top-view-legend">
+            <span><i class="sw selected"></i><span id="lbl-legend-selected">Sélectionné</span></span>
+            <span><i class="sw deselected"></i><span id="lbl-legend-deselected">Désélectionné</span></span>
+            <span><i class="sw empty"></i><span id="lbl-legend-empty">Vide</span></span>
+        </div>
+    </aside>
+
+    <div id="start-guide">
+        <div class="start-card">
+            <h2 id="sg-title">Choisir les chunks à exporter</h2>
+            <ol>
+                <li id="sg-1"></li>
+                <li id="sg-2"></li>
+                <li id="sg-3"></li>
+            </ol>
+            <p id="sg-note"></p>
+            <button class="tbtn primary" id="sg-import" type="button"></button>
+        </div>
+    </div>
+
+    <div id="drop-overlay"><div class="drop-msg" id="drop-msg">📥 Drop your .bloxdschem here</div></div>
+
+    <!-- Modale : export de la sélection -->
+    <div id="export-modal" class="modal-mask">
+        <div class="modal-box" style="min-width:460px;">
+            <h3>💾 <span id="lbl-export-title">Exporter la sélection</span></h3>
+            <p class="map-note" id="lbl-export-note"></p>
+            <div id="export-summary" class="export-summary"></div>
+            <div class="radio-row">
+                <label class="radio-label">
+                    <input type="radio" name="export-mode" value="single">
+                    <span><b id="lbl-export-single-title">Un seul .bloxdschem</b><br>
+                    <small id="lbl-export-single-note"></small></span>
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="export-mode" value="split">
+                    <span><b id="lbl-export-split-title">Découpé pour Bloxd</b><br>
+                    <small id="lbl-export-split-note"></small></span>
+                </label>
+            </div>
+            <div class="modal-buttons">
+                <button class="tbtn" id="btn-export-cancel">✕ <span id="lbl-export-cancel">Annuler</span></button>
+                <button class="tbtn success" id="btn-export-go">📦 <span id="lbl-export-go">Télécharger</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script defer src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script defer src="block_colors.js"></script>
+    <script defer src="schem_converter-core.js"></script>
+    <script defer src="schem_chunk.js"></script>
+    <script defer src="welcome.js"></script>
+    <script defer src="app-cache.js"></script>
+</body>
+</html>
