@@ -2682,13 +2682,16 @@ window.addEventListener('DOMContentLoaded', () => {
         ground.material = gMat;
         ground.isPickable = true;
 
-        const grid = BABYLON.MeshBuilder.CreateGround("grid", { width: 300, height: 300, subdivisions: 300 }, scene);
-        const gridMat = new BABYLON.StandardMaterial("gridMat", scene);
-        gridMat.wireframe = true;
-        gridMat.diffuseColor = new BABYLON.Color3(0.3, 0.3, 0.3);
-        grid.material = gridMat;
-        grid.position.y = 0.01;
-        grid.isPickable = false;
+        let grid = BloxdVoxel.createReferenceGrid(BABYLON, scene);
+        if (!grid) {
+            grid = BABYLON.MeshBuilder.CreateGround("grid", { width: 300, height: 300, subdivisions: 300 }, scene);
+            const gridMat = new BABYLON.StandardMaterial("gridMat", scene);
+            gridMat.wireframe = true;
+            gridMat.diffuseColor = new BABYLON.Color3(0.3, 0.3, 0.3);
+            grid.material = gridMat;
+            grid.position.y = 0.01;
+            grid.isPickable = false;
+        }
 
         const assetManager = new window.AssetManager(scene);
         const terrainManager = new window.TerrainManager(scene, ground, grid);

@@ -1,0 +1,69 @@
+# Bloxd Map Editor
+
+Browser-based Bloxd.io editing tools: Schem Placer, Terrain Editor, Asset Placer, Schem Splitter, Schem Converter and Chunk Editor.
+
+**Application:** https://souls-equal.github.io/Bloxd_Map_Editor/
+
+The repository remains a static GitHub Pages site. Visitors do not need to install Node, run a server, or download an executable.
+
+## Architecture and performance work
+
+- [Repository audit and technology decisions](docs/architecture-audit.md)
+- [Measured results, migrated modules, tests and limitations](docs/performance-results.md)
+- [GitHub Pages deployment contract and verification status](docs/deployment.md)
+- [Existing asset-index build utility](tools/README.md)
+
+The incremental migration adds a strict TypeScript voxel core, cross-chunk hidden-face culling, same-ID greedy meshing, bounded transferable worker processing and chunk-local Schem Placer uploads. Asset templates use the shared mesher while retaining their single-mesh pivot/clone interface. Both placers use a low-geometry reference grid with a compatibility fallback. Other tool interfaces/file formats are preserved, not replaced by a different application.
+
+Babylon.js 7.54.3 and JSZip 3.10.1 load from the existing repository-local bundles. React, WASM and WebGPU are not required. See the audit for the performance-based rationale and the report for the limits of the current migration.
+
+## Maintain / test
+
+Requires Node 22+ for maintainer tooling only:
+
+```bash
+npm ci
+npm run build       # compile src/voxel/ into committed generated/ artifacts
+npm run validate    # strict types, artifact freshness, unit/corpus tests, browser tests
+```
+
+`npm test` runs fast Node tests without a browser. `npm run test:browser` serves the **actual static files** at `/Bloxd_Map_Editor/` and uses a pinned headless Chromium/SwiftShader package. On Linux, the helper extracts required NSS/NSPR libraries from that dev package into ignored `.cache/`; it does not install OS packages. Set `CHROMIUM_PATH` to test with an existing compatible Chromium instead. Downloaded/extracted browser binaries and `node_modules` are not part of the deployed site or Git changes.
+
+For manual development, any static HTTP server rooted here is sufficient (bind it to `0.0.0.0` when using a remote preview). Do not rely on opening `file://` URLs: browser workers and file requests need HTTP/HTTPS. This is a development detail, not a server users must run.
+
+## Reproduce performance measurements
+
+```bash
+npm run bench:cpu -- legacy
+npm run bench:cpu -- greedy
+npm run bench:browser -- legacy
+npm run bench:browser -- greedy
+npm run bench:application
+node benchmarks/grid.mjs
+node tools/report-benchmarks.mjs
+```
+
+Raw results are in `benchmarks/results/`. Legacy meshing is frozen verbatim from the base revision in `benchmarks/legacy-append.js`, not reconstructed as a slower strawman. Browser voxel A/B uses 15 warmup + 90 measured frames at 800×600. The grid test separately uses application antialiasing settings. On a software GPU the legacy million-voxel run can take several minutes. A five-million-voxel legacy CPU failure is expected and explicitly recorded rather than estimated.
+
+Solid volumes are best cases for greedy meshing. Alternating material/checkerboard cases demonstrate its limits. Figures are cold single-run samples, not universal frame-rate guarantees. Actual GPU VRAM and cross-device FPS require real-hardware profiling.
+
+## Source boundaries
+
+- `src/voxel/chunks.ts`: existing 32³ X-major/Z-fast layout, negative coordinate conversion, dirty-neighbor indexing and bounded halo extraction.
+- `src/voxel/mesher.ts`: engine-independent opaque surface geometry and material-ID output; colorization is separate.
+- `src/voxel/client.ts`, `worker.ts`: one in-flight chunk, transferable result buffers, real cancellation, worker-error/timeout fallback.
+- `src/voxel/merge.ts`: compatibility adapter for single-mesh asset templates.
+- `src/voxel/reference-grid.ts`: isolated Babylon grid adapter; not part of voxel processing.
+- `schem_placer.js`: existing application/UI/codec plus chunk rendering adapter.
+- `asset_placer-core.js`, `asset_placer-ui.js`: existing data/UI contracts with shared surface renderer/grid integration.
+- Remaining tool files: original JavaScript, with targeted Chunk Editor fixes. A complete rewrite or all-tools performance migration is **not** claimed.
+
+Edit TypeScript sources, run the build, and include `generated/` changes. No mandatory bundler or compilation runs in a visitor's browser or Pages server.
+
+## Deployment
+
+Pages currently publishes `main` at the repository root. Branch changes do not become live until merged and published. The local static subpath tests pass; **live verification of this branch is pending deployment**, not inferred from the successful baseline build. See [deployment.md](docs/deployment.md).
+
+## License
+
+See [LICENSE](LICENSE) for repository restrictions. Existing third-party bundles retain their own license terms.

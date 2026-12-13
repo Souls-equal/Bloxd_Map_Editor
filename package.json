@@ -1,0 +1,21 @@
+{
+  "name": "bloxd-map-editor",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.cjs",
+    "bench:cpu": "node benchmarks/cpu.cjs",
+    "test:browser": "node tests/browser.mjs",
+    "bench:browser": "node benchmarks/browser.mjs",
+    "build:check": "node tools/build.mjs --check",
+    "bench:application": "node benchmarks/application.mjs",
+    "validate": "npm run typecheck && npm run build:check && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "131.0.1",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "typescript": "5.9.3"
+  }
+}

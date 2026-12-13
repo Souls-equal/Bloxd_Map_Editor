@@ -8,10 +8,7 @@
     <link rel="stylesheet" href="schem_placer.css">
     <!-- PERF : poignée de main DNS+TLS avec le CDN lancée pendant le CSS, et le
          moteur 3D (~4 Mo) commence à télécharger tout de suite. -->
-    <link rel="preconnect" href="https://cdn.babylonjs.com">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-    <link rel="dns-prefetch" href="https://cdn.babylonjs.com">
-    <link rel="preload" as="script" href="https://cdn.babylonjs.com/babylon.js">
+    <link rel="preload" as="script" href="terrain_editor_babylon.min.js">
 </head>
 <body>
 <div id="app">
@@ -179,9 +176,10 @@
 </div>
 
 <!-- Scripts Babylon.js -->
-<script defer src="https://cdn.babylonjs.com/babylon.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script defer src="terrain_editor_babylon.min.js"></script>
+<script defer src="vendor/jszip.min.js"></script>
 <script defer src="block_colors.js"></script>
+<script defer src="generated/voxel.js"></script>
 <script defer src="schem_placer-preview.js"></script>
 <script defer src="schem_placer.js"></script>
 <script defer src="welcome.js"></script>
