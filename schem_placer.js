@@ -108,8 +108,11 @@ function initBabylon(){
     // Ground + grid
     const gnd=BABYLON.MeshBuilder.CreateGround("ground",{width:300,height:300},scene);
     const gm=new BABYLON.StandardMaterial("gm",scene);gm.diffuseColor=new BABYLON.Color3(0.18,0.18,0.18);gm.specularColor=BABYLON.Color3.Black();gnd.material=gm;gnd.isPickable=true;
-    const grid=BABYLON.MeshBuilder.CreateGround("grid",{width:300,height:300,subdivisions:300},scene);
+    let grid = BloxdVoxel.createReferenceGrid(BABYLON, scene);
+    if (!grid) {
+        grid = BABYLON.MeshBuilder.CreateGround("grid",{width:300,height:300,subdivisions:300},scene);
     const gridm=new BABYLON.StandardMaterial("gridm",scene);gridm.wireframe=true;gridm.diffuseColor=new BABYLON.Color3(0.3,0.3,0.3);grid.material=gridm;grid.position.y=0.01;grid.isPickable=false;
+    }
 
     // Outline
     outlineMaterial=new BABYLON.StandardMaterial('ol',scene);
@@ -581,84 +584,111 @@ function adjustCutPlane(axis,delta){
 /* =========================================
    BUILD MESHES (VertexData)
    ========================================= */
-// Perf : file de construction progressive des maillages (même principe que
-// le Terrain Editor) -- le gros du travail (boucle par voxel, potentiellement
-// des centaines de milliers d'itérations sur un gros projet/import) est étalé
-// sur plusieurs frames avec un budget de temps au lieu d'un seul bloc
-// synchrone, ce qui évitait un freeze au chargement d'une "zone énorme".
-// buildSchemMesh()/buildLockedMesh() gardent EXACTEMENT la même signature
-// synchrone (group + mesh créés tout de suite, vides), donc aucun appelant
-// n'a besoin de changer : le maillage se remplit progressivement derrière.
+// Bounded chunk jobs: transferable worker geometry with a frame-budgeted
+// main-thread fallback. Groups/chunk nodes exist synchronously so all existing
+// callers can assign instance metadata before any asynchronous buffer arrives.
 const _meshBuildQueue = [];
-const _meshCubeData = BABYLON.VertexData.CreateBox({ size: 1 });
-
-function _meshBuildAppendChunk(job, key, arr) {
-    const [ncx, ncy, ncz] = key.split(',').map(Number);
-    const bX = ncx * CHUNK, bY = ncy * CHUNK, bZ = ncz * CHUNK;
-    const bp = _meshCubeData.positions, bi = _meshCubeData.indices, bn = _meshCubeData.normals;
-    for (let lx = 0; lx < CHUNK; lx++) for (let ly = 0; ly < CHUNK; ly++) for (let lz = 0; lz < CHUNK; lz++) {
-        const idx = lx * 1024 + ly * 32 + lz;
-        const bid = arr[idx]; if (bid === AIR_ID) continue;
-        job.totalBlocks++;
-        // Perf : un voxel entouré des 6 côtés (dans le même chunk) n'a aucune face
-        // visible -> on saute la construction de son cube (volumes pleins).
-        if (lx > 0 && lx < CHUNK - 1 && ly > 0 && ly < CHUNK - 1 && lz > 0 && lz < CHUNK - 1 &&
-            arr[idx + 1024] !== AIR_ID && arr[idx - 1024] !== AIR_ID &&
-            arr[idx + 32] !== AIR_ID && arr[idx - 32] !== AIR_ID &&
-            arr[idx + 1] !== AIR_ID && arr[idx - 1] !== AIR_ID) {
-            continue;
-        }
-        const c = job.colorFn(bid);
-        const bx = bX + lx + 0.5, by = bY + ly + 0.5, bz = bZ + lz + 0.5;
-        for (let i = 0; i < bp.length; i += 3) job.allP.push(bp[i] + bx, bp[i + 1] + by, bp[i + 2] + bz);
-        for (let i = 0; i < bn.length; i++) job.allN.push(bn[i]);
-        for (let i = 0; i < bi.length; i++) job.allI.push(bi[i] + job.vo);
-        const nv = bp.length / 3; for (let v = 0; v < nv; v++) job.allC.push(c.r, c.g, c.b, 1.0);
-        job.vo += nv;
-    }
+const _meshBuildRecords = new WeakMap();
+let _meshPumpScheduled = false;
+// Relative to this script, including GitHub Pages project subpaths. No backend/CDN.
+const _voxelWorkerURL = typeof document !== 'undefined' && document.currentScript
+    ? new URL('generated/voxel-worker.js', document.currentScript.src) : null;
+const _chunkMesher = new BloxdVoxel.MesherClient(_voxelWorkerURL);
+let _meshProfiling = false;
+let _meshStats = { submitted: 0, applied: 0, uploadedBytes: 0, applyMs: 0, keys: [], worker: [] };
+function setMeshProfiling(enabled) {
+    _meshProfiling = enabled;
+    _meshStats = { submitted: 0, applied: 0, uploadedBytes: 0, applyMs: 0, keys: [], worker: [] };
+    _chunkMesher.onProfile = enabled ? sample => { if (_meshStats.worker.length < 2048) _meshStats.worker.push(sample); } : null;
+}
+function getMeshDiagnostics() {
+    return { ..._meshStats, samplesCapped: _meshStats.worker.length >= 2048,
+        queuedChunks: _meshBuildQueue.reduce((n, j) => n + j.chunks.length - j.idx + (j.pending ? 1 : 0), 0), usesWorker: _chunkMesher.usesWorker };
 }
 
-function _meshBuildApply(job) {
-    if (job.allP.length === 0 || !job.mesh || job.mesh.isDisposed()) return;
-    const vd = new BABYLON.VertexData();
-    vd.positions = new Float32Array(job.allP);
-    vd.indices = new Uint32Array(job.allI);
-    if (job.allN.length) vd.normals = new Float32Array(job.allN);
-    vd.colors = new Float32Array(job.allC);
-    vd.applyToMesh(job.mesh, true);
-    job.mesh.refreshBoundingInfo();
+function _requestMeshPump() {
+    if (_meshPumpScheduled || !_chunkMesher.usesWorker) return;
+    _meshPumpScheduled = true;
+    queueMicrotask(() => { _meshPumpScheduled = false; _processMeshBuildQueue(2); });
 }
 
 function _enqueueMeshBuild(mesh, blocksMap, colorFn) {
-    _meshBuildQueue.push({
-        mesh, chunks: Array.from(blocksMap.entries()), idx: 0,
-        allP: [], allI: [], allN: [], allC: [], vo: 0, totalBlocks: 0, colorFn
-    });
+    const material = mesh.material;
+    // Keep the existing synchronous group/metadata contract. All chunk children
+    // exist before callers assign instanceId, even though buffers arrive later.
+    const chunks = [];
+    for (const key of blocksMap.keys()) {
+        const child = new BABYLON.Mesh(mesh.name + '_' + key, scene);
+        child.parent = mesh;
+        child.material = material;
+        child.isPickable = true;
+        chunks.push({ key, mesh: child, revision: 0 });
+    }
+    mesh.material = null;
+    mesh.isPickable = false;
+    mesh.onDisposeObservable.addOnce(() => material.dispose());
+    const job = { mesh, material, blocksMap, chunks, entries: new Map(chunks.map(e => [e.key, e])),
+        queued: new Set(chunks.map(e => e.key)), idx: 0, colorFn, pending: false, scheduled: true };
+    _meshBuildRecords.set(mesh.parent, job);
+    _meshBuildQueue.push(job);
+    _requestMeshPump();
 }
 
-// Appelé depuis la boucle de rendu (voir plus bas) avec un budget en ms.
-// Retourne true si du travail a été fait (utile pour garder le rendu à plein
-// régime pendant qu'un gros maillage se construit encore).
 function _processMeshBuildQueue(budgetMs) {
-    if (!_meshBuildQueue.length) return false;
-    const t0 = performance.now();
-    let did = false;
-    while (_meshBuildQueue.length && performance.now() - t0 < budgetMs) {
+    const start = performance.now();
+    while (_meshBuildQueue.length && performance.now() - start < budgetMs) {
         const job = _meshBuildQueue[0];
-        if (job.idx >= job.chunks.length) {
-            _meshBuildApply(job);
+        if (job.mesh.isDisposed()) {
+            if (job.pending) _chunkMesher.cancel();
             _meshBuildQueue.shift();
-            did = true;
             continue;
         }
-        const [key, arr] = job.chunks[job.idx++];
-        _meshBuildAppendChunk(job, key, arr);
-        did = true;
-        // Reste visible pendant la construction : on applique la géométrie
-        // accumulée toutes les quelques chunks plutôt qu'à la toute fin.
-        if (job.idx % 3 === 0 || job.idx >= job.chunks.length) _meshBuildApply(job);
+        if (job.pending) return true;
+        if (job.idx >= job.chunks.length) {
+            _meshBuildQueue.shift(); job.scheduled = false;
+            job.chunks.length = 0; job.idx = 0; // no growing history of edited keys
+            continue;
+        }
+        const entry = job.chunks[job.idx++];
+        job.queued.delete(entry.key);
+        const revision = entry.revision;
+        job.pending = true;
+        if (_meshProfiling) { _meshStats.submitted++; if (_meshStats.keys.length < 2048) _meshStats.keys.push(entry.key); }
+        _chunkMesher.mesh(job.blocksMap, entry.key, geometry => {
+            job.pending = false;
+            if (job.mesh.isDisposed() || entry.mesh.isDisposed()) return;
+            if (revision !== entry.revision) {
+                // An edit arrived after its halo was transferred. Never upload
+                // the stale snapshot; its coalesced replacement is queued next.
+                _requestMeshPump();
+                return;
+            }
+            const applyStart = _meshProfiling ? performance.now() : 0;
+            // A chunk can become completely empty after removal/unload. Detach
+            // its obsolete buffers as well as replacing nonempty geometry.
+            if (entry.mesh.geometry) entry.mesh.geometry.dispose();
+            if (!geometry.indices.length && !job.blocksMap.has(entry.key)) {
+                entry.mesh.dispose(false, false); job.entries.delete(entry.key);
+            }
+            if (geometry.indices.length) {
+                const vd = new BABYLON.VertexData();
+                vd.positions = geometry.positions;
+                vd.normals = geometry.normals;
+                vd.indices = geometry.indices;
+                vd.colors = BloxdVoxel.colorize(geometry.blockIds, job.colorFn);
+                // Each bounded buffer is uploaded once, never the accumulated scene.
+                if (_meshProfiling) _meshStats.uploadedBytes += vd.positions.byteLength + vd.normals.byteLength + vd.indices.byteLength + vd.colors.byteLength;
+                vd.applyToMesh(entry.mesh, false);
+                entry.mesh.refreshBoundingInfo();
+            }
+            if (_meshProfiling) { _meshStats.applied++; _meshStats.applyMs += performance.now() - applyStart; }
+            // Do not impose one worker round-trip per rendered frame. A slow GPU
+            // must not idle the CPU worker; messages remain bounded to one chunk.
+            _requestMeshPump();
+        });
+        if (job.pending) return true;
     }
-    return did;
+    return _meshBuildQueue.length > 0;
 }
 
 function buildSchemMesh(schem){
@@ -700,6 +730,45 @@ function rebuildInstanceMesh(inst){
     inst.size={x:width,y:height,z:depth};
     group.getChildMeshes().forEach(m=>{m.metadata={instanceId:inst.id};});group.metadata={instanceId:inst.id};
 }
+/** Raw chunk mutation adapter. Caller owns voxel counts/bounds/normalization.
+ * Dirty keys must include seam neighbors (BloxdVoxel.setVoxel returns them).
+ * Existing chunk meshes keep their identity, transforms, material and metadata.
+ */
+function updateInstanceChunks(inst, keys) {
+    const job = inst.group && _meshBuildRecords.get(inst.group);
+    if (!job || job.mesh.isDisposed()) { rebuildInstanceMesh(inst); return; }
+    job.blocksMap = inst.schem.blocks;
+    const updates = [];
+    for (const key of new Set(keys)) {
+        let entry = job.entries.get(key);
+        if (!entry) {
+            if (!job.blocksMap.has(key)) continue; // absent neighbors need no worker job
+            const mesh = new BABYLON.Mesh(job.mesh.name + '_' + key, scene);
+            mesh.parent = job.mesh;
+            mesh.material = job.material;
+            mesh.isPickable = true; mesh.metadata = { instanceId: inst.id };
+            entry = { key, mesh, revision: 0 }; job.entries.set(key, entry);
+        }
+        entry.revision++;
+        if (job.queued.has(key)) {
+            const index = job.chunks.indexOf(entry, job.idx);
+            if (index >= 0) { job.chunks.splice(index, 1); updates.push(entry); }
+        } else { job.queued.add(key); updates.push(entry); }
+    }
+    // Put edits ahead of untouched background chunks; at most one stale chunk
+    // can be in flight, and repeated edits coalesce by key without restarting it.
+    if (updates.length) job.chunks.splice(job.idx, 0, ...updates);
+    if (!job.scheduled && updates.length) {
+        job.scheduled = true;
+        // The single client may still own the head job's request.
+        _meshBuildQueue.splice(_meshBuildQueue[0]?.pending ? 1 : 0, 0, job);
+    }
+    inst.group.position.set(inst.pos.x, inst.pos.y, inst.pos.z);
+    if (updates.length) _requestMeshPump();
+    inst.totalBlocks = inst.schem.totalBlocks;
+    inst.size = { ...inst.schem.size }; inst.aabb = { ...inst.schem.aabb };
+}
+
 function addInstanceToScene(inst){
     if(inst&&inst.group&&inst.group.getChildMeshes)inst.group.getChildMeshes().forEach(m=>{m.metadata=m.metadata||{};m.metadata.instanceId=inst.group.metadata?inst.group.metadata.instanceId:null;});
 }
@@ -740,7 +809,7 @@ window.SchemPlacerBabylon={
     get state(){return state;},set state(v){state=v;},
     init:function(ms){state=ms;initBabylon();state.scene=scene;state.camera=camera;state.engine=engine;},
     getScene:()=>scene,getCamera:()=>camera,getEngine:()=>engine,
-    buildSchemMesh,buildLockedMesh,rebuildInstanceMesh,
+    buildSchemMesh,buildLockedMesh,rebuildInstanceMesh,updateInstanceChunks,setMeshProfiling,getMeshDiagnostics,
     addInstanceToScene,removeInstanceFromScene,
     updateOutline,updateMultiOutlines,
     updateCutHandlesVisibility,syncCutBoxFromData,syncCutHandlesScale,
@@ -1249,7 +1318,7 @@ async function parseSchemAsync(buffer, baseName) {
 /* =====================================================
    EXTRACTION SUB-SCHEM
    ===================================================== */
-function extractSubSchem(schem, bbox, remove) {
+function extractSubSchem(schem, bbox, remove, dirtyChunks) {
     const bx0 = Math.floor(bbox.minX), by0 = Math.floor(bbox.minY), bz0 = Math.floor(bbox.minZ);
     const bx1 = Math.floor(bbox.maxX), by1 = Math.floor(bbox.maxY), bz1 = Math.floor(bbox.maxZ);
     const newBlocks = new Map();
@@ -1280,7 +1349,18 @@ function extractSubSchem(schem, bbox, remove) {
                     const tlx = tnx - tcx * CHUNK, tly = tny - tcy * CHUNK, tlz = tnz - tcz * CHUNK;
                     tArr[tlx * 1024 + tly * 32 + tlz] = bid;
                     newTotal++;
-                    if (remove) arr[idx] = AIR_ID;
+                    if (remove) {
+                        arr[idx] = AIR_ID;
+                        if (dirtyChunks) {
+                            dirtyChunks.add(key);
+                            if (lx === 0) dirtyChunks.add(`${cx-1},${cy},${cz}`);
+                            if (lx === 31) dirtyChunks.add(`${cx+1},${cy},${cz}`);
+                            if (ly === 0) dirtyChunks.add(`${cx},${cy-1},${cz}`);
+                            if (ly === 31) dirtyChunks.add(`${cx},${cy+1},${cz}`);
+                            if (lz === 0) dirtyChunks.add(`${cx},${cy},${cz-1}`);
+                            if (lz === 31) dirtyChunks.add(`${cx},${cy},${cz+1}`);
+                        }
+                    }
                 }
             }
         }
@@ -1299,17 +1379,31 @@ function extractSubSchem(schem, bbox, remove) {
    appliqué (à ajouter à inst.pos pour conserver la position monde). */
 function renormalizeSchem(schem) {
     let minX=Infinity,minY=Infinity,minZ=Infinity,maxX=-Infinity,maxY=-Infinity,maxZ=-Infinity;
+    const nonEmptyKeys = new Set();
     schem.blocks.forEach((arr,key)=>{
+        let hasBlocks = false;
         const[cx,cy,cz]=key.split(',').map(Number);
         const bX=cx*CHUNK,bY=cy*CHUNK,bZ=cz*CHUNK;
         for(let lx=0;lx<CHUNK;lx++)for(let ly=0;ly<CHUNK;ly++)for(let lz=0;lz<CHUNK;lz++){
             if(arr[lx*1024+ly*32+lz]===AIR_ID)continue;
+            hasBlocks = true;
             const wx=bX+lx,wy=bY+ly,wz=bZ+lz;
             if(wx<minX)minX=wx;if(wy<minY)minY=wy;if(wz<minZ)minZ=wz;
             if(wx>maxX)maxX=wx;if(wy>maxY)maxY=wy;if(wz>maxZ)maxZ=wz;
         }
+        if (hasBlocks) nonEmptyKeys.add(key);
     });
     if(!isFinite(minX))return{x:0,y:0,z:0};
+    const sizeX=maxX-minX+1,sizeY=maxY-minY+1,sizeZ=maxZ-minZ+1;
+    if (minX === 0 && minY === 0 && minZ === 0) {
+        // A common interior cut keeps the same coordinate system. Preserve
+        // unchanged arrays and drop empty storage without copying voxel IDs.
+        schem.size={x:sizeX,y:sizeY,z:sizeZ};
+        schem.aabb={minX:0,minY:0,minZ:0,maxX:sizeX-1,maxY:sizeY-1,maxZ:sizeZ-1};
+        for (const key of schem.blocks.keys()) if (!nonEmptyKeys.has(key)) schem.blocks.delete(key);
+        schem.nonEmptyChunks=nonEmptyKeys.size;
+        return {x:0,y:0,z:0};
+    }
     const newBlocks=new Map();
     schem.blocks.forEach((arr,key)=>{
         const[cx,cy,cz]=key.split(',').map(Number);
@@ -1325,7 +1419,6 @@ function renormalizeSchem(schem) {
             nArr[(nx-ncx*CHUNK)*1024+(ny-ncy*CHUNK)*32+(nz-ncz*CHUNK)]=bid;
         }
     });
-    const sizeX=maxX-minX+1,sizeY=maxY-minY+1,sizeZ=maxZ-minZ+1;
     schem.blocks=newBlocks;
     schem.size={x:sizeX,y:sizeY,z:sizeZ};
     schem.aabb={minX:0,minY:0,minZ:0,maxX:sizeX-1,maxY:sizeY-1,maxZ:sizeZ-1};
@@ -1670,7 +1763,8 @@ function performCut(remove) {
     const d = state.cutBoxData; if (!d) return;
     const inst = d.inst;
     if (d.x1 - d.x0 < 0 || d.y1 - d.y0 < 0 || d.z1 - d.z0 < 0) { alert('Sélection invalide.'); return; }
-    const sub = extractSubSchem(inst.schem, {minX:d.x0,minY:d.y0,minZ:d.z0,maxX:d.x1,maxY:d.y1,maxZ:d.z1}, remove);
+    const dirtyChunks = new Set();
+    const sub = extractSubSchem(inst.schem, {minX:d.x0,minY:d.y0,minZ:d.z0,maxX:d.x1,maxY:d.y1,maxZ:d.z1}, remove, dirtyChunks);
     if (!sub) { alert('Aucun bloc dans la sélection.'); return; }
     // Position monde de la partie extraite (calculée AVANT que le schem principal ne rétrécisse)
     const subPos = { x: inst.pos.x + d.x0, y: inst.pos.y + d.y0, z: inst.pos.z + d.z0 };
@@ -1683,7 +1777,8 @@ function performCut(remove) {
             // Rétrécit le schem principal à sa bbox réelle (ne garde PAS la zone coupée)
             const offset = renormalizeSchem(inst.schem);
             inst.pos.x += offset.x; inst.pos.y += offset.y; inst.pos.z += offset.z;
-            SchemPlacerBabylon.rebuildInstanceMesh(inst);
+            if (offset.x === 0 && offset.y === 0 && offset.z === 0) SchemPlacerBabylon.updateInstanceChunks(inst, dirtyChunks);
+            else SchemPlacerBabylon.rebuildInstanceMesh(inst);
         }
     }
     addInstance(sub.name, sub, subPos);

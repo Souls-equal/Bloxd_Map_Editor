@@ -1,0 +1,1190 @@
+{
+  "date": "2026-12-13T00:34:03.453Z",
+  "label": "phase2-smoke",
+  "sourceSHA256": "66e9fad31e8f4e03292c8247250607ec954c6f6ce1feb5457c5559de5cec5638",
+  "node": "v22.22.3",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logicalCPUs": 2,
+  "platform": "linux x64",
+  "scale": 1,
+  "results": [
+    {
+      "tool": "schem",
+      "name": "rooms",
+      "scale": 1,
+      "hash": "2ddfa79f",
+      "seed": 1371602926,
+      "storedVoxels": 21648,
+      "loadedChunks": 9,
+      "preparation": {
+        "totalMs": 16.20000000001164,
+        "heartbeatCount": 0,
+        "maxHeartbeatGapMs": 0,
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0
+      },
+      "initial": {
+        "totalMs": 390.6000000000349,
+        "heartbeatCount": 6,
+        "maxHeartbeatGapMs": 226.70000000001164,
+        "longTaskCount": 2,
+        "maxLongTaskMs": 215,
+        "render": {
+          "submitted": 9,
+          "applied": 9,
+          "uploadedBytes": 286208,
+          "applyMs": 16.099999999976717,
+          "keys": [
+            "0,0,0",
+            "0,0,1",
+            "0,0,2",
+            "1,0,0",
+            "1,0,1",
+            "1,0,2",
+            "2,0,0",
+            "2,0,1",
+            "2,0,2"
+          ],
+          "worker": {
+            "workerJobs": 9,
+            "fallbackJobs": 0,
+            "haloMs": 6.699999999953434,
+            "computeMs": 28.200000000128057,
+            "roundTripMs": 305.5000000000582,
+            "communicationAndSchedulingMs": 277.29999999993015,
+            "inputBytes": 1414944,
+            "outputBytes": 206336,
+            "maxOutputBytes": 33232,
+            "maxWorkerWorkspaceEstimateBytes": 0
+          },
+          "samplesCapped": false,
+          "queuedChunks": 0,
+          "usesWorker": true
+        }
+      },
+      "movement": {
+        "frames": 12,
+        "meanFrameMs": 120.625,
+        "p95FrameMs": 207.90000000002328,
+        "observedFPS": 8.290155440414507,
+        "meanSceneSubmitMs": 1.741666666668607,
+        "drawCallsRange": [
+          13,
+          13
+        ],
+        "activeIndicesRange": [
+          10032,
+          10032
+        ]
+      },
+      "operations": {
+        "selection": [
+          {
+            "totalMs": 3.8999999999650754,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 0,
+              "applied": 0,
+              "uploadedBytes": 0,
+              "applyMs": 0,
+              "keys": [],
+              "worker": {
+                "workerJobs": 0,
+                "fallbackJobs": 0,
+                "haloMs": 0,
+                "computeMs": 0,
+                "roundTripMs": 0,
+                "communicationAndSchedulingMs": 0,
+                "inputBytes": 0,
+                "outputBytes": 0,
+                "maxOutputBytes": 0,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 5,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 0,
+              "applied": 0,
+              "uploadedBytes": 0,
+              "applyMs": 0,
+              "keys": [],
+              "worker": {
+                "workerJobs": 0,
+                "fallbackJobs": 0,
+                "haloMs": 0,
+                "computeMs": 0,
+                "roundTripMs": 0,
+                "communicationAndSchedulingMs": 0,
+                "inputBytes": 0,
+                "outputBytes": 0,
+                "maxOutputBytes": 0,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 4.7999999999883585,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 0,
+              "applied": 0,
+              "uploadedBytes": 0,
+              "applyMs": 0,
+              "keys": [],
+              "worker": {
+                "workerJobs": 0,
+                "fallbackJobs": 0,
+                "haloMs": 0,
+                "computeMs": 0,
+                "roundTripMs": 0,
+                "communicationAndSchedulingMs": 0,
+                "inputBytes": 0,
+                "outputBytes": 0,
+                "maxOutputBytes": 0,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "placement": [
+          {
+            "totalMs": 105.79999999998836,
+            "heartbeatCount": 10,
+            "maxHeartbeatGapMs": 12.299999999988358,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 8.299999999988358,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 3.700000000069849,
+                "computeMs": 6.100000000034925,
+                "roundTripMs": 11.099999999976717,
+                "communicationAndSchedulingMs": 4.999999999941792,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 88.70000000001164,
+            "heartbeatCount": 8,
+            "maxHeartbeatGapMs": 11.5,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 288272,
+              "applyMs": 6.599999999918509,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 1.599999999976717,
+                "computeMs": 6.300000000104774,
+                "roundTripMs": 11.800000000046566,
+                "communicationAndSchedulingMs": 5.499999999941792,
+                "inputBytes": 1414944,
+                "outputBytes": 207824,
+                "maxOutputBytes": 34720,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 98.09999999997672,
+            "heartbeatCount": 9,
+            "maxHeartbeatGapMs": 12.800000000046566,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 288272,
+              "applyMs": 3.9999999998835847,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 2.900000000023283,
+                "computeMs": 6.099999999918509,
+                "roundTripMs": 11.000000000058208,
+                "communicationAndSchedulingMs": 4.900000000139698,
+                "inputBytes": 1414944,
+                "outputBytes": 207824,
+                "maxOutputBytes": 34720,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "removal": [
+          {
+            "totalMs": 111,
+            "heartbeatCount": 11,
+            "maxHeartbeatGapMs": 11.600000000034925,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 286208,
+              "applyMs": 4.699999999953434,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 1.5000000001164153,
+                "computeMs": 6.300000000046566,
+                "roundTripMs": 13.699999999953434,
+                "communicationAndSchedulingMs": 7.399999999906868,
+                "inputBytes": 1414944,
+                "outputBytes": 206336,
+                "maxOutputBytes": 33232,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 106.5,
+            "heartbeatCount": 10,
+            "maxHeartbeatGapMs": 11.5,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 3.6999999998370185,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 2.60000000015134,
+                "computeMs": 6.100000000034925,
+                "roundTripMs": 13.500000000058208,
+                "communicationAndSchedulingMs": 7.400000000023283,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 97.40000000002328,
+            "heartbeatCount": 9,
+            "maxHeartbeatGapMs": 11.899999999965075,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 3.099999999976717,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 3.6000000000349246,
+                "computeMs": 6.400000000023283,
+                "roundTripMs": 8.400000000023283,
+                "communicationAndSchedulingMs": 2,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "boundaryPlacement": [
+          {
+            "totalMs": 125,
+            "heartbeatCount": 12,
+            "maxHeartbeatGapMs": 14.5,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 9.099999999976717,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 2.200000000128057,
+                "computeMs": 6.000000000174623,
+                "roundTripMs": 17.79999999993015,
+                "communicationAndSchedulingMs": 11.799999999755528,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 4.2000000000116415,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 0,
+              "applied": 0,
+              "uploadedBytes": 0,
+              "applyMs": 0,
+              "keys": [],
+              "worker": {
+                "workerJobs": 0,
+                "fallbackJobs": 0,
+                "haloMs": 0,
+                "computeMs": 0,
+                "roundTripMs": 0,
+                "communicationAndSchedulingMs": 0,
+                "inputBytes": 0,
+                "outputBytes": 0,
+                "maxOutputBytes": 0,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 4.100000000034925,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 0,
+              "applied": 0,
+              "uploadedBytes": 0,
+              "applyMs": 0,
+              "keys": [],
+              "worker": {
+                "workerJobs": 0,
+                "fallbackJobs": 0,
+                "haloMs": 0,
+                "computeMs": 0,
+                "roundTripMs": 0,
+                "communicationAndSchedulingMs": 0,
+                "inputBytes": 0,
+                "outputBytes": 0,
+                "maxOutputBytes": 0,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "burstBoundary": [
+          {
+            "totalMs": 105.09999999997672,
+            "heartbeatCount": 10,
+            "maxHeartbeatGapMs": 14,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 5.699999999895226,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 1.4000000000814907,
+                "computeMs": 6.200000000069849,
+                "roundTripMs": 15.800000000046566,
+                "communicationAndSchedulingMs": 9.599999999976717,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 98.70000000001164,
+            "heartbeatCount": 9,
+            "maxHeartbeatGapMs": 13,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 3.0999999999185093,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 2.700000000128057,
+                "computeMs": 6.000000000058208,
+                "roundTripMs": 15.299999999988358,
+                "communicationAndSchedulingMs": 9.29999999993015,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 105.20000000001164,
+            "heartbeatCount": 10,
+            "maxHeartbeatGapMs": 12.899999999965075,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 287240,
+              "applyMs": 2.400000000023283,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 1.7000000000116415,
+                "computeMs": 7.199999999953434,
+                "roundTripMs": 9.099999999976717,
+                "communicationAndSchedulingMs": 1.900000000023283,
+                "inputBytes": 1414944,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33976,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "uiCut": [
+          {
+            "totalMs": 112.79999999998836,
+            "heartbeatCount": 10,
+            "maxHeartbeatGapMs": 22.20000000001164,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 10,
+              "applied": 10,
+              "uploadedBytes": 287240,
+              "applyMs": 5.399999999965075,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,0",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2",
+                "0,0,0"
+              ],
+              "worker": {
+                "workerJobs": 10,
+                "fallbackJobs": 0,
+                "haloMs": 1.4999999998835847,
+                "computeMs": 6.299999999930151,
+                "roundTripMs": 9.400000000139698,
+                "communicationAndSchedulingMs": 3.1000000002095476,
+                "inputBytes": 1572160,
+                "outputBytes": 207080,
+                "maxOutputBytes": 33232,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "chunkUnload": [
+          {
+            "totalMs": 305.6000000000349,
+            "heartbeatCount": 11,
+            "maxHeartbeatGapMs": 208.29999999998836,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 198,
+            "render": {
+              "submitted": 8,
+              "applied": 8,
+              "uploadedBytes": 250432,
+              "applyMs": 6.300000000046566,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2"
+              ],
+              "worker": {
+                "workerJobs": 8,
+                "fallbackJobs": 0,
+                "haloMs": 1.1999999998370185,
+                "computeMs": 6.2999999999883585,
+                "roundTripMs": 214.20000000006985,
+                "communicationAndSchedulingMs": 207.9000000000815,
+                "inputBytes": 1257728,
+                "outputBytes": 180544,
+                "maxOutputBytes": 34100,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "chunkLoad": [
+          {
+            "totalMs": 96.89999999996508,
+            "heartbeatCount": 9,
+            "maxHeartbeatGapMs": 11.900000000023283,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 286208,
+              "applyMs": 3.900000000023283,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2",
+                "1,0,0"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 2.599999999976717,
+                "computeMs": 6.400000000081491,
+                "roundTripMs": 12.099999999976717,
+                "communicationAndSchedulingMs": 5.699999999895226,
+                "inputBytes": 1414944,
+                "outputBytes": 206336,
+                "maxOutputBytes": 33232,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ],
+        "fullRebuild": [
+          {
+            "totalMs": 137.39999999996508,
+            "heartbeatCount": 13,
+            "maxHeartbeatGapMs": 11.900000000023283,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 286208,
+              "applyMs": 3.4000000000814907,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2",
+                "1,0,0"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 2.4999999999417923,
+                "computeMs": 6.599999999976717,
+                "roundTripMs": 10.399999999965075,
+                "communicationAndSchedulingMs": 3.7999999999883585,
+                "inputBytes": 1414944,
+                "outputBytes": 206336,
+                "maxOutputBytes": 33232,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 162.70000000001164,
+            "heartbeatCount": 13,
+            "maxHeartbeatGapMs": 28.400000000023283,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 286208,
+              "applyMs": 14.400000000023283,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2",
+                "1,0,0"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 16.500000000058208,
+                "computeMs": 5.799999999930151,
+                "roundTripMs": 42.199999999895226,
+                "communicationAndSchedulingMs": 36.399999999965075,
+                "inputBytes": 1414944,
+                "outputBytes": 206336,
+                "maxOutputBytes": 33232,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          },
+          {
+            "totalMs": 58.699999999953434,
+            "heartbeatCount": 5,
+            "maxHeartbeatGapMs": 10.099999999976717,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "render": {
+              "submitted": 9,
+              "applied": 9,
+              "uploadedBytes": 286208,
+              "applyMs": 4.299999999930151,
+              "keys": [
+                "0,0,0",
+                "0,0,1",
+                "0,0,2",
+                "1,0,1",
+                "1,0,2",
+                "2,0,0",
+                "2,0,1",
+                "2,0,2",
+                "1,0,0"
+              ],
+              "worker": {
+                "workerJobs": 9,
+                "fallbackJobs": 0,
+                "haloMs": 1.6999999999534339,
+                "computeMs": 5.800000000104774,
+                "roundTripMs": 11.500000000116415,
+                "communicationAndSchedulingMs": 5.7000000000116415,
+                "inputBytes": 1414944,
+                "outputBytes": 206336,
+                "maxOutputBytes": 33232,
+                "maxWorkerWorkspaceEstimateBytes": 0
+              },
+              "samplesCapped": false,
+              "queuedChunks": 0,
+              "usesWorker": true
+            }
+          }
+        ]
+      },
+      "memory": {
+        "stable": {
+          "voxelBytes": 1179648,
+          "cpuGeometryArrayBufferBytes": 286208,
+          "cpuGeometryJSNumbers": 35562,
+          "gpuLogicalBufferCapacityBytes": 351680,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 80,
+          "geometries": 20,
+          "meshes": 21,
+          "materials": 14,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 29400000
+        },
+        "after": {
+          "voxelBytes": 1179648,
+          "cpuGeometryArrayBufferBytes": 287240,
+          "cpuGeometryJSNumbers": 35562,
+          "gpuLogicalBufferCapacityBytes": 352640,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 84,
+          "geometries": 21,
+          "meshes": 23,
+          "materials": 15,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 29400000
+        },
+        "disposal": [
+          {
+            "voxelBytes": 1179648,
+            "cpuGeometryArrayBufferBytes": 287240,
+            "cpuGeometryJSNumbers": 35562,
+            "gpuLogicalBufferCapacityBytes": 352640,
+            "templateCachedPayloadBytes": 0,
+            "uniqueGPUBufferCount": 84,
+            "geometries": 21,
+            "meshes": 23,
+            "materials": 15,
+            "assetBlockObjects": 0,
+            "browserHeapEstimateBytes": 29400000
+          },
+          {
+            "voxelBytes": 1179648,
+            "cpuGeometryArrayBufferBytes": 287240,
+            "cpuGeometryJSNumbers": 35562,
+            "gpuLogicalBufferCapacityBytes": 352640,
+            "templateCachedPayloadBytes": 0,
+            "uniqueGPUBufferCount": 84,
+            "geometries": 21,
+            "meshes": 23,
+            "materials": 15,
+            "assetBlockObjects": 0,
+            "browserHeapEstimateBytes": 29400000
+          },
+          {
+            "voxelBytes": 1179648,
+            "cpuGeometryArrayBufferBytes": 287240,
+            "cpuGeometryJSNumbers": 35562,
+            "gpuLogicalBufferCapacityBytes": 352640,
+            "templateCachedPayloadBytes": 0,
+            "uniqueGPUBufferCount": 84,
+            "geometries": 21,
+            "meshes": 23,
+            "materials": 15,
+            "assetBlockObjects": 0,
+            "browserHeapEstimateBytes": 29400000
+          }
+        ]
+      },
+      "localizedAPI": false,
+      "renderSize": [
+        384,
+        256
+      ],
+      "navigationMs": 663.2917560000001,
+      "capabilities": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.0 Safari/537.36",
+        "webglVersion": 2,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpuAPI": true,
+        "webgpuAdapter": false,
+        "timerQueryAvailable": true
+      },
+      "errors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "rooms",
+      "scale": 1,
+      "hash": "2ddfa79f",
+      "storedVoxels": 21648,
+      "loadedChunks": 9,
+      "preparation": {
+        "totalMs": 16.79999999998836,
+        "heartbeatCount": 0,
+        "maxHeartbeatGapMs": 0,
+        "longTaskCount": 0,
+        "maxLongTaskMs": 0
+      },
+      "initial": {
+        "totalMs": 147.5,
+        "heartbeatCount": 0,
+        "maxHeartbeatGapMs": 0,
+        "longTaskCount": 1,
+        "maxLongTaskMs": 136
+      },
+      "clones": {
+        "totalMs": 154.79999999998836,
+        "heartbeatCount": 0,
+        "maxHeartbeatGapMs": 0,
+        "longTaskCount": 2,
+        "maxLongTaskMs": 84
+      },
+      "operations": {
+        "selection": [
+          {
+            "totalMs": 102.5,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 82
+          },
+          {
+            "totalMs": 42.800000000046566,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 39.70000000001164,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          {
+            "totalMs": 26.5,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 22.5,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          }
+        ],
+        "placement": [
+          {
+            "totalMs": 10,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          {
+            "totalMs": 8,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          {
+            "totalMs": 8.5,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          }
+        ],
+        "removal": [
+          {
+            "totalMs": 16.79999999998836,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          {
+            "totalMs": 4.2999999999883585,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          {
+            "totalMs": 4.300000000046566,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          }
+        ]
+      },
+      "movement": {
+        "frames": 12,
+        "meanFrameMs": 211.8166666666657,
+        "p95FrameMs": 616.7999999999884,
+        "observedFPS": 4.721063813045895,
+        "meanSceneSubmitMs": 1.5250000000087311,
+        "drawCallsRange": [
+          14,
+          14
+        ],
+        "activeIndicesRange": [
+          119820,
+          119820
+        ]
+      },
+      "memory": {
+        "before": {
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 0,
+          "cpuGeometryJSNumbers": 76,
+          "gpuLogicalBufferCapacityBytes": 256,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 8,
+          "geometries": 2,
+          "meshes": 2,
+          "materials": 3,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 24500000
+        },
+        "afterFirst": {
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 552448,
+          "cpuGeometryJSNumbers": 10060,
+          "gpuLogicalBufferCapacityBytes": 532736,
+          "templateCachedPayloadBytes": 266240,
+          "uniqueGPUBufferCount": 16,
+          "geometries": 4,
+          "meshes": 4,
+          "materials": 4,
+          "assetBlockObjects": 21648,
+          "browserHeapEstimateBytes": 24500000
+        },
+        "afterClones": {
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 3481088,
+          "cpuGeometryJSNumbers": 119884,
+          "gpuLogicalBufferCapacityBytes": 3461376,
+          "templateCachedPayloadBytes": 266240,
+          "uniqueGPUBufferCount": 60,
+          "geometries": 15,
+          "meshes": 15,
+          "materials": 4,
+          "assetBlockObjects": 21648,
+          "browserHeapEstimateBytes": 24500000
+        },
+        "cycles": [
+          {
+            "voxelBytes": 0,
+            "cpuGeometryArrayBufferBytes": 3481088,
+            "cpuGeometryJSNumbers": 120112,
+            "gpuLogicalBufferCapacityBytes": 3462144,
+            "templateCachedPayloadBytes": 266240,
+            "uniqueGPUBufferCount": 64,
+            "geometries": 16,
+            "meshes": 16,
+            "materials": 5,
+            "assetBlockObjects": 21648,
+            "browserHeapEstimateBytes": 24500000
+          },
+          {
+            "voxelBytes": 0,
+            "cpuGeometryArrayBufferBytes": 3481088,
+            "cpuGeometryJSNumbers": 120112,
+            "gpuLogicalBufferCapacityBytes": 3462144,
+            "templateCachedPayloadBytes": 266240,
+            "uniqueGPUBufferCount": 64,
+            "geometries": 16,
+            "meshes": 16,
+            "materials": 5,
+            "assetBlockObjects": 21648,
+            "browserHeapEstimateBytes": 24500000
+          },
+          {
+            "voxelBytes": 0,
+            "cpuGeometryArrayBufferBytes": 3481088,
+            "cpuGeometryJSNumbers": 120112,
+            "gpuLogicalBufferCapacityBytes": 3462144,
+            "templateCachedPayloadBytes": 266240,
+            "uniqueGPUBufferCount": 64,
+            "geometries": 16,
+            "meshes": 16,
+            "materials": 5,
+            "assetBlockObjects": 21648,
+            "browserHeapEstimateBytes": 24500000
+          }
+        ],
+        "afterRemoval": {
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 286208,
+          "cpuGeometryJSNumbers": 304,
+          "gpuLogicalBufferCapacityBytes": 267264,
+          "templateCachedPayloadBytes": 266240,
+          "uniqueGPUBufferCount": 16,
+          "geometries": 4,
+          "meshes": 4,
+          "materials": 5,
+          "assetBlockObjects": 21648,
+          "browserHeapEstimateBytes": 24500000
+        }
+      },
+      "renderSize": [
+        384,
+        256
+      ],
+      "navigationMs": 592.7947810000005,
+      "capabilities": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.0 Safari/537.36",
+        "webglVersion": 2,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpuAPI": true,
+        "webgpuAdapter": false,
+        "timerQueryAvailable": true
+      },
+      "errors": [
+        "EOF is not defined"
+      ]
+    }
+  ],
+  "browser": "131.0.6778.0",
+  "conditions": {
+    "engine": "chromium",
+    "requestedGPU": "software",
+    "customExecutable": false,
+    "headless": true
+  }
+}

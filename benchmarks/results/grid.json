@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-12T23:16:40.302Z",
+  "browser": "131.0.6778.0",
+  "warmupFrames": 5,
+  "frames": 30,
+  "viewport": [
+    800,
+    600
+  ],
+  "results": [
+    {
+      "mode": "legacy",
+      "frameMs": 277.7299999999969,
+      "fps": 3.6006193065207617,
+      "gridGeometryTriangles": 180000,
+      "drawCalls": 2
+    },
+    {
+      "mode": "shader",
+      "frameMs": 19.179999999996895,
+      "fps": 52.137643378527734,
+      "gridGeometryTriangles": 2,
+      "drawCalls": 2
+    }
+  ]
+}

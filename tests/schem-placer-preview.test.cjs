@@ -11,6 +11,7 @@ context.BABYLON = { VertexData: { CreateBox: () => ({ positions: [], indices: []
 context.window = context;
 context.document = { addEventListener: noop };
 vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(root, 'generated/voxel.js'), 'utf8'), context);
 vm.runInContext(fs.readFileSync(path.join(root, 'schem_placer-preview.js'), 'utf8'), context);
 // Accès au parseur réel dans son IIFE, sans lancer le navigateur ni Babylon.
 let placer = fs.readFileSync(path.join(root, 'schem_placer.js'), 'utf8');

@@ -74,6 +74,7 @@ const BABYLON = {
     Mesh: class { constructor(name, scene) { this.name = name; this.isPickable = true; } dispose() {} setVerticesData() {} },
     VertexData: class { constructor() {} applyToMesh(mesh) { mesh._vd = this; } },
     StandardMaterial: class { constructor() { this.specularColor = null; this.backFaceCulling = false; this.useVertexColors = false; } },
+    MeshBuilder: { CreateLineSystem(name, options, scene) { assert.ok(options.lines.every(s => s.length === 2)); return new BABYLON.LinesMesh(name, options.lines, scene); } },
     LinesMesh: class { constructor(name, lines, scene) { this.name = name; this.lines = lines; } dispose() {} },
     VertexBuffer: { ColorKind: 'color' },
 };

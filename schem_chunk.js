@@ -294,7 +294,7 @@ function buildChunk(j, meta, arr, metaIndex) {
                         j.nor.push(f.n[0], f.n[1], f.n[2]);
                     }
                     const col = colorFor(id);
-                    for (let v = 0; v < 6; v++) j.col.push(col[0], col[1], col[2], 1);
+                    for (let v = 0; v < 4; v++) j.col.push(col[0], col[1], col[2], 1);
                     j.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
                     j.faceBase.push(col[0], col[1], col[2], 1);
                     j.facesChunk.push(metaIndex);
@@ -333,8 +333,8 @@ function applyFaceColors(j, meta, selected) {
     if (!meta || meta.faceEnd <= meta.faceStart) return;
     const factor = selected ? 1 : 0.13;
     for (let f = meta.faceStart; f < meta.faceEnd; f++) {
-        const b = f * 4, v0 = f * 24;
-        for (let v = 0; v < 6; v++) {
+        const b = f * 4, v0 = f * 16;
+        for (let v = 0; v < 4; v++) {
             const ci = v0 + v * 4;
             j.col[ci] = j.faceBase[b] * factor;
             j.col[ci + 1] = j.faceBase[b + 1] * factor;
@@ -363,7 +363,7 @@ function applyChunkSelectionToMesh(metaIndex, selected) {
 }
 
 function clearPreview() {
-    if (previewMesh) { previewMesh.dispose(); previewMesh = null; }
+    if (previewMesh) { previewMesh.dispose(false, true); previewMesh = null; }
     buildJob = null;
     meshJob = null;
 }
@@ -382,7 +382,9 @@ function addBoxEdges(lines, x0, y0, z0) {
 
 function makeLinesMesh(name, lines, color, alpha) {
     if (!lines.length) return null;
-    const mesh = new BABYLON.LinesMesh(name, lines, scene);
+    const segments = [];
+    for (let i = 0; i < lines.length; i += 2) segments.push([lines[i], lines[i + 1]]);
+    const mesh = BABYLON.MeshBuilder.CreateLineSystem(name, { lines: segments }, scene);
     mesh.color = new BABYLON.Color3(color[0], color[1], color[2]);
     if ('alpha' in mesh) mesh.alpha = alpha;
     mesh.isPickable = false;

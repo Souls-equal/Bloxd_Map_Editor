@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-13T09:53:41.788Z",
+  "browser": "131.0.6778.0",
+  "basePath": "/Bloxd_Map_Editor/",
+  "report": [
+    {
+      "entry": "index.html",
+      "boot": true
+    },
+    {
+      "entry": "schem_placer.html",
+      "import": true,
+      "worker": true,
+      "greedyIndices": 39684,
+      "picking": true,
+      "rebuildAndCancellation": true,
+      "exportBytes": 23546
+    },
+    {
+      "entry": "asset_placer.html",
+      "assetClonePivotTransform": true,
+      "greedyIndices": 39684
+    },
+    {
+      "entry": "terrain_editor.html",
+      "terrain": {
+        "before": 90,
+        "raised": 95,
+        "undo": true,
+        "afterUndo": 90,
+        "redo": true,
+        "afterRedo": 95
+      }
+    },
+    {
+      "entry": "schem_chunk.html",
+      "importAndSelection": true
+    },
+    {
+      "entry": "schem_converter.html",
+      "boot": true
+    },
+    {
+      "entry": "schem_splitter.html",
+      "boot": true
+    },
+    {
+      "workerBlocked": false,
+      "same": true,
+      "usingWorker": true,
+      "sourceIntact": true
+    },
+    {
+      "workerBlocked": true,
+      "same": true,
+      "usingWorker": false,
+      "sourceIntact": true
+    },
+    {
+      "compatibility": {
+        "webglVersion": 1,
+        "gridTriangles": 2,
+        "gridReady": true,
+        "webgpuAPI": true,
+        "webgpuAdapter": false
+      }
+    }
+  ]
+}

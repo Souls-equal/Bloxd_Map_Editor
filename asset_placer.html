@@ -23,10 +23,7 @@
         et peint pendant le téléchargement ; l'ordre d'exécution — moteur 3D
         avant le code applicatif — est garanti par `defer`.
     -->
-    <link rel="preconnect" href="https://cdn.babylonjs.com">
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
-    <link rel="dns-prefetch" href="https://cdn.babylonjs.com">
-    <link rel="preload" as="script" href="https://cdn.babylonjs.com/babylon.js">
+    <link rel="preload" as="script" href="terrain_editor_babylon.min.js">
 
     <!-- Styles -->
     <link rel="stylesheet" href="asset_placer.css?v=hover-preview-2">
@@ -45,12 +42,13 @@
     -->
 
     <!-- Babylon.js (moteur 3D) — ~4 Mo, à charger avant le code de l'éditeur -->
-    <script defer src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script defer src="terrain_editor_babylon.min.js"></script>
     <!-- JSZip (uniquement pour l'export .zip des mondes découpés) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script defer src="vendor/jszip.min.js"></script>
 
     <!-- 0. Palette unifiée des couleurs de blocs (utilisée par tous les outils) -->
     <script defer src="block_colors.js"></script>
+<script defer src="generated/voxel.js"></script>
 
     <!-- 1. Utilitaires, données, moteur 3D, interaction & terrain -->
     <script defer src="asset_placer-core.js?v=hover-preview-2"></script>
