@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13T11:22:00.845Z",
+  "date": "2026-12-13T12:51:23.785Z",
   "browser": "131.0.6778.0",
   "basePath": "/Bloxd_Map_Editor/",
   "report": [
@@ -70,6 +70,12 @@
         "schemRealWorker": true,
         "schemFallback": true,
         "assetSharingHighlightDisposal": true
+      }
+    },
+    {
+      "globalPreviewRegressions": {
+        "splitterPreviewParityProgressAndDetection": true,
+        "converterMaterialLifecycle": true
       }
     }
   ]

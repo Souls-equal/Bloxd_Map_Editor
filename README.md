@@ -11,6 +11,8 @@ The repository remains a static GitHub Pages site. Visitors do not need to insta
 - [Repository audit and technology decisions](docs/architecture-audit.md)
 - [Measured results, migrated modules, tests and limitations](docs/performance-results.md)
 - [Phase 2 editing/asset correctness, matched benchmarks and baseline reconciliation](docs/phase2-editing-results.md)
+- [Phase 3 global performance and stress-test results](docs/phase3-global-results.md)
+- [Phase 3 pre-implementation bottleneck analysis](docs/phase3-bottlenecks.md)
 - [GitHub Pages deployment contract and verification status](docs/deployment.md)
 - [Existing asset-index build utility](tools/README.md)
 
@@ -46,6 +48,10 @@ node tools/report-benchmarks.mjs
 BENCH_LABEL=editing-before BENCH_REV=75aca1818c0b4369391b78025109d76955b97e6c node benchmarks/application.mjs --advanced
 BENCH_LABEL=editing-after node benchmarks/application.mjs --advanced
 node tools/report-editing.mjs
+# Phase 3: seven pages, six tools, 1,000-instance capacity and lifecycle probes
+BENCH_REV=f79f223 BENCH_LABEL=my-global-before npm run bench:global
+BENCH_LABEL=my-global-after npm run bench:global
+npm run report:global # uses the checked-in canonical paired results
 ```
 
 Raw results are in `benchmarks/results/`. Legacy meshing is frozen verbatim from the base revision in `benchmarks/legacy-append.js`, not reconstructed as a slower strawman. Browser voxel A/B uses 15 warmup + 90 measured frames at 800×600. The grid test separately uses application antialiasing settings. On a software GPU the legacy million-voxel run can take several minutes. A five-million-voxel legacy CPU failure is expected and explicitly recorded rather than estimated.

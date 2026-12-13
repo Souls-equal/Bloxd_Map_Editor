@@ -10,7 +10,9 @@
     "bench:browser": "node benchmarks/browser.mjs",
     "build:check": "node tools/build.mjs --check",
     "bench:application": "node benchmarks/application.mjs",
-    "validate": "npm run typecheck && npm run build:check && npm test && npm run test:browser"
+    "validate": "npm run typecheck && npm run build:check && npm test && npm run test:browser",
+    "bench:global": "node benchmarks/global-runner.mjs",
+    "report:global": "node tools/report-global.mjs"
   },
   "devDependencies": {
     "@sparticuz/chromium": "131.0.1",
