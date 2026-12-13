@@ -1,0 +1,726 @@
+{
+  "label": "global-supplement-before",
+  "baseline": "f79f223",
+  "head": "f79f22383ebd90142f429b0617331f9f18bd35f0",
+  "browser": "131.0.6778.0",
+  "conditions": {
+    "engine": "chromium",
+    "requestedGPU": "software",
+    "customExecutable": false,
+    "headless": true
+  },
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logicalCPUs": 2,
+  "platform": "linux",
+  "date": "2026-12-13T12:08:13.138Z",
+  "cases": [],
+  "sourceFiles": {
+    "index.html": "e41fc84c23d7dd6e1545cc42a88768f5f91298a79f9bb3a587b73ef2e0413329",
+    "schem_placer.html": "b5a5701fbc7389e9b260d615ede9c5d18000687aa1f1b80143d2e7aee3706ecc",
+    "asset_placer.html": "a28b0a916fc2ffde317840c65b4fc27a52c0249f45f58cd0792b0086d26ba75b",
+    "terrain_editor.html": "4f0b5fa08a84f7057548b32e61d8bcc25fcd1a3e5362382c4d6cca47173bb37f",
+    "schem_splitter.html": "4abe57407ae260d5ded5b187ea54f3884f53cc49fb914b1a709edbf12147327b",
+    "schem_converter.html": "9905256844bcb82456e2a9129482e18ca3c0d0914df373e154457d512941ec51",
+    "schem_chunk.html": "b987b85c5d8c8dcd3104349d4a2137f0dacd6c8f4945e7ce1215385e7b198e79",
+    "shell.js": "9acd3e5b261f53ce7cfcf8414670efa7bb55d42ad5994c5cef05e0388f281428",
+    "asset_placer-core.js": "690d353764326319b057d03c1f5ca57f81572db3da8d4b168787aca6726daad2",
+    "asset_placer-ui.js": "868d8800fc2a3c1cd7b6d06a528a2357203ab3854106463a04aed50c61b9b58b",
+    "schem_placer.js": "f2ca26f3e0e54a5e72f14bea0784f1cadcf07a97e5bdaff679c67912a2ed3c8c",
+    "schem_splitter.js": "5c3da8cf787770c9c61c65c47895553901c31ea747cd49c40c9741ceca9ce539",
+    "schem_converter.js": "b0503540e428855545d1ae588b8c99bd8c5631068cf74f6639f82cab9438b252",
+    "schem_chunk.js": "2be132bff6d8a0054c15a2a62b3fc377aa776432968245350b7dfcedf0c88cd8",
+    "terrain_editor.js": "f4717e07006671a128e79ed1560ea7c8c4650a55bcdb47a00f4ed2a83e757146",
+    "generated/voxel.js": "681defadad3e73a3bce79e94ba6080964e170a23bf678a66835b82b7d7a7df90",
+    "generated/voxel-worker.js": "e069465e3fc4dbf1eb4ea8e1d9900169b0c635e04a9db2ce918508c038cbfb4d",
+    "benchmarks/global-page.js": "342886f3544a5347957fe8c977b09807b24d109ba6288a4f914018650cd36653",
+    "benchmarks/global-instrument.mjs": "a363c1f81494b10ec815510b4c44f502f864360ae2d4b3294d9f1a988f3f80b3",
+    "benchmarks/profile-tools.js": "7673b79c343a42eed16ed654b9185762d4fc6735b1f6885d647425b059891367"
+  },
+  "sourceSHA256": "df02791484fa9f731622ae8f7a35ac80ac81127095da61e9176cc77a5684c5c5",
+  "assetProgress": [
+    {
+      "name": "random-fragments",
+      "count": 1,
+      "result": {
+        "count": 1,
+        "creation": {
+          "totalMs": 482.90000000037253,
+          "actionCpuMs": 471.8000000002794,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 483,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "operations": {
+          "select": {
+            "totalMs": 694.2000000001863,
+            "actionCpuMs": 693.6000000000931,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 694.3000000002794,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 696
+          },
+          "warmSelect": {
+            "totalMs": 0.5,
+            "actionCpuMs": 0.2999999998137355,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.6000000000931323,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "transforms": {
+            "totalMs": 24.09999999962747,
+            "actionCpuMs": 0.19999999972060323,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 24.09999999962747,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "picking": {
+            "totalMs": 111.60000000009313,
+            "actionCpuMs": 107.60000000009313,
+            "heartbeatCount": 2,
+            "maxHeartbeatGapMs": 108.10000000009313,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 107
+          }
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 209.51818181815642,
+          "medianMs": 218.59999999962747,
+          "p90Ms": 332.1999999997206,
+          "p95Ms": 348.8000000002794,
+          "p99Ms": 348.8000000002794,
+          "maxMs": 348.8000000002794,
+          "over50ms": 10,
+          "over100ms": 10,
+          "observedFPS": 4.77285546925905,
+          "meanRenderSubmitMs": 0.8916666666045785,
+          "drawCalls": [
+            3,
+            3
+          ],
+          "activeIndices": [
+            266040,
+            266040
+          ],
+          "samples": [
+            8.600000000093132,
+            106.29999999981374,
+            235.10000000009313,
+            332.1999999997206,
+            348.8000000002794,
+            208.5,
+            178.79999999981374,
+            228.70000000018626,
+            217.29999999981374,
+            221.8000000002794,
+            218.59999999962747
+          ]
+        },
+        "overview": {
+          "count": 7,
+          "meanMs": 185.3999999999734,
+          "medianMs": 191.3000000002794,
+          "p90Ms": 285.89999999990687,
+          "p95Ms": 285.89999999990687,
+          "p99Ms": 285.89999999990687,
+          "maxMs": 285.89999999990687,
+          "over50ms": 6,
+          "over100ms": 6,
+          "observedFPS": 5.3937432578217015,
+          "meanRenderSubmitMs": 0.7999999999883585,
+          "drawCalls": [
+            3,
+            3
+          ],
+          "activeIndices": [
+            266040,
+            266040
+          ],
+          "samples": [
+            2.2000000001862645,
+            220.6999999997206,
+            219.8000000002794,
+            285.89999999990687,
+            188.29999999981374,
+            191.3000000002794,
+            189.59999999962747
+          ]
+        },
+        "memory": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 15252272,
+          "cpuGeometryJSNumbers": 266104,
+          "gpuLogicalBufferCapacityBytes": 14188416,
+          "templateCachedPayloadBytes": 14188160,
+          "uniqueGPUBufferCount": 16,
+          "geometries": 4,
+          "meshes": 5,
+          "materials": 4,
+          "assetBlockObjects": 8791,
+          "browserHeapEstimateBytes": 68000000,
+          "domNodes": 3848,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        }
+      }
+    },
+    {
+      "name": "random-fragments",
+      "count": 12,
+      "result": {
+        "count": 12,
+        "creation": {
+          "totalMs": 1.8999999999068677,
+          "actionCpuMs": 1.7000000001862645,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 1.8999999999068677,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "operations": {
+          "select": {
+            "totalMs": 0.5,
+            "actionCpuMs": 0.39999999990686774,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.5,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "warmSelect": {
+            "totalMs": 0.10000000009313226,
+            "actionCpuMs": 0.10000000009313226,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.10000000009313226,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "transforms": {
+            "totalMs": 4.199999999720603,
+            "actionCpuMs": 0,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 4.2999999998137355,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "picking": {
+            "totalMs": 246,
+            "actionCpuMs": 239.8000000002794,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 240,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 240
+          }
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 334.51818181819874,
+          "medianMs": 367.70000000018626,
+          "p90Ms": 431.20000000018626,
+          "p95Ms": 491.20000000018626,
+          "p99Ms": 491.20000000018626,
+          "maxMs": 491.20000000018626,
+          "over50ms": 11,
+          "over100ms": 11,
+          "observedFPS": 2.9893741337607533,
+          "meanRenderSubmitMs": 1.049999999968956,
+          "drawCalls": [
+            5,
+            5
+          ],
+          "activeIndices": [
+            798096,
+            798096
+          ],
+          "samples": [
+            192,
+            202.29999999981374,
+            431.20000000018626,
+            491.20000000018626,
+            125.89999999990687,
+            372.6999999997206,
+            351.60000000009313,
+            367.70000000018626,
+            357.39999999990687,
+            369.60000000009313,
+            418.10000000009313
+          ]
+        },
+        "overview": {
+          "count": 7,
+          "meanMs": 723.1857142856877,
+          "medianMs": 901.1000000000931,
+          "p90Ms": 1149.3999999999069,
+          "p95Ms": 1149.3999999999069,
+          "p99Ms": 1149.3999999999069,
+          "maxMs": 1149.3999999999069,
+          "over50ms": 7,
+          "over100ms": 7,
+          "observedFPS": 1.382770677360144,
+          "meanRenderSubmitMs": 1.3250000000116415,
+          "drawCalls": [
+            14,
+            14
+          ],
+          "activeIndices": [
+            3192348,
+            3192348
+          ],
+          "samples": [
+            366.39999999990687,
+            371.60000000009313,
+            365.79999999981374,
+            1149.3999999999069,
+            957,
+            951,
+            901.1000000000931
+          ]
+        },
+        "memory": {
+          "highlightEntries": 1,
+          "highlightLogicalBufferBytes": 8882384,
+          "highlightJSNumbers": 2696438,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 15252272,
+          "cpuGeometryJSNumbers": 266332,
+          "gpuLogicalBufferCapacityBytes": 14189184,
+          "templateCachedPayloadBytes": 14188160,
+          "uniqueGPUBufferCount": 20,
+          "geometries": 5,
+          "meshes": 17,
+          "materials": 5,
+          "assetBlockObjects": 8791,
+          "browserHeapEstimateBytes": 68000000,
+          "domNodes": 3848,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        }
+      }
+    },
+    {
+      "name": "random-fragments",
+      "count": 48,
+      "result": {
+        "count": 48,
+        "creation": {
+          "totalMs": 3.2000000001862645,
+          "actionCpuMs": 3,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 3.2000000001862645,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "operations": {
+          "select": {
+            "totalMs": 0.6000000000931323,
+            "actionCpuMs": 0.39999999990686774,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.6000000000931323,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "warmSelect": {
+            "totalMs": 0.2999999998137355,
+            "actionCpuMs": 0.20000000018626451,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.2999999998137355,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "transforms": {
+            "totalMs": 4.2000000001862645,
+            "actionCpuMs": 0,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 4.2000000001862645,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "picking": {
+            "totalMs": 749.1000000000931,
+            "actionCpuMs": 744.8999999999069,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 745.1000000000931,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 744
+          }
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 754.3181818181819,
+          "medianMs": 848.9000000003725,
+          "p90Ms": 1084.7000000001863,
+          "p95Ms": 1709,
+          "p99Ms": 1709,
+          "maxMs": 1709,
+          "over50ms": 11,
+          "over100ms": 11,
+          "observedFPS": 1.3257005122024705,
+          "meanRenderSubmitMs": 1.1333333333022892,
+          "drawCalls": [
+            8,
+            8
+          ],
+          "activeIndices": [
+            1596180,
+            1596180
+          ],
+          "samples": [
+            909.3999999999069,
+            1709,
+            1084.7000000001863,
+            192.79999999981374,
+            848.9000000003725,
+            579.5,
+            569,
+            1074.6999999997206,
+            129.20000000018626,
+            1072.6000000000931,
+            127.6999999997206
+          ]
+        },
+        "overview": {
+          "skipped": "Complex all-visible rasterization capped at 12 instances on software GPU; dispersed/culling test still runs."
+        },
+        "memory": {
+          "highlightEntries": 1,
+          "highlightLogicalBufferBytes": 8882384,
+          "highlightJSNumbers": 2696438,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 15252272,
+          "cpuGeometryJSNumbers": 266332,
+          "gpuLogicalBufferCapacityBytes": 14189184,
+          "templateCachedPayloadBytes": 14188160,
+          "uniqueGPUBufferCount": 20,
+          "geometries": 5,
+          "meshes": 53,
+          "materials": 5,
+          "assetBlockObjects": 8791,
+          "browserHeapEstimateBytes": 68000000,
+          "domNodes": 3914,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        }
+      }
+    },
+    {
+      "name": "random-fragments",
+      "count": 100,
+      "result": {
+        "count": 100,
+        "creation": {
+          "totalMs": 5.7999999998137355,
+          "actionCpuMs": 4.699999999720603,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 5.7999999998137355,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "operations": {
+          "select": {
+            "totalMs": 0.39999999990686774,
+            "actionCpuMs": 0.3000000002793968,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.39999999990686774,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "warmSelect": {
+            "totalMs": 0.20000000018626451,
+            "actionCpuMs": 0.20000000018626451,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.20000000018626451,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "transforms": {
+            "totalMs": 4.100000000093132,
+            "actionCpuMs": 0,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 4.100000000093132,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "picking": {
+            "totalMs": 1254.6999999997206,
+            "actionCpuMs": 1200.3999999999069,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 1253.6999999997206,
+            "longTaskCount": 2,
+            "maxLongTaskMs": 1200
+          }
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 1068.0727272727104,
+          "medianMs": 1217.1000000000931,
+          "p90Ms": 2291.7000000001863,
+          "p95Ms": 2446.6999999997206,
+          "p99Ms": 2446.6999999997206,
+          "maxMs": 2446.6999999997206,
+          "over50ms": 11,
+          "over100ms": 9,
+          "observedFPS": 0.936265831404073,
+          "meanRenderSubmitMs": 1.6166666666977108,
+          "drawCalls": [
+            17,
+            17
+          ],
+          "activeIndices": [
+            3990432,
+            3990432
+          ],
+          "samples": [
+            637.7999999998137,
+            1182,
+            72.90000000037253,
+            55.39999999990687,
+            2446.6999999997206,
+            1217.1000000000931,
+            1250.5,
+            2291.7000000001863,
+            128,
+            1219.6000000000931,
+            1247.0999999996275
+          ]
+        },
+        "overview": {
+          "skipped": "Complex all-visible rasterization capped at 12 instances on software GPU; dispersed/culling test still runs."
+        },
+        "memory": {
+          "highlightEntries": 1,
+          "highlightLogicalBufferBytes": 8882384,
+          "highlightJSNumbers": 2696438,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 15252272,
+          "cpuGeometryJSNumbers": 266332,
+          "gpuLogicalBufferCapacityBytes": 14189184,
+          "templateCachedPayloadBytes": 14188160,
+          "uniqueGPUBufferCount": 20,
+          "geometries": 5,
+          "meshes": 105,
+          "materials": 5,
+          "assetBlockObjects": 8791,
+          "browserHeapEstimateBytes": 68000000,
+          "domNodes": 4130,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        }
+      }
+    },
+    {
+      "name": "random-fragments",
+      "count": 250,
+      "result": {
+        "count": 250,
+        "creation": {
+          "totalMs": 21.100000000093132,
+          "actionCpuMs": 20.5,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 21.100000000093132,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "operations": {
+          "select": {
+            "totalMs": 0.599999999627471,
+            "actionCpuMs": 0.39999999990686774,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.6999999997206032,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "warmSelect": {
+            "totalMs": 0.20000000018626451,
+            "actionCpuMs": 0.20000000018626451,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.20000000018626451,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "transforms": {
+            "totalMs": 4.2999999998137355,
+            "actionCpuMs": 0.10000000009313226,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 4.2999999998137355,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "picking": {
+            "totalMs": 3875.8000000002794,
+            "actionCpuMs": 3791.7000000001863,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 3873.7000000001863,
+            "longTaskCount": 2,
+            "maxLongTaskMs": 3791
+          }
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 3860.672727272761,
+          "medianMs": 4373.399999999907,
+          "p90Ms": 6726.199999999721,
+          "p95Ms": 9802.799999999814,
+          "p99Ms": 9802.799999999814,
+          "maxMs": 9802.799999999814,
+          "over50ms": 10,
+          "over100ms": 9,
+          "observedFPS": 0.25902221468702824,
+          "meanRenderSubmitMs": 1.9999999999611948,
+          "drawCalls": [
+            53,
+            53
+          ],
+          "activeIndices": [
+            13567440,
+            13567440
+          ],
+          "samples": [
+            2485.2000000001863,
+            14.899999999906868,
+            57.700000000186265,
+            6726.199999999721,
+            3614.7000000001863,
+            125.70000000018626,
+            4373.399999999907,
+            5254.199999999721,
+            5011.700000000186,
+            9802.799999999814,
+            5000.9000000003725
+          ]
+        },
+        "overview": {
+          "skipped": "Complex all-visible rasterization capped at 12 instances on software GPU; dispersed/culling test still runs."
+        },
+        "memory": {
+          "highlightEntries": 1,
+          "highlightLogicalBufferBytes": 8882384,
+          "highlightJSNumbers": 2696438,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 15252272,
+          "cpuGeometryJSNumbers": 266332,
+          "gpuLogicalBufferCapacityBytes": 14189184,
+          "templateCachedPayloadBytes": 14188160,
+          "uniqueGPUBufferCount": 20,
+          "geometries": 5,
+          "meshes": 255,
+          "materials": 5,
+          "assetBlockObjects": 8791,
+          "browserHeapEstimateBytes": 68000000,
+          "domNodes": 4442,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        }
+      }
+    },
+    {
+      "name": "random-fragments",
+      "count": 500,
+      "result": {
+        "count": 500,
+        "creation": {
+          "totalMs": 24.300000000279397,
+          "actionCpuMs": 24.100000000093132,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 24.40000000037253,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "operations": {
+          "select": {
+            "totalMs": 0.2999999998137355,
+            "actionCpuMs": 0.19999999972060323,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.2999999998137355,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "warmSelect": {
+            "totalMs": 0.10000000009313226,
+            "actionCpuMs": 0,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 0.20000000018626451,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "transforms": {
+            "totalMs": 4.099999999627471,
+            "actionCpuMs": 0,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 4.099999999627471,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0
+          },
+          "picking": {
+            "totalMs": 5940.200000000186,
+            "actionCpuMs": 5408.9000000003725,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 5932.300000000279,
+            "longTaskCount": 2,
+            "maxLongTaskMs": 5409
+          }
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 12339.627272727264,
+          "medianMs": 15423.700000000186,
+          "p90Ms": 21271.299999999814,
+          "p95Ms": 32117.600000000093,
+          "p99Ms": 32117.600000000093,
+          "maxMs": 32117.600000000093,
+          "over50ms": 10,
+          "over100ms": 8,
+          "observedFPS": 0.08103972493643913,
+          "meanRenderSubmitMs": 3.4583333333333335,
+          "drawCalls": [
+            161,
+            169
+          ],
+          "activeIndices": [
+            42298464,
+            44426688
+          ],
+          "samples": [
+            8.100000000093132,
+            8525.399999999907,
+            73.6999999997206,
+            60.200000000186265,
+            21271.299999999814,
+            10699.600000000093,
+            15423.700000000186,
+            15725.299999999814,
+            15941.80000000028,
+            15889.19999999972,
+            32117.600000000093
+          ]
+        },
+        "overview": {
+          "skipped": "Complex all-visible rasterization capped at 12 instances on software GPU; dispersed/culling test still runs."
+        },
+        "memory": {
+          "highlightEntries": 1,
+          "highlightLogicalBufferBytes": 8882384,
+          "highlightJSNumbers": 2696438,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 15252272,
+          "cpuGeometryJSNumbers": 266332,
+          "gpuLogicalBufferCapacityBytes": 14189184,
+          "templateCachedPayloadBytes": 14188160,
+          "uniqueGPUBufferCount": 20,
+          "geometries": 5,
+          "meshes": 505,
+          "materials": 5,
+          "assetBlockObjects": 8791,
+          "browserHeapEstimateBytes": 68000000,
+          "domNodes": 5342,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        }
+      }
+    }
+  ]
+}

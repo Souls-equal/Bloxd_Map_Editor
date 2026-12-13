@@ -1,0 +1,184 @@
+{
+  "label": "global-library-before",
+  "baseline": "f79f223",
+  "head": "f79f22383ebd90142f429b0617331f9f18bd35f0",
+  "browser": "131.0.6778.0",
+  "conditions": {
+    "engine": "chromium",
+    "requestedGPU": "software",
+    "customExecutable": false,
+    "headless": true
+  },
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logicalCPUs": 2,
+  "platform": "linux",
+  "date": "2026-12-13T12:50:08.074Z",
+  "cases": [
+    {
+      "kind": "startup",
+      "name": "asset",
+      "elapsedMs": 2579.361253,
+      "navigation": {
+        "name": "http://127.0.0.1:40501/Bloxd_Map_Editor/asset_placer.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 545.0999999996275,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.19999999925494194,
+        "domainLookupStart": 24.299999999813735,
+        "domainLookupEnd": 24.299999999813735,
+        "connectStart": 24.299999999813735,
+        "secureConnectionStart": 0,
+        "connectEnd": 24.5,
+        "requestStart": 24.59999999962747,
+        "responseStart": 29.299999999813735,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 29.799999999813735,
+        "transferSize": 3887,
+        "encodedBodySize": 3587,
+        "decodedBodySize": 3587,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 42.59999999962747,
+        "domContentLoadedEventStart": 489,
+        "domContentLoadedEventEnd": 539.0999999996275,
+        "domComplete": 545,
+        "loadEventStart": 545,
+        "loadEventEnd": 545.0999999996275,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 222.30000000074506
+        },
+        {
+          "file": "asset_placer-core.js",
+          "encodedBytes": 136419,
+          "decodedBytes": 136419,
+          "durationMs": 21
+        },
+        {
+          "file": "block_colors.js",
+          "encodedBytes": 13839,
+          "decodedBytes": 13839,
+          "durationMs": 38.700000000186265
+        },
+        {
+          "file": "voxel.js",
+          "encodedBytes": 14614,
+          "decodedBytes": 14614,
+          "durationMs": 40.90000000037253
+        },
+        {
+          "file": "jszip.min.js",
+          "encodedBytes": 97631,
+          "decodedBytes": 97631,
+          "durationMs": 36.90000000037253
+        },
+        {
+          "file": "asset_placer-ui.js",
+          "encodedBytes": 139202,
+          "decodedBytes": 139202,
+          "durationMs": 24.200000000186265
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 33.5
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 33.19999999925494
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 490.09999999962747,
+            "ms": 30.40000000037253
+          }
+        ],
+        "uploadCalls": 2,
+        "uploadBytes": 240,
+        "longTasks": [
+          202,
+          64
+        ],
+        "workersCreated": 0,
+        "workersTerminated": 0,
+        "stages": {}
+      },
+      "heapEstimateBytes": 24500000,
+      "domNodes": 3838,
+      "libraryEntries": 922,
+      "memory": {
+        "highlightEntries": 0,
+        "highlightLogicalBufferBytes": 0,
+        "highlightJSNumbers": 0,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 76,
+        "gpuLogicalBufferCapacityBytes": 256,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 8,
+        "geometries": 2,
+        "meshes": 2,
+        "materials": 3,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 24500000,
+        "domNodes": 3843,
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 4,
+      "controlsReadyProxyMs": 706.315073,
+      "libraryReadyProxyMs": 713.023414
+    }
+  ],
+  "productionRevision": "f79f223",
+  "sourceFiles": {
+    "index.html": "e41fc84c23d7dd6e1545cc42a88768f5f91298a79f9bb3a587b73ef2e0413329",
+    "schem_placer.html": "b5a5701fbc7389e9b260d615ede9c5d18000687aa1f1b80143d2e7aee3706ecc",
+    "asset_placer.html": "a28b0a916fc2ffde317840c65b4fc27a52c0249f45f58cd0792b0086d26ba75b",
+    "terrain_editor.html": "4f0b5fa08a84f7057548b32e61d8bcc25fcd1a3e5362382c4d6cca47173bb37f",
+    "schem_splitter.html": "4abe57407ae260d5ded5b187ea54f3884f53cc49fb914b1a709edbf12147327b",
+    "schem_converter.html": "9905256844bcb82456e2a9129482e18ca3c0d0914df373e154457d512941ec51",
+    "schem_chunk.html": "b987b85c5d8c8dcd3104349d4a2137f0dacd6c8f4945e7ce1215385e7b198e79",
+    "shell.js": "9acd3e5b261f53ce7cfcf8414670efa7bb55d42ad5994c5cef05e0388f281428",
+    "asset_placer-core.js": "690d353764326319b057d03c1f5ca57f81572db3da8d4b168787aca6726daad2",
+    "asset_placer-ui.js": "868d8800fc2a3c1cd7b6d06a528a2357203ab3854106463a04aed50c61b9b58b",
+    "schem_placer.js": "f2ca26f3e0e54a5e72f14bea0784f1cadcf07a97e5bdaff679c67912a2ed3c8c",
+    "schem_splitter.js": "5c3da8cf787770c9c61c65c47895553901c31ea747cd49c40c9741ceca9ce539",
+    "schem_converter.js": "b0503540e428855545d1ae588b8c99bd8c5631068cf74f6639f82cab9438b252",
+    "schem_chunk.js": "2be132bff6d8a0054c15a2a62b3fc377aa776432968245350b7dfcedf0c88cd8",
+    "terrain_editor.js": "f4717e07006671a128e79ed1560ea7c8c4650a55bcdb47a00f4ed2a83e757146",
+    "generated/voxel.js": "681defadad3e73a3bce79e94ba6080964e170a23bf678a66835b82b7d7a7df90",
+    "generated/voxel-worker.js": "e069465e3fc4dbf1eb4ea8e1d9900169b0c635e04a9db2ce918508c038cbfb4d",
+    "benchmarks/global-page.js": "3ebb8e6deea8fb7f895ae953b8daa623ada8dd25d5e9811eb89dc7752f9ee038",
+    "benchmarks/global-instrument.mjs": "a363c1f81494b10ec815510b4c44f502f864360ae2d4b3294d9f1a988f3f80b3",
+    "benchmarks/profile-tools.js": "7673b79c343a42eed16ed654b9185762d4fc6735b1f6885d647425b059891367"
+  },
+  "sourceSHA256": "1d212a38254d11effb965622145b971c8db420ef26ef1d9dd4ba9e70403ece80"
+}

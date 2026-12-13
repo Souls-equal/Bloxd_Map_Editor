@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {environment} from '../tools/browser-env.mjs';
 import {optimizationBrowserTests} from './optimization-browser.mjs';
+import {globalPreviewRegressions} from './global-browser.mjs';
 const env=await environment();const report=[];
 try {
   for(const entry of ['index.html','schem_placer.html','asset_placer.html','terrain_editor.html','schem_chunk.html','schem_converter.html','schem_splitter.html']) {
@@ -109,5 +110,6 @@ try {
     });assert.equal(compatibility.webglVersion,1);assert.equal(compatibility.gridTriangles,2);assert.equal(compatibility.gridReady,true);report.push({compatibility});await page.close();
   }
   report.push({optimizationRegressions:await optimizationBrowserTests(env)});
+  report.push({globalPreviewRegressions:await globalPreviewRegressions(env)});
   await fs.writeFile('benchmarks/results/integration.json',JSON.stringify({date:new Date().toISOString(),browser:env.browser.version(),basePath:'/Bloxd_Map_Editor/',report},null,2)+'\n');
 } finally {await env.close();}

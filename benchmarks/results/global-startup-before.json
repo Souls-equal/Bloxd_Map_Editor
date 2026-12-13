@@ -1,0 +1,926 @@
+{
+  "label": "global-startup-before",
+  "baseline": "f79f223",
+  "head": "f79f22383ebd90142f429b0617331f9f18bd35f0",
+  "browser": "131.0.6778.0",
+  "conditions": {
+    "engine": "chromium",
+    "requestedGPU": "software",
+    "customExecutable": false,
+    "headless": true
+  },
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logicalCPUs": 2,
+  "platform": "linux",
+  "date": "2026-12-13T11:50:53.511Z",
+  "cases": [
+    {
+      "kind": "startup",
+      "name": "index",
+      "elapsedMs": 211.32614999999998,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/index.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 112.60000000009313,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.10000000009313226,
+        "domainLookupStart": 21.100000000093132,
+        "domainLookupEnd": 21.100000000093132,
+        "connectStart": 21.100000000093132,
+        "secureConnectionStart": 0,
+        "connectEnd": 21.300000000046566,
+        "requestStart": 21.4000000001397,
+        "responseStart": 26.4000000001397,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 27.100000000093132,
+        "transferSize": 12609,
+        "encodedBodySize": 12309,
+        "decodedBodySize": 12309,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 108,
+        "domContentLoadedEventStart": 108.9000000001397,
+        "domContentLoadedEventEnd": 110.9000000001397,
+        "domComplete": 112.60000000009313,
+        "loadEventStart": 112.60000000009313,
+        "loadEventEnd": 112.60000000009313,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "hub.js",
+          "encodedBytes": 45190,
+          "decodedBytes": 45190,
+          "durationMs": 20
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 22.100000000093132
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 22.799999999813735
+        },
+        {
+          "file": "shell.js",
+          "encodedBytes": 3467,
+          "decodedBytes": 3467,
+          "durationMs": 22.299999999813735
+        }
+      ],
+      "metrics": {
+        "engineInit": [],
+        "uploadCalls": 0,
+        "uploadBytes": 0,
+        "longTasks": [],
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 10000000,
+      "domNodes": 190,
+      "libraryEntries": null,
+      "controlsReadyProxyMs": 157.37180400000005
+    },
+    {
+      "kind": "startup",
+      "name": "schem",
+      "elapsedMs": 1895.8511279999998,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/schem_placer.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 596.6999999999534,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.09999999986030161,
+        "domainLookupStart": 2.3999999999068677,
+        "domainLookupEnd": 2.3999999999068677,
+        "connectStart": 2.3999999999068677,
+        "secureConnectionStart": 0,
+        "connectEnd": 2.5999999998603016,
+        "requestStart": 2.699999999953434,
+        "responseStart": 3.699999999953434,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 4.099999999860302,
+        "transferSize": 13433,
+        "encodedBodySize": 13133,
+        "decodedBodySize": 13133,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 16.699999999953434,
+        "domContentLoadedEventStart": 528.3999999999069,
+        "domContentLoadedEventEnd": 595.5999999998603,
+        "domComplete": 596.5999999998603,
+        "loadEventStart": 596.5999999998603,
+        "loadEventEnd": 596.6999999999534,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 226.39999999990687
+        },
+        {
+          "file": "jszip.min.js",
+          "encodedBytes": 97631,
+          "decodedBytes": 97631,
+          "durationMs": 26.200000000186265
+        },
+        {
+          "file": "schem_placer-preview.js",
+          "encodedBytes": 7399,
+          "decodedBytes": 7399,
+          "durationMs": 21
+        },
+        {
+          "file": "voxel.js",
+          "encodedBytes": 14614,
+          "decodedBytes": 14614,
+          "durationMs": 33
+        },
+        {
+          "file": "block_colors.js",
+          "encodedBytes": 13839,
+          "decodedBytes": 13839,
+          "durationMs": 29.699999999953434
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 30.699999999953434
+        },
+        {
+          "file": "schem_placer.js",
+          "encodedBytes": 146262,
+          "decodedBytes": 146262,
+          "durationMs": 30.199999999953434
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 30.9000000001397
+        },
+        {
+          "file": "voxel-worker.js",
+          "encodedBytes": 3604,
+          "decodedBytes": 3604,
+          "durationMs": -122.60000000009313
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 528.8999999999069,
+            "ms": 32.300000000046566
+          }
+        ],
+        "uploadCalls": 10,
+        "uploadBytes": 120168,
+        "longTasks": [
+          210
+        ],
+        "workersCreated": 1,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 26000000,
+      "domNodes": 190,
+      "libraryEntries": null,
+      "memory": {
+        "highlightEntries": 1,
+        "highlightLogicalBufferBytes": 1344,
+        "highlightJSNumbers": 408,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 35334,
+        "gpuLogicalBufferCapacityBytes": 84672,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 40,
+        "geometries": 10,
+        "meshes": 10,
+        "materials": 13,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 26000000,
+        "domNodes": 195,
+        "workersCreated": 1,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 7,
+      "controlsReadyProxyMs": 672.85159
+    },
+    {
+      "kind": "startup",
+      "name": "asset",
+      "elapsedMs": 2214.6709830000004,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/asset_placer.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 495.30000000004657,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.10000000009313226,
+        "domainLookupStart": 2.300000000046566,
+        "domainLookupEnd": 2.300000000046566,
+        "connectStart": 2.300000000046566,
+        "secureConnectionStart": 0,
+        "connectEnd": 2.4000000001396984,
+        "requestStart": 2.4000000001396984,
+        "responseStart": 3.4000000001396984,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 3.800000000046566,
+        "transferSize": 3887,
+        "encodedBodySize": 3587,
+        "decodedBodySize": 3587,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 14.300000000046566,
+        "domContentLoadedEventStart": 441.5,
+        "domContentLoadedEventEnd": 492.19999999995343,
+        "domComplete": 495.19999999995343,
+        "loadEventStart": 495.19999999995343,
+        "loadEventEnd": 495.30000000004657,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 192.39999999990687
+        },
+        {
+          "file": "jszip.min.js",
+          "encodedBytes": 97631,
+          "decodedBytes": 97631,
+          "durationMs": 25.899999999906868
+        },
+        {
+          "file": "block_colors.js",
+          "encodedBytes": 13839,
+          "decodedBytes": 13839,
+          "durationMs": 27.799999999813735
+        },
+        {
+          "file": "asset_placer-core.js",
+          "encodedBytes": 136419,
+          "decodedBytes": 136419,
+          "durationMs": 21.199999999953434
+        },
+        {
+          "file": "voxel.js",
+          "encodedBytes": 14614,
+          "decodedBytes": 14614,
+          "durationMs": 30.800000000046566
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 24
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 24.300000000046566
+        },
+        {
+          "file": "asset_placer-ui.js",
+          "encodedBytes": 139202,
+          "decodedBytes": 139202,
+          "durationMs": 22.399999999906868
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 442.60000000009313,
+            "ms": 31.0999999998603
+          }
+        ],
+        "uploadCalls": 2,
+        "uploadBytes": 240,
+        "longTasks": [
+          204,
+          50
+        ],
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 21700000,
+      "domNodes": 3838,
+      "libraryEntries": 922,
+      "memory": {
+        "highlightEntries": 0,
+        "highlightLogicalBufferBytes": 0,
+        "highlightJSNumbers": 0,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 76,
+        "gpuLogicalBufferCapacityBytes": 256,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 8,
+        "geometries": 2,
+        "meshes": 2,
+        "materials": 3,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 21700000,
+        "domNodes": 3843,
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 4,
+      "controlsReadyProxyMs": 712.2898029999997
+    },
+    {
+      "kind": "startup",
+      "name": "terrain",
+      "elapsedMs": 3921.1697759999997,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/terrain_editor.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 526.8999999999069,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0,
+        "domainLookupStart": 2.199999999953434,
+        "domainLookupEnd": 2.300000000046566,
+        "connectStart": 2.300000000046566,
+        "secureConnectionStart": 0,
+        "connectEnd": 2.3999999999068677,
+        "requestStart": 2.3999999999068677,
+        "responseStart": 3.0999999998603016,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 3.5999999998603016,
+        "transferSize": 46057,
+        "encodedBodySize": 45757,
+        "decodedBodySize": 45757,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 23.5,
+        "domContentLoadedEventStart": 525.3999999999069,
+        "domContentLoadedEventEnd": 525.3999999999069,
+        "domComplete": 526.6999999999534,
+        "loadEventStart": 526.6999999999534,
+        "loadEventEnd": 526.8999999999069,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 266.10000000009313
+        },
+        {
+          "file": "terrain_editor.js",
+          "encodedBytes": 416889,
+          "decodedBytes": 416889,
+          "durationMs": 26
+        },
+        {
+          "file": "sidebar_collapse.js",
+          "encodedBytes": 6944,
+          "decodedBytes": 6944,
+          "durationMs": 27.200000000186265
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 27.600000000093132
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 28.100000000093132
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 638.1999999999534,
+            "ms": 30.399999999906868
+          }
+        ],
+        "uploadCalls": 2,
+        "uploadBytes": 11520,
+        "longTasks": [
+          125,
+          308
+        ],
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 31200000,
+      "domNodes": 650,
+      "libraryEntries": null,
+      "memory": {
+        "highlightEntries": 0,
+        "highlightLogicalBufferBytes": 0,
+        "highlightJSNumbers": 0,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 2880,
+        "gpuLogicalBufferCapacityBytes": 9216,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 6,
+        "geometries": 2,
+        "meshes": 2,
+        "materials": 3,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 31200000,
+        "domNodes": 655,
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 0,
+      "controlsReadyProxyMs": 890.9549180000004
+    },
+    {
+      "kind": "startup",
+      "name": "splitter",
+      "elapsedMs": 1168.520321,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/schem_splitter.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 522.5,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0,
+        "domainLookupStart": 2.8999999999068677,
+        "domainLookupEnd": 3,
+        "connectStart": 3,
+        "secureConnectionStart": 0,
+        "connectEnd": 3.1000000000931323,
+        "requestStart": 3.1000000000931323,
+        "responseStart": 4,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 4.399999999906868,
+        "transferSize": 2948,
+        "encodedBodySize": 2648,
+        "decodedBodySize": 2648,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 17.600000000093132,
+        "domContentLoadedEventStart": 483.60000000009313,
+        "domContentLoadedEventEnd": 522.3000000000466,
+        "domComplete": 522.5,
+        "loadEventStart": 522.5,
+        "loadEventEnd": 522.5,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 226.5
+        },
+        {
+          "file": "jszip.min.js",
+          "encodedBytes": 97631,
+          "decodedBytes": 97631,
+          "durationMs": 24.300000000046566
+        },
+        {
+          "file": "block_colors.js",
+          "encodedBytes": 13839,
+          "decodedBytes": 13839,
+          "durationMs": 25.100000000093132
+        },
+        {
+          "file": "schem_splitter.js",
+          "encodedBytes": 46672,
+          "decodedBytes": 46672,
+          "durationMs": 16.399999999906868
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 17.899999999906868
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 17.399999999906868
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 484.19999999995343,
+            "ms": 32
+          }
+        ],
+        "uploadCalls": 0,
+        "uploadBytes": 0,
+        "longTasks": [
+          167
+        ],
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 21700000,
+      "domNodes": 38,
+      "libraryEntries": null,
+      "memory": {
+        "highlightEntries": 0,
+        "highlightLogicalBufferBytes": 0,
+        "highlightJSNumbers": 0,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 0,
+        "gpuLogicalBufferCapacityBytes": 0,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 0,
+        "geometries": 0,
+        "meshes": 0,
+        "materials": 0,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 21700000,
+        "domNodes": 43,
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 0,
+      "controlsReadyProxyMs": 550.158598
+    },
+    {
+      "kind": "startup",
+      "name": "converter",
+      "elapsedMs": 1314.645676,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/schem_converter.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 520.1999999999534,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.09999999986030161,
+        "domainLookupStart": 2.300000000046566,
+        "domainLookupEnd": 2.300000000046566,
+        "connectStart": 2.300000000046566,
+        "secureConnectionStart": 0,
+        "connectEnd": 2.3999999999068677,
+        "requestStart": 2.3999999999068677,
+        "responseStart": 3.300000000046566,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 3.699999999953434,
+        "transferSize": 5284,
+        "encodedBodySize": 4984,
+        "decodedBodySize": 4984,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 16.699999999953434,
+        "domContentLoadedEventStart": 519.5999999998603,
+        "domContentLoadedEventEnd": 519.8999999999069,
+        "domComplete": 520,
+        "loadEventStart": 520,
+        "loadEventEnd": 520.1999999999534,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 212.69999999995343
+        },
+        {
+          "file": "jszip.min.js",
+          "encodedBytes": 97631,
+          "decodedBytes": 97631,
+          "durationMs": 19.800000000046566
+        },
+        {
+          "file": "block_colors.js",
+          "encodedBytes": 13839,
+          "decodedBytes": 13839,
+          "durationMs": 23.300000000046566
+        },
+        {
+          "file": "schem_converter-core.js",
+          "encodedBytes": 45414,
+          "decodedBytes": 45414,
+          "durationMs": 16
+        },
+        {
+          "file": "schem_converter.js",
+          "encodedBytes": 47248,
+          "decodedBytes": 47248,
+          "durationMs": 18.600000000093132
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 20.0999999998603
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 20
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 560.0999999998603,
+            "ms": 32.10000000009313
+          }
+        ],
+        "uploadCalls": 0,
+        "uploadBytes": 0,
+        "longTasks": [
+          152
+        ],
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 23100000,
+      "domNodes": 82,
+      "libraryEntries": null,
+      "memory": {
+        "highlightEntries": 0,
+        "highlightLogicalBufferBytes": 0,
+        "highlightJSNumbers": 0,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 0,
+        "gpuLogicalBufferCapacityBytes": 0,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 0,
+        "geometries": 0,
+        "meshes": 0,
+        "materials": 0,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 23100000,
+        "domNodes": 86,
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 17,
+      "controlsReadyProxyMs": 600.2466710000008
+    },
+    {
+      "kind": "startup",
+      "name": "chunk",
+      "elapsedMs": 1514.6127789999991,
+      "navigation": {
+        "name": "http://127.0.0.1:37099/Bloxd_Map_Editor/schem_chunk.html",
+        "entryType": "navigation",
+        "startTime": 0,
+        "duration": 515.7000000001863,
+        "initiatorType": "navigation",
+        "deliveryType": "",
+        "nextHopProtocol": "http/1.1",
+        "renderBlockingStatus": "non-blocking",
+        "workerStart": 0,
+        "redirectStart": 0,
+        "redirectEnd": 0,
+        "fetchStart": 0.10000000009313226,
+        "domainLookupStart": 2.800000000046566,
+        "domainLookupEnd": 2.800000000046566,
+        "connectStart": 2.800000000046566,
+        "secureConnectionStart": 0,
+        "connectEnd": 2.9000000001396984,
+        "requestStart": 2.9000000001396984,
+        "responseStart": 4,
+        "firstInterimResponseStart": 0,
+        "responseEnd": 4.5,
+        "transferSize": 5898,
+        "encodedBodySize": 5598,
+        "decodedBodySize": 5598,
+        "responseStatus": 200,
+        "serverTiming": [],
+        "unloadEventStart": 0,
+        "unloadEventEnd": 0,
+        "domInteractive": 16.300000000046566,
+        "domContentLoadedEventStart": 515.4000000001397,
+        "domContentLoadedEventEnd": 515.5,
+        "domComplete": 515.7000000001863,
+        "loadEventStart": 515.7000000001863,
+        "loadEventEnd": 515.7000000001863,
+        "type": "navigate",
+        "redirectCount": 0,
+        "activationStart": 0,
+        "criticalCHRestart": 0,
+        "notRestoredReasons": null
+      },
+      "resources": [
+        {
+          "file": "terrain_editor_babylon.min.js",
+          "encodedBytes": 6794663,
+          "decodedBytes": 6794663,
+          "durationMs": 262.5
+        },
+        {
+          "file": "jszip.min.js",
+          "encodedBytes": 97631,
+          "decodedBytes": 97631,
+          "durationMs": 29.199999999953434
+        },
+        {
+          "file": "schem_converter-core.js",
+          "encodedBytes": 45414,
+          "decodedBytes": 45414,
+          "durationMs": 17.299999999813735
+        },
+        {
+          "file": "schem_chunk.js",
+          "encodedBytes": 52036,
+          "decodedBytes": 52036,
+          "durationMs": 21.5999999998603
+        },
+        {
+          "file": "block_colors.js",
+          "encodedBytes": 13839,
+          "decodedBytes": 13839,
+          "durationMs": 29.899999999906868
+        },
+        {
+          "file": "welcome.js",
+          "encodedBytes": 15752,
+          "decodedBytes": 15752,
+          "durationMs": 23.300000000046566
+        },
+        {
+          "file": "app-cache.js",
+          "encodedBytes": 2718,
+          "decodedBytes": 2718,
+          "durationMs": 23.700000000186265
+        }
+      ],
+      "metrics": {
+        "engineInit": [
+          {
+            "at": 539.5,
+            "ms": 76
+          }
+        ],
+        "uploadCalls": 0,
+        "uploadBytes": 0,
+        "longTasks": [
+          133,
+          83
+        ],
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "heapEstimateBytes": 23100000,
+      "domNodes": 96,
+      "libraryEntries": null,
+      "memory": {
+        "highlightEntries": 0,
+        "highlightLogicalBufferBytes": 0,
+        "highlightJSNumbers": 0,
+        "voxelBytes": 0,
+        "cpuGeometryArrayBufferBytes": 0,
+        "cpuGeometryJSNumbers": 0,
+        "gpuLogicalBufferCapacityBytes": 0,
+        "templateCachedPayloadBytes": 0,
+        "uniqueGPUBufferCount": 0,
+        "geometries": 0,
+        "meshes": 0,
+        "materials": 0,
+        "assetBlockObjects": 0,
+        "browserHeapEstimateBytes": 23100000,
+        "domNodes": 100,
+        "workersCreated": 0,
+        "workersTerminated": 0
+      },
+      "capabilities": {
+        "webgl": 2,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "idleFrames": 10,
+      "controlsReadyProxyMs": 634.0730110000004
+    }
+  ],
+  "sourceFiles": {
+    "index.html": "e41fc84c23d7dd6e1545cc42a88768f5f91298a79f9bb3a587b73ef2e0413329",
+    "schem_placer.html": "b5a5701fbc7389e9b260d615ede9c5d18000687aa1f1b80143d2e7aee3706ecc",
+    "asset_placer.html": "a28b0a916fc2ffde317840c65b4fc27a52c0249f45f58cd0792b0086d26ba75b",
+    "terrain_editor.html": "4f0b5fa08a84f7057548b32e61d8bcc25fcd1a3e5362382c4d6cca47173bb37f",
+    "schem_splitter.html": "4abe57407ae260d5ded5b187ea54f3884f53cc49fb914b1a709edbf12147327b",
+    "schem_converter.html": "9905256844bcb82456e2a9129482e18ca3c0d0914df373e154457d512941ec51",
+    "schem_chunk.html": "b987b85c5d8c8dcd3104349d4a2137f0dacd6c8f4945e7ce1215385e7b198e79",
+    "shell.js": "9acd3e5b261f53ce7cfcf8414670efa7bb55d42ad5994c5cef05e0388f281428",
+    "asset_placer-core.js": "690d353764326319b057d03c1f5ca57f81572db3da8d4b168787aca6726daad2",
+    "asset_placer-ui.js": "868d8800fc2a3c1cd7b6d06a528a2357203ab3854106463a04aed50c61b9b58b",
+    "schem_placer.js": "f2ca26f3e0e54a5e72f14bea0784f1cadcf07a97e5bdaff679c67912a2ed3c8c",
+    "schem_splitter.js": "5c3da8cf787770c9c61c65c47895553901c31ea747cd49c40c9741ceca9ce539",
+    "schem_converter.js": "b0503540e428855545d1ae588b8c99bd8c5631068cf74f6639f82cab9438b252",
+    "schem_chunk.js": "2be132bff6d8a0054c15a2a62b3fc377aa776432968245350b7dfcedf0c88cd8",
+    "terrain_editor.js": "f4717e07006671a128e79ed1560ea7c8c4650a55bcdb47a00f4ed2a83e757146",
+    "generated/voxel.js": "681defadad3e73a3bce79e94ba6080964e170a23bf678a66835b82b7d7a7df90",
+    "generated/voxel-worker.js": "e069465e3fc4dbf1eb4ea8e1d9900169b0c635e04a9db2ce918508c038cbfb4d",
+    "benchmarks/global-page.js": "3ecd26e2d73e82dc5d61050ab6197720d28e3a8ef87f9b38b4553de141463093",
+    "benchmarks/global-instrument.mjs": "84006ad1af5f8bd38bbb7ace0755a8490274a75479c38415fd5c614ced4017d9",
+    "benchmarks/profile-tools.js": "7673b79c343a42eed16ed654b9185762d4fc6735b1f6885d647425b059891367"
+  },
+  "sourceSHA256": "d22fab91b001ca4783bfc879bb77ed2c71292f224dd3363db3ce91e135abbe78"
+}

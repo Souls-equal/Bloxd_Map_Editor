@@ -421,29 +421,42 @@ function _processPreviewQueue(budgetMs){
     const job=_previewJob;
     if(!job)return false;
     const t0=performance.now();
-    let did=false;
-    while(job.cursor<job.entries.length){
-        const[key,id]=job.entries[job.cursor++];
-        const[x,y,z]=key.split(',').map(Number);
-        did=true;
-        // Perf : un voxel entouré des 6 côtés n'a aucune face visible -> on saute
-        // son cube. Gros gain sur les volumes pleins (avant : lag au chargement).
-        if(!(job.set.has((x+1)+','+y+','+z)&&job.set.has((x-1)+','+y+','+z)&&
-             job.set.has(x+','+(y+1)+','+z)&&job.set.has(x+','+(y-1)+','+z)&&
-             job.set.has(x+','+y+','+(z+1))&&job.set.has(x+','+y+','+(z-1)))){
-            const ui=(job.units&&job.bUnit.has(key))?job.bUnit.get(key):-1;
-            const vivid=(ui>=0)?job.uColors[ui%job.uColors.length]:new BABYLON.Color3(((blockColor(id)>>16)&255)/255,((blockColor(id)>>8)&255)/255,(blockColor(id)&255)/255);
-            const bp=job.bp,bi=job.bi,bn=job.bn;
-            for(let i=0;i<bp.length;i+=3){job.allP[job.pi++]=bp[i]+x;job.allP[job.pi++]=bp[i+1]+y;job.allP[job.pi++]=bp[i+2]+z;}
-            for(let i=0;i<bn.length;i++)job.allN[job.ni++]=bn[i];
-            for(let i=0;i<bi.length;i++)job.allI[job.ii++]=bi[i]+job.vo;
-            const nv=bp.length/3;
-            for(let v=0;v<nv;v++){job.allC[job.ci++]=vivid.r;job.allC[job.ci++]=vivid.g;job.allC[job.ci++]=vivid.b;job.allC[job.ci++]=1;job.vUnit[job.vo+v]=ui;}
-            job.vo+=nv;
+    // First scan cooperatively, retaining only cubes the existing preview
+    // would emit. Do not reserve 24 vertices for every enclosed stored voxel.
+    if(job.phase==='scan'){
+        while(job.cursor<job.entries.length){
+            const[key,id]=job.entries[job.cursor++];
+            const[x,y,z]=key.split(',').map(Number);
+            if(!(job.set.has((x+1)+','+y+','+z)&&job.set.has((x-1)+','+y+','+z)&&
+                 job.set.has(x+','+(y+1)+','+z)&&job.set.has(x+','+(y-1)+','+z)&&
+                 job.set.has(x+','+y+','+(z+1))&&job.set.has(x+','+y+','+(z-1)))){
+                job.visible.push([key,id,x,y,z]);
+            }
+            if((job.cursor&511)===0&&performance.now()-t0>budgetMs)return true;
         }
-        if((job.cursor&511)===0){
+        const count=job.visible.length;
+        job.allP=new Float32Array(count*72);job.allI=new Uint32Array(count*36);
+        job.allN=new Float32Array(count*72);job.allC=new Float32Array(count*96);
+        job.vUnit=new Int32Array(count*24);
+        job.entries=job.visible;job.visible=null;job.cursor=0;job.phase='build';
+        if(performance.now()-t0>budgetMs)return true;
+    }
+    while(job.cursor<job.entries.length){
+        const[key,id,x,y,z]=job.entries[job.cursor++];
+        const ui=(job.units&&job.bUnit.has(key))?job.bUnit.get(key):-1;
+        const vivid=(ui>=0)?job.uColors[ui%job.uColors.length]:new BABYLON.Color3(((blockColor(id)>>16)&255)/255,((blockColor(id)>>8)&255)/255,(blockColor(id)&255)/255);
+        const bp=job.bp,bi=job.bi,bn=job.bn;
+        for(let i=0;i<bp.length;i+=3){job.allP[job.pi++]=bp[i]+x;job.allP[job.pi++]=bp[i+1]+y;job.allP[job.pi++]=bp[i+2]+z;}
+        for(let i=0;i<bn.length;i++)job.allN[job.ni++]=bn[i];
+        for(let i=0;i<bi.length;i++)job.allI[job.ii++]=bi[i]+job.vo;
+        const nv=bp.length/3;
+        for(let v=0;v<nv;v++){job.allC[job.ci++]=vivid.r;job.allC[job.ci++]=vivid.g;job.allC[job.ci++]=vivid.b;job.allC[job.ci++]=1;job.vUnit[job.vo+v]=ui;}
+        job.vo+=nv;
+        // At most one upload when yielding a slice. The old loop uploaded at
+        // EVERY 512-voxel checkpoint, even with budget left in this same frame.
+        if((job.cursor&511)===0&&job.cursor<job.entries.length&&performance.now()-t0>budgetMs){
             _previewApplyPartial(job,false);
-            if(performance.now()-t0>budgetMs)return true;
+            return true;
         }
     }
     // Terminé
@@ -454,11 +467,10 @@ function _processPreviewQueue(budgetMs){
     return true;
 }
 function renderPreview(voxels,units,highlightIdx){
-    if(previewMesh){previewMesh.dispose();previewMesh=null;}
+    if(previewMesh){previewMesh.dispose(false,true);previewMesh=null;}
     _hlMesh=null;_hlVUnit=null;_hlBaseC=null;_blockUnit=null;_previewJob=null;
     const{set}=voxels;if(!set.size){_needsRender=true;return;}
     const hasHl=highlightIdx!==null&&highlightIdx!==undefined&&highlightIdx>=0;
-    const blockCount=set.size;
     const cube=BABYLON.VertexData.CreateBox({size:0.95});
     const uColors=units&&units.length?units.map((_,i)=>{const h=(i*137.5)%360;return BABYLON.Color3.FromHSV(h,0.6,0.9);}):null;
     const bUnit=new Map();
@@ -472,9 +484,7 @@ function renderPreview(voxels,units,highlightIdx){
 
     _previewJob={
         mesh:previewMesh,set,entries:Array.from(set.entries()),cursor:0,
-        allP:new Float32Array(blockCount*72),allI:new Uint32Array(blockCount*36),
-        allN:new Float32Array(blockCount*72),allC:new Float32Array(blockCount*96),
-        vUnit:new Int32Array(blockCount*24),
+        phase:'scan',visible:[],
         pi:0,ii:0,ni:0,ci:0,vo:0,
         bp:cube.positions,bi:cube.indices,bn:cube.normals,
         units,bUnit,uColors,hasHl,highlightIdx
