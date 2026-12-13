@@ -879,107 +879,16 @@ window.createMeshFromSchem = function(scene, schem) {
     const blocks = schem.blocks;
     if (!blocks || blocks.length === 0) return null;
 
-    const cubeData = BABYLON.VertexData.CreateBox({ size: 1 });
-    const basePositions = cubeData.positions;
-    const baseIndices = cubeData.indices;
-    const baseNormals = cubeData.normals;
-    const VERTS = basePositions.length / 3;          // 24 pour un cube
-    const IDX_PER = baseIndices.length;              // 36
-
-    // ── 1. Boîte englobante ─────────────────────────────────────────────
-    let mnX = Infinity, mnY = Infinity, mnZ = Infinity;
-    let mxX = -Infinity, mxY = -Infinity, mxZ = -Infinity;
-    for (let i = 0; i < blocks.length; i++) {
-        const b = blocks[i];
-        if (!b || b.id === 0) continue;
-        const x = b.x | 0, y = b.y | 0, z = b.z | 0;
-        if (x < mnX) mnX = x; if (x > mxX) mxX = x;
-        if (y < mnY) mnY = y; if (y > mxY) mxY = y;
-        if (z < mnZ) mnZ = z; if (z > mxZ) mxZ = z;
-    }
-    if (!isFinite(mnX)) return null;
-    const sx = mxX - mnX + 1, sy = mxY - mnY + 1, sz = mxZ - mnZ + 1;
-    const volume = sx * sy * sz;
-
-    // ── 2. Grille d'occupation ──────────────────────────────────────────
-    // Perf : un voxel entouré des 6 côtés n'a aucune face visible -> on ne
-    // construit pas son cube. Gain important sur les gros volumes pleins
-    // (sols, murs épais…) qui généraient des centaines de milliers de
-    // sommets invisibles et bloquaient le thread principal au chargement.
-    //
-    // L'index d'occupation était un Set de chaînes "x,y,z" : ~7 allocations
-    // de string PAR bloc (≈ 1,9 M pour la bibliothèque complète), ce qui coûtait
-    // plus cher que le maillage lui-même. On le remplace par une grille
-    // booléenne Uint8Array indexée par arithmétique (zéro allocation par
-    // consultation) ; si la boîte englobante est démesurée on retombe sur un
-    // Set de clés NUMÉRIQUES (mêmes formules, donc sans collision possible).
-    const useGrid = volume > 0 && volume <= 8 * 1024 * 1024;
-    const grid = useGrid ? new Uint8Array(volume) : null;
-    const keys = useGrid ? null : new Set();
-    const cellIndex = (x, y, z) => ((x - mnX) * sz + (z - mnZ)) * sy + (y - mnY);
-    const inside = (x, y, z) => x >= mnX && x <= mxX && y >= mnY && y <= mxY && z >= mnZ && z <= mxZ;
-    const isSolid = grid
-        ? (x, y, z) => inside(x, y, z) && grid[cellIndex(x, y, z)] === 1
-        : (x, y, z) => inside(x, y, z) && keys.has(cellIndex(x, y, z));
-
-    for (let i = 0; i < blocks.length; i++) {
-        const b = blocks[i];
-        if (!b || b.id === 0) continue;
-        const k = cellIndex(b.x | 0, b.y | 0, b.z | 0);
-        if (grid) grid[k] = 1; else keys.add(k);
-    }
-
-    // ── 3. Combien de voxels visibles ? (alloue les buffers à la taille exacte)
-    let visible = 0;
-    for (let i = 0; i < blocks.length; i++) {
-        const b = blocks[i];
-        if (!b || b.id === 0) continue;
-        const bx = b.x | 0, by = b.y | 0, bz = b.z | 0;
-        if (isSolid(bx + 1, by, bz) && isSolid(bx - 1, by, bz) &&
-            isSolid(bx, by + 1, bz) && isSolid(bx, by - 1, bz) &&
-            isSolid(bx, by, bz + 1) && isSolid(bx, by, bz - 1)) continue;
-        visible++;
-    }
-    if (!visible) return null;
-
-    const vertexCount = visible * VERTS;
-    const positions = new Float32Array(vertexCount * 3);
-    const normals = new Float32Array(vertexCount * 3);
-    const colors = new Float32Array(vertexCount * 4);
-    const indices = vertexCount > 65535 ? new Uint32Array(visible * IDX_PER) : new Uint16Array(visible * IDX_PER);
-
-    // ── 4. Remplissage ──────────────────────────────────────────────────
-    let vi = 0, ii = 0, vertexOffset = 0;
-    for (let i = 0; i < blocks.length; i++) {
-        const block = blocks[i];
-        if (!block || block.id === 0) continue;
-        const bx = block.x | 0, by = block.y | 0, bz = block.z | 0;
-        if (isSolid(bx + 1, by, bz) && isSolid(bx - 1, by, bz) &&
-            isSolid(bx, by + 1, bz) && isSolid(bx, by - 1, bz) &&
-            isSolid(bx, by, bz + 1) && isSolid(bx, by, bz - 1)) continue;
-
-        const color = getBlockColor(block.id);
-        let p = vi * 3, n = vi * 3, c = vi * 4;
-        for (let k = 0; k < basePositions.length; k += 3) {
-            positions[p] = basePositions[k] + bx + 0.5;
-            positions[p + 1] = basePositions[k + 1] + by + 0.5;
-            positions[p + 2] = basePositions[k + 2] + bz + 0.5;
-            normals[n] = baseNormals[k];
-            normals[n + 1] = baseNormals[k + 1];
-            normals[n + 2] = baseNormals[k + 2];
-            colors[c] = color.r; colors[c + 1] = color.g; colors[c + 2] = color.b; colors[c + 3] = 1.0;
-            p += 3; n += 3; c += 4;
-        }
-        for (let k = 0; k < IDX_PER; k++) indices[ii++] = baseIndices[k] + vertexOffset;
-        vi += VERTS;
-        vertexOffset += VERTS;
-    }
-
+    // Keep the single-mesh template contract used by cloning, recentering,
+    // rotation, ghost placement and selection. Data/meshing stays engine-free.
+    const chunks = BloxdVoxel.chunksFromBlocks(blocks);
+    const geometry = BloxdVoxel.meshCombined(chunks);
+    if (!geometry.indices.length) return null;
     const vertexData = new BABYLON.VertexData();
-    vertexData.positions = positions;
-    vertexData.indices = indices;
-    vertexData.normals = normals;
-    vertexData.colors = colors;
+    vertexData.positions = geometry.positions;
+    vertexData.normals = geometry.normals;
+    vertexData.indices = geometry.indices;
+    vertexData.colors = BloxdVoxel.colorize(geometry.blockIds, getBlockColor);
 
     const mesh = new BABYLON.Mesh("schemMesh", scene);
     vertexData.applyToMesh(mesh);
@@ -1001,6 +910,21 @@ window.createMeshFromSchem = function(scene, schem) {
  * Instance d'asset (Babylon)
  */
 
+// Private centered source owned by the library template. Preserve source schem
+// coordinates for exports/foundations; immutable render geometry is shared by
+// ordinary clones. recenterMeshHorizontal still makes geometry unique on write.
+function centeredAssetTemplate(sourceMesh) {
+    if (sourceMesh._bloxdCenteredTemplate && !sourceMesh._bloxdCenteredTemplate.mesh.isDisposed()) return sourceMesh._bloxdCenteredTemplate;
+    const mesh = sourceMesh.clone(sourceMesh.name + '_centered');
+    const offset = window.recenterMeshHorizontal ? window.recenterMeshHorizontal(mesh) : { x: 0, z: 0 };
+    mesh.setEnabled(false); mesh.isVisible = false; mesh.isPickable = false;
+    mesh.metadata = Object.assign({}, sourceMesh.metadata, { isAssetTemplate: true });
+    const cached = { mesh, offset };
+    sourceMesh._bloxdCenteredTemplate = cached;
+    sourceMesh.onDisposeObservable.addOnce(() => mesh.dispose(false, false));
+    return cached;
+}
+
 window.AssetInstance = class AssetInstance {
     constructor(id, name, sourceMesh, scene) {
         this.id = id;
@@ -1017,9 +941,9 @@ window.AssetInstance = class AssetInstance {
         this.autoTerraform = false;
         this._foundationMesh = null;
 
-        this.mesh = this._createRenderableMesh(sourceMesh, `asset_clone_${id}`);
-        // Recentre la géométrie → la rotation se fait autour du CENTRE du schem.
-        this._centerOffset = (window.recenterMeshHorizontal ? window.recenterMeshHorizontal(this.mesh) : { x: 0, z: 0 });
+        const centered = centeredAssetTemplate(sourceMesh);
+        this.mesh = this._createRenderableMesh(centered.mesh, `asset_clone_${id}`);
+        this._centerOffset = { ...centered.offset };
         this.mesh.metadata = Object.assign({}, this.mesh.metadata, {
             isAssetTemplate: false,
             isGhost: false,
@@ -1627,8 +1551,14 @@ window.SelectionManager = class SelectionManager {
     _highlightMesh(mesh) {
         if (!mesh) return;
         try {
+            // Bound the reusable edge cache to one mesh. Repeated selection of
+            // the same asset need not re-extract every edge; selecting another
+            // releases the old cache rather than retaining a scene-sized cache.
+            if (this._edgeCacheMesh && this._edgeCacheMesh !== mesh) this._edgeCacheMesh.disableEdgesRendering();
+            this._edgeCacheMesh = mesh;
             if (typeof mesh.enableEdgesRendering === 'function') {
-                mesh.enableEdgesRendering();
+                if (mesh.edgesRenderer) mesh.edgesRenderer.isEnabled = true;
+                else mesh.enableEdgesRendering();
                 mesh.edgesWidth = 4.0;
                 mesh.edgesColor = new BABYLON.Color4(0.3, 1.0, 0.3, 1.0);
             }
@@ -1638,9 +1568,7 @@ window.SelectionManager = class SelectionManager {
     _clearHighlight(mesh) {
         if (!mesh) return;
         try {
-            if (typeof mesh.disableEdgesRendering === 'function') {
-                mesh.disableEdgesRendering();
-            }
+            if (mesh.edgesRenderer) mesh.edgesRenderer.isEnabled = false;
         } catch (err) {}
     }
 
