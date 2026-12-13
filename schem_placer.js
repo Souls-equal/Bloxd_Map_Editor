@@ -888,14 +888,14 @@ const i18nMap = {
         multi_title:'🔲 Multi-sélection —', schems_word:'schem(s)', multi_union:'🔗 Unir', multi_split:'✂️ Désunir', multi_export:'💾 Exporter',
         drop_msg:'📥 Dépose un .bloxdschem, un .bin ou un .zip de parties',
         format_note:'Glisse un .bloxdschem, un .bin ou un .zip de parties (_x…_z… sont recollées). Un .schem Minecraft ? D\'abord Schem Converter.',
-        export_format_note:"Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+        export_format_note:"Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
         ext_size:'Taille : {0} blocs', ext_chunks:'Chunks : {0}',
         hint_single_ok:'Un seul fichier ({0} chunks) : OK pour Bloxd.',
         hint_single_warn:'Un seul fichier ({0} chunks) : Bloxd va probablement le refuser. Décoche « un seul fichier ».',
         hint_one:'Détection : 1 fichier .bloxdschem ({0} chunks).',
-        hint_parts:'Détection : {0} parties dans un .zip. Charge-les en jeu une par une, au même Y.',
+        hint_parts:'Détection : {0} parties dans un .zip. Colle chaque partie à sa position XYZ indiquée.',
         export_title:'💾 Exporter', export_base:'Nom de base', export_folder:'Dossier dans le zip', export_coords:'Ajouter les coordonnées _x…_z… dans les noms', export_single:'Forcer un seul fichier', cancel:'Annuler', download:'📦 Télécharger',
-        me_title:'💾 Exporter la sélection', me_single:'📄 Un seul schem', me_single_sub:"Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).", me_separate:'📑 Plusieurs schems (séparés)', me_separate_sub:'Chaque schem reste séparé, dans un .zip de .bloxdschem.', me_autosplit:'✂️ Fusion + découpe auto', me_autosplit_sub:"Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+        me_title:'💾 Exporter la sélection', me_single:'📄 Un seul schem', me_single_sub:"Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.", me_separate:'📑 Plusieurs schems (séparés)', me_separate_sub:'Chaque schem reste séparé, dans un .zip de .bloxdschem.', me_autosplit:'✂️ Fusion + découpe auto', me_autosplit_sub:"Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
         cam_label:'Cam:', step_label:'Pas:',
         help_title:'Guide rapide', help_start:'Commencer',
         prompt_export_name:"Nom de l'export :", prompt_new_name:'Nouveau nom :',
@@ -948,14 +948,14 @@ const i18nMap = {
         multi_title:'🔲 Multi-select —', schems_word:'schem(s)', multi_union:'🔗 Union', multi_split:'✂️ Split', multi_export:'💾 Export',
         drop_msg:'📥 Drop a .bloxdschem, a .bin or a .zip of parts',
         format_note:'Drop a .bloxdschem, a .bin or a .zip of parts (_x…_z… are re-merged). A Minecraft .schem? Use Schem Converter first.',
-        export_format_note:"Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+        export_format_note:"At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
         ext_size:'Size: {0} blocks', ext_chunks:'Chunks: {0}',
         hint_single_ok:'Single file ({0} chunks): OK for Bloxd.',
         hint_single_warn:'Single file ({0} chunks): Bloxd will probably reject it. Uncheck “single file”.',
         hint_one:'Detected: 1 .bloxdschem file ({0} chunks).',
-        hint_parts:'Detected: {0} parts in a .zip. Load them in game one by one, at the same Y.',
+        hint_parts:'Detected: {0} parts in a .zip. Paste them at their listed XYZ positions.',
         export_title:'💾 Export', export_base:'Base name', export_folder:'Folder in the zip', export_coords:'Add _x…_z… coordinates to filenames', export_single:'Force a single file', cancel:'Cancel', download:'📦 Download',
-        me_title:'💾 Export selection', me_single:'📄 One schem', me_single_sub:"Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).", me_separate:'📑 Multiple schems (separate)', me_separate_sub:'Each schem stays separate, in a .zip of .bloxdschem files.', me_autosplit:'✂️ Merge + auto-split', me_autosplit_sub:"Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+        me_title:'💾 Export selection', me_single:'📄 One schem', me_single_sub:"At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.", me_separate:'📑 Multiple schems (separate)', me_separate_sub:'Each schem stays separate, in a .zip of .bloxdschem files.', me_autosplit:'✂️ Merge + auto-split', me_autosplit_sub:"At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
         cam_label:'Cam:', step_label:'Step:',
         help_title:'Quick guide', help_start:'Start',
         prompt_export_name:'Export name:', prompt_new_name:'New name:',
@@ -980,9 +980,9 @@ const i18nMap = {
         schems:'Schems',no_schem:'Schemなし. ドラッグまたは',open_hint:'開くをクリック',
         cut_title:'✂️ 分離',cut_extract:'✂️ 切断',cut_copy:'📑 複製',
         multi_title:'🔲 マルチ選択 —',schems_word:'schem',multi_union:'🔗 結合',multi_split:'✂️ 分離',multi_export:'💾 エクスポート',
-        drop_msg:'📥 .bloxdschem / .bin / パーツの.zip をドロップ',format_note:'.bloxdschem・.bin・パーツの.zip（_x…_z… は再結合）。Minecraft の .schem は先に Schem Converter。',export_format_note:"空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",ext_size:'サイズ: {0} ブロック',ext_chunks:'チャンク: {0}',hint_single_ok:'1ファイル（{0} チャンク）: BloxdでOK。',hint_single_warn:'1ファイル（{0} チャンク）: Bloxdが拒否する可能性。単一ファイルをオフに。',hint_one:'検出: .bloxdschem 1ファイル（{0} チャンク）。',hint_parts:'検出: {0} パーツの .zip。ゲームでは同じYで1つずつ読み込む。',
+        drop_msg:'📥 .bloxdschem / .bin / パーツの.zip をドロップ',format_note:'.bloxdschem・.bin・パーツの.zip（_x…_z… は再結合）。Minecraft の .schem は先に Schem Converter。',export_format_note:"空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",ext_size:'サイズ: {0} ブロック',ext_chunks:'チャンク: {0}',hint_single_ok:'1ファイル（{0} チャンク）: BloxdでOK。',hint_single_warn:'1ファイル（{0} チャンク）: Bloxdが拒否する可能性。単一ファイルをオフに。',hint_one:'検出: .bloxdschem 1ファイル（{0} チャンク）。',hint_parts:'検出: {0} パーツの .zip。指定のXYZ座標で貼り付ける。',
         export_title:'💾 エクスポート',export_base:'ベース名',export_folder:'ZIPフォルダ名',export_coords:'座標 _x…_z… を追加',export_single:'単一ファイル',cancel:'キャンセル',download:'📦 ダウンロード',
-        me_title:'💾 選択をエクスポート',me_single:'📄 1ファイル',me_single_sub:"空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",me_separate:'📑 個別(schem毎)',me_separate_sub:'各schemを.zipに個別ダウンロード',me_autosplit:'✂️ 結合+自動分割',me_autosplit_sub:"空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
+        me_title:'💾 選択をエクスポート',me_single:'📄 1ファイル',me_single_sub:"空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",me_separate:'📑 個別(schem毎)',me_separate_sub:'各schemを.zipに個別ダウンロード',me_autosplit:'✂️ 結合+自動分割',me_autosplit_sub:"空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",
         cam_label:'カメラ:',step_label:'ステップ:',help_title:'クイックガイド',help_start:'開始',
         prompt_export_name:'エクスポート名:',prompt_new_name:'新しい名前:',
         help_items:['<b>左クリック+ドラッグ</b>: カメラ回転','<b>ホイール</b>: ズーム','<b>右クリック+ドラッグ</b>: パン','<b>WASD/ZQSD</b>: 飛行 — <b>Space/Ctrl</b>: 上昇/下降','<b>ドラッグ&ドロップ</b>: .bloxdschem読込','<b>マウスモード</b> (V): クリック=選択 · ドラッグ=移動 · Ctrl+ドラッグ=複製','<b>移動モード</b> (G): 矢印ドラッグ or WASD(地上) R/C(上下)','<b>分離モード</b> (T): X/Y/Z で面選択 · 矢印で調整 · 切断/複製','🔒ボタン / <kbd>L</kbd>: ロック','<b>マルチ</b> (M): 選択追加 · 結合/分離','<kbd>Del</kbd>: 削除 · <kbd>F</kbd>: 中央 · <kbd>H</kbd>: ヘルプ · <kbd>Shift</kbd>: ×10 · <kbd>Esc</kbd>: キャンセル'],
@@ -994,9 +994,9 @@ const i18nMap = {
         schems:'스케맨',no_schem:'스케맨 없음. 드래그하거나',open_hint:'열기 클릭',
         cut_title:'✂️ 분할',cut_extract:'✂️ 잘라내기',cut_copy:'📑 복제',
         multi_title:'🔲 다중 선택 —',schems_word:'스케맨',multi_union:'🔗 병합',multi_split:'✂️ 분할',multi_export:'💾 내보내기',
-        drop_msg:'📥 .bloxdschem / .bin / 파트 .zip 드롭',format_note:'.bloxdschem, .bin, 파트 .zip(_x…_z… 는 다시 합쳐짐). 마인크래프트 .schem은 먼저 Schem Converter。',export_format_note:"파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",ext_size:'크기: {0} 블록',ext_chunks:'청크: {0}',hint_single_ok:'파일 1개({0} 청크): Bloxd에 OK。',hint_single_warn:'파일 1개({0} 청크): Bloxd가 거부할 수 있음. 단일 파일을 끄세요。',hint_one:'감지: .bloxdschem 1개({0} 청크)。',hint_parts:'감지: {0}개 파트의 .zip. 게임에서 같은 Y로 하나씩 불러오세요。',
+        drop_msg:'📥 .bloxdschem / .bin / 파트 .zip 드롭',format_note:'.bloxdschem, .bin, 파트 .zip(_x…_z… 는 다시 합쳐짐). 마인크래프트 .schem은 먼저 Schem Converter。',export_format_note:"공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",ext_size:'크기: {0} 블록',ext_chunks:'청크: {0}',hint_single_ok:'파일 1개({0} 청크): Bloxd에 OK。',hint_single_warn:'파일 1개({0} 청크): Bloxd가 거부할 수 있음. 단일 파일을 끄세요。',hint_one:'감지: .bloxdschem 1개({0} 청크)。',hint_parts:'감지: {0}개 파트의 .zip. 지정된 XYZ 좌표에 각 파트를 붙여 넣으세요。',
         export_title:'💾 내보내기',export_base:'기본 이름',export_folder:'ZIP 폴더명',export_coords:'좌표 _x…_z… 추가',export_single:'단일 파일',cancel:'취소',download:'📦 다운로드',
-        me_title:'💾 선택 내보내기',me_single:'📄 1개 파일',me_single_sub:"파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",me_separate:'📑 개별',me_separate_sub:'각 스케맨을 .zip에 개별 다운로드',me_autosplit:'✂️ 병합+자동 분할',me_autosplit_sub:"파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
+        me_title:'💾 선택 내보내기',me_single:'📄 1개 파일',me_single_sub:"공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",me_separate:'📑 개별',me_separate_sub:'각 스케맨을 .zip에 개별 다운로드',me_autosplit:'✂️ 병합+자동 분할',me_autosplit_sub:"공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",
         cam_label:'카메라:',step_label:'단계:',help_title:'빠른 가이드',help_start:'시작',
         prompt_export_name:'내보내기 이름:',prompt_new_name:'새 이름:',
         help_items:['<b>좌클릭+드래그</b>: 카메라 회전','<b>휠</b>: 줌','<b>우클릭+드래그</b>: 팬','<b>WASD/ZQSD</b>: 비행 — <b>Space/Ctrl</b>: 상승/하강','<b>드래그&드롭</b>: .bloxdschem 로드','<b>마우스 모드</b> (V): 클릭=선택 · 드래그=이동 · Ctrl+드래그=복제','<b>이동 모드</b> (G): 화살표 드래그 or WASD(지상) R/C(상하)','<b>분할 모드</b> (T): X/Y/Z 면 선택 · 화살표 조정 · 잘라내기/복제','🔒버튼 / <kbd>L</kbd>: 잠금','<b>멀티</b> (M): 선택 추가 · 병합/분할','<kbd>Del</kbd>: 삭제 · <kbd>F</kbd>: 중앙 · <kbd>H</kbd>: 도움말 · <kbd>Shift</kbd>: ×10 · <kbd>Esc</kbd>: 취소'],
@@ -1008,9 +1008,9 @@ const i18nMap = {
         schems:'สเคมา',no_schem:'ไม่มีสเคมา. ลากหรือ',open_hint:'คลิกเปิด',
         cut_title:'✂️ แยก',cut_extract:'✂️ ตัด',cut_copy:'📑 ทำซ้ำ',
         multi_title:'🔲 เลือกหลายตัว —',schems_word:'อัน',multi_union:'🔗 รวม',multi_split:'✂️ แยก',multi_export:'💾 ส่งออก',
-        drop_msg:'📥 วาง .bloxdschem / .bin / .zip ของชิ้นส่วน',format_note:'.bloxdschem, .bin หรือ .zip ของชิ้นส่วน (_x…_z… จะถูกรวม) .schem ของ Minecraft ต้องผ่าน Schem Converter ก่อน',export_format_note:"ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",ext_size:'ขนาด: {0} บล็อก',ext_chunks:'ชังก์: {0}',hint_single_ok:'ไฟล์เดียว ({0} ชังก์): ใช้ใน Bloxd ได้',hint_single_warn:'ไฟล์เดียว ({0} ชังก์): Bloxd น่าจะปฏิเสธ อย่าติ๊กไฟล์เดียว',hint_one:'ตรวจพบ: .bloxdschem 1 ไฟล์ ({0} ชังก์)',hint_parts:'ตรวจพบ: {0} ส่วนใน .zip โหลดในเกมทีละไฟล์ ที่ความสูง Y เดิม',
+        drop_msg:'📥 วาง .bloxdschem / .bin / .zip ของชิ้นส่วน',format_note:'.bloxdschem, .bin หรือ .zip ของชิ้นส่วน (_x…_z… จะถูกรวม) .schem ของ Minecraft ต้องผ่าน Schem Converter ก่อน',export_format_note:"แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",ext_size:'ขนาด: {0} บล็อก',ext_chunks:'ชังก์: {0}',hint_single_ok:'ไฟล์เดียว ({0} ชังก์): ใช้ใน Bloxd ได้',hint_single_warn:'ไฟล์เดียว ({0} ชังก์): Bloxd น่าจะปฏิเสธ อย่าติ๊กไฟล์เดียว',hint_one:'ตรวจพบ: .bloxdschem 1 ไฟล์ ({0} ชังก์)',hint_parts:'ตรวจพบ: {0} ส่วนใน .zip โหลดในเกมทีละไฟล์ ตามพิกัด XYZ ที่ระบุ',
         export_title:'💾 ส่งออก',export_base:'ชื่อหลัก',export_folder:'ชื่อโฟลเดอร์ ZIP',export_coords:'เพิ่มพิกัด _x…_z…',export_single:'ไฟล์เดียว',cancel:'ยกเลิก',download:'📦 ดาวน์โหลด',
-        me_title:'💾 ส่งออกที่เลือก',me_single:'📄 1 ไฟล์',me_single_sub:"ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",me_separate:'📑 แยก',me_separate_sub:'ดาวน์โหลดแยกใน .zip',me_autosplit:'✂️ รวม+แยกอัตโนมัติ',me_autosplit_sub:"ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
+        me_title:'💾 ส่งออกที่เลือก',me_single:'📄 1 ไฟล์',me_single_sub:"แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",me_separate:'📑 แยก',me_separate_sub:'ดาวน์โหลดแยกใน .zip',me_autosplit:'✂️ รวม+แยกอัตโนมัติ',me_autosplit_sub:"แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
         cam_label:'กล้อง:',step_label:'ขั้น:',help_title:'คู่มือด่วน',help_start:'เริ่ม',
         prompt_export_name:'ชื่อส่งออก:',prompt_new_name:'ชื่อใหม่:',
         help_items:['<b>คลิกซ้าย+ลาก</b>: หมุนกล้อง','<b>ล้อ</b>: ซูม','<b>คลิกขวา+ลาก</b>: เลื่อน','<b>WASD/ZQSD</b>: บิน — <b>Space/Ctrl</b>: ขึ้น/ลง','<b>ลาก&วาง</b>: โหลด .bloxdschem','<b>โหมดเมาส์</b> (V): คลิก=เลือก · ลาก=ย้าย · Ctrl+ลาก=ทำซ้ำ','<b>โหมดย้าย</b> (G): ลากลูกศร or WASD(พื้น) R/C(บน/ล่าง)','<b>โหมดแยก</b> (T): X/Y/Z เลือก · ปรับ · ตัด/ทำซ้ำ','🔒ปุ่ม / <kbd>L</kbd>: ล็อก','<b>หลายตัว</b> (M): เพิ่ม · รวม/แยก','<kbd>Del</kbd>: ลบ · <kbd>F</kbd>: กึ่งกลาง · <kbd>H</kbd>: ช่วยเหลือ · <kbd>Shift</kbd>: ×10 · <kbd>Esc</kbd>: ยกเลิก'],
@@ -1844,7 +1844,7 @@ function splitLastUnion() {
     setStatus(i18n('split_done', state.unionStack.length));
 }
 
-function exportSelected() {
+function exportSelected(forceSingle=false) {
     const sel = Array.from(state.selection);
     if (sel.length === 0) { setStatus(i18n('no_export_sel')); return; }
     let name = sel.length === 1 ? sel[0].name : 'selection';
@@ -1856,11 +1856,11 @@ function exportSelected() {
         mnx=Math.min(mnx,it.pos.x); mny=Math.min(mny,it.pos.y); mnz=Math.min(mnz,it.pos.z);
         mxx=Math.max(mxx,it.pos.x+b.maxX); mxy=Math.max(mxy,it.pos.y+b.maxY); mxz=Math.max(mxz,it.pos.z+b.maxZ);
     }
-    deliverPackedExport(buildMergedSchem(insts,name),name);
+    try { deliverPackedExport(buildMergedSchem(insts,name,{forceSingle:forceSingle===true}),name); } catch(e) {alert(e.message);}
 }
 
-// "Single" remains a preference, not permission to exceed the game limit.
-function exportMergedSingle() { closeMultiExportModal(); exportSelected(); }
+// Single-file requests fail rather than silently splitting.
+function exportMergedSingle() { closeMultiExportModal(); exportSelected(true); }
 
 function deliverPackedExport(result,name,folderName='schematics') {
     if(!result || !result.outputs.length){setStatus(i18n('export_fail'));return;}
@@ -1869,8 +1869,8 @@ function deliverPackedExport(result,name,folderName='schematics') {
     const zip=new JSZip(),folder=zip.folder(folderName);
     for(const p of parts)folder.file(p.filename,p.bytes);
     folder.file('GUIDE_IMPORTATION.txt',[
-        'Maximum '+BloxdChunkPolicy.MAX_CHUNKS_PER_FILE+' meaningful chunks per file.',
-        'All parts retain the SAME map origin and dimensions. Paste every part at the SAME position.',
+        'Maximum '+BloxdChunkPolicy.MAX_CHUNKS_PER_FILE+' covered chunks per file, including air.',
+        'Each part has its own local dimensions. Paste each at its listed XYZ anchor, not at a shared position.',
         ...parts.map(p=>`${p.filename}: paste anchor (${p.ox},${p.oy},${p.oz})`)
     ].join('\n'));
     zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}}).then(blob=>{download(blob,name+'.zip');setStatus(i18n('export_parts',parts.length));});
@@ -1894,7 +1894,7 @@ function exportSeparateSelected() {
         while (used[nm]) { nm = base + '_' + (k++) + '.bloxdschem'; }
         used[nm] = true;
         for(const [index,p] of result.outputs.entries()) {
-            const outName=result.outputs.length===1?nm:nm.replace('.bloxdschem','_part'+(index+1)+'.bloxdschem');
+            const outName=nm.replace('.bloxdschem',`_part${index+1}_x${p.ox}_y${p.oy}_z${p.oz}.bloxdschem`);
             parts.push({name:outName,bytes:p.bytes});
         }
     }
@@ -1974,11 +1974,11 @@ function exportFrameExtent(insts) {
     // Preserve the existing shared world Y=0 frame unless data/padding goes below it.
     e.minY=Math.min(0,e.minY);return e;
 }
-function buildMergedSchem(insts, name) {
+function buildMergedSchem(insts, name, options={}) {
     const e=exportFrameExtent(insts);if(!e)return null;
-    return buildRegion(insts,e.minX,e.maxX,e.minY,e.maxY,e.minZ,e.maxZ,name);
+    return buildRegion(insts,e.minX,e.maxX,e.minY,e.maxY,e.minZ,e.maxZ,name,options);
 }
-function buildRegion(instances, mnx, mxx, mny, mxy, mnz, mxz, name) {
+function buildRegion(instances, mnx, mxx, mny, mxy, mnz, mxz, name, options={}) {
     // Preserve declared source padding/dimensions, including partial edge chunks.
     // The shared placement anchor carries this origin; no rounding away blocks.
     const wmx=mnx,wmy=mny,wmz=mnz;
@@ -2002,7 +2002,7 @@ function buildRegion(instances, mnx, mxx, mny, mxy, mnz, mxz, name) {
         });
     }
     if(!chunks.size) return null;
-    const outputs=BloxdChunkPolicy.buildOutputs(chunks,{x:sx,y:sy,z:sz},name);
+    const outputs=BloxdChunkPolicy.buildOutputs(chunks,{x:sx,y:sy,z:sz},name,options);
     for(const p of outputs){p.ox+=wmx;p.oy+=wmy;p.oz+=wmz;
         if(outputs.length>1||wmx||wmy||wmz)p.filename=p.filename.replace(/(?:_x-?\d+(?:_y-?\d+)?_z-?\d+)?\.bloxdschem$/,`_x${p.ox}${p.oy?'_y'+p.oy:''}_z${p.oz}.bloxdschem`);}
     return {bytes:outputs.length===1?outputs[0].bytes:null,totalChunks:outputs.reduce((n,p)=>n+p.chunks,0),outputs};
@@ -2033,19 +2033,17 @@ function openExportModal() {
 function closeExportModal(){ document.getElementById('export-modal').classList.remove('active'); }
 
 function exportChunkCount(insts) {
-    const keys=new Set(),e=exportFrameExtent(insts);if(!e)return 0;
-    for(const it of insts)for(const [key,a]of it.schem.blocks){const c=key.split(',').map(Number);
-        for(let i=0;i<a.length;i++)if(a[i]!==0){const x=c[0]*32+(i>>10)+it.pos.x,y=c[1]*32+((i>>5)&31)+it.pos.y,z=c[2]*32+(i&31)+it.pos.z;keys.add(Math.floor((x-e.minX)/32)+','+Math.floor((y-e.minY)/32)+','+Math.floor((z-e.minZ)/32));}}
-    return keys.size;
+    const e=exportFrameExtent(insts);if(!e)return 0;
+    return BloxdChunkPolicy.coveredCount({x:e.maxX-e.minX+1,y:e.maxY-e.minY+1,z:e.maxZ-e.minZ+1});
 }
 function updateExportHint() {
-    const total=exportChunkCount(instancesForBuild()),np=Math.ceil(total/BloxdChunkPolicy.MAX_CHUNKS_PER_FILE);
-    document.getElementById('export-mode-hint').textContent=np<=1?i18n('hint_one',total):i18n('hint_parts',np);
+    const total=exportChunkCount(instancesForBuild());
+    document.getElementById('export-mode-hint').textContent=total<=BloxdChunkPolicy.MAX_CHUNKS_PER_FILE?i18n('hint_one',total):i18n('export_format_note');
 }
 function doExport() {
     const base=(document.getElementById('export-name').value||'monde').trim().replace(/[^\w\-]+/g,'_')||'monde';
     const folder=(document.getElementById('export-folder').value||'schematics').trim()||'schematics';
-    deliverPackedExport(buildMergedSchem(instancesForBuild(),base),base,folder);closeExportModal();
+    try { deliverPackedExport(buildMergedSchem(instancesForBuild(),base,{forceSingle:document.getElementById('export-single').checked}),base,folder);closeExportModal(); } catch(e) {alert(e.message);}
 }
 
 function download(blob,name){
@@ -2273,6 +2271,7 @@ function initDragDrop() {
 }
 
 function parseOffsetFromName(filename) {
+    if (/(?:_x-?\d+(?:_y-?\d+)?_z-?\d+|\[-?\d+,\s*-?\d+,\s*-?\d+\])\.[^.]+$/i.test(filename)) return BloxdChunkPolicy.filenameOffset(filename);
     const mx = filename.match(/_x(-?\d+)/i), mz = filename.match(/_z(-?\d+)/i);
     if (mx && mz) return { x: parseInt(mx[1],10), y:Number(filename.match(/_y(-?\d+)/i)?.[1]||0), z: parseInt(mz[1],10) };
     return null;

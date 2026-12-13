@@ -536,7 +536,7 @@ function encodeSchem(name, chunksMap, sX, sY, sZ) {
 }
 
 function singleOutput(chunks, width, height, length, name) {
-    return {filename:name+'.bloxdschem',bytes:encodeSchem(name,chunks,width,height,length),ox:0,oy:0,oz:0,chunks:ChunkPolicy.count(chunks),oversized:false};
+    return {filename:name+'.bloxdschem',bytes:encodeSchem(name,chunks,width,height,length),ox:0,oy:0,oz:0,chunks:ChunkPolicy.coveredCount({x:width,y:height,z:length}),meaningfulChunks:ChunkPolicy.count(chunks),coveredChunks:ChunkPolicy.coveredCount({x:width,y:height,z:length}),oversized:false};
 }
 // Compatibility entry points: plans now own explicit keys, never bounding-box air.
 function partitionGridChunks(chunks, nCX, nCY, nCZ, maxChunksPerPart) {
@@ -551,14 +551,14 @@ function encodeChunkParts(chunks, width, height, length, name, groups, opts) {
         var g=groups[i], keys=g.keys || Object.keys(chunks).filter(function(k){var p=k.split(',').map(Number);return p[0]>=g.minX&&p[0]<=g.maxX&&p[2]>=g.minZ&&p[2]<=g.maxZ;});
         for(var j=0;j<keys.length;j++)if(!used.has(keys[j])){used.add(keys[j]);selected[keys[j]]=chunks[keys[j]];}
     }
-    var parts=ChunkPolicy.buildOutputs(selected,{x:width,y:height,z:length},name);
+    var parts=ChunkPolicy.buildOutputs(selected,{x:width,y:height,z:length},name,opts||{});
     if(parts.length===1&&opts){if(opts.filename)parts[0].filename=opts.filename;}
     return parts;
 }
-// 'single' is a preference only; never bypass the hard game limit.
+// Forced single-file export must reject an oversized spatial frame.
 function buildOutputs(result, opts) {
     var g=result.grid;
-    return ChunkPolicy.buildOutputs(g.chunks,{x:g.width,y:g.height,z:g.length},result.name||'schematic');
+    return ChunkPolicy.buildOutputs(g.chunks,{x:g.width,y:g.height,z:g.length},result.name||'schematic',opts||{});
 }
 
 // ═══════════════════════════════════════════════════════════════════════════

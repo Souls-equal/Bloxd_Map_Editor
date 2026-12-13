@@ -66,7 +66,7 @@
                         <p class="format-lead" data-i18n="formatLead">Trois formats différents. Les mélanger est la cause n°1 des erreurs.</p>
                         <ul class="format-list">
                             <li><code>.bloxdschem</code> <span data-i18n="formatBloxd">fichier du jeu. Charge-le avec //schematic load nom (sans l'extension).</span></li>
-                            <li><code>.zip</code> <span data-i18n="formatZip">seulement si le monde est trop grand : plusieurs .bloxdschem + un guide. Charge chaque partie au même Y.</span></li>
+                            <li><code>.zip</code> <span data-i18n="formatZip">seulement si le monde est trop grand : plusieurs .bloxdschem + un guide. Colle chaque partie à sa position XYZ indiquée.</span></li>
                             <li><code>.json</code> <span data-i18n="formatJson">sauvegarde pour rééditer ici. Bloxd ne charge pas ce fichier.</span></li>
                             <li><code>.schem</code> <span data-i18n="formatMc">Minecraft (.schem, .schematic, .litematic) : d'abord Schem Converter, qui produit un .bloxdschem.</span></li>
                         </ul>
@@ -404,7 +404,7 @@
                     <ol class="coach-steps">
                         <li data-i18n="modalIngame1">Place le .bloxdschem dans le dossier schématiques de Bloxd.</li>
                         <li data-i18n="modalIngame2">Ouvre le tchat et tape //schematic load nomdufichier (sans .bloxdschem).</li>
-                        <li data-i18n="modalIngame3">Si tu as un .zip : ouvre-le, lis le guide, et charge chaque partie en restant à la même hauteur Y. Sinon les morceaux se décalent.</li>
+                        <li data-i18n="modalIngame3">Si tu as un .zip : ouvre-le, lis le guide, et colle chaque partie à sa position XYZ indiquée.</li>
                     </ol>
                 </div>
 
@@ -457,10 +457,10 @@
                 <div class="form-group" style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-green); border-radius: 2px; padding: 10px 12px;">
                     <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 0;">
                         <input type="checkbox" id="export-single-file">
-                        <span style="font-weight: 600;" data-i18n="modalSingleFile">📄 Préférer un fichier (limite appliquée)</span>
+                        <span style="font-weight: 600;" data-i18n="modalSingleFile">📄 Forcer un fichier (refus au-delà de la limite)</span>
                     </label>
                     <p style="color: var(--text-muted); font-size: 0.78rem; margin: 6px 0 0 24px;" data-i18n="modalSingleFileDesc">
-                        Tout le monde dans un seul fichier. Utile pour un autre site. Bloxd.io refusera le fichier s'il dépasse ~200 chunks : laisse décoché pour jouer.
+                        Maximum 200 chunks couverts, air compris. Le fichier unique est refusé au-delà de la limite. Sinon, chaque partie se colle à sa position XYZ indiquée.
                     </p>
                 </div>
             </div>
@@ -500,7 +500,7 @@
                 <div class="section-title" data-i18n="guideFmtTitle">Échanger des schémas</div>
                 <ul class="format-list">
                     <li><code>.bloxdschem</code> <span data-i18n="formatBloxd">fichier du jeu. Charge-le avec //schematic load nom (sans l'extension).</span></li>
-                    <li><code>.zip</code> <span data-i18n="formatZip">seulement si le monde est trop grand : plusieurs .bloxdschem + un guide. Charge chaque partie au même Y.</span></li>
+                    <li><code>.zip</code> <span data-i18n="formatZip">seulement si le monde est trop grand : plusieurs .bloxdschem + un guide. Colle chaque partie à sa position XYZ indiquée.</span></li>
                     <li><code>.json</code> <span data-i18n="formatJson">sauvegarde pour rééditer ici. Bloxd ne charge pas ce fichier.</span></li>
                     <li><code>.schem</code> <span data-i18n="formatMc">Minecraft (.schem, .schematic, .litematic) : d'abord Schem Converter, qui produit un .bloxdschem.</span></li>
                 </ul>
