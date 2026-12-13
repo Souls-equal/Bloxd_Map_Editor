@@ -1,0 +1,1024 @@
+{
+  "label": "global-load-smoke",
+  "baseline": "f79f223",
+  "head": "f79f22383ebd90142f429b0617331f9f18bd35f0",
+  "browser": "131.0.6778.0",
+  "conditions": {
+    "engine": "chromium",
+    "requestedGPU": "software",
+    "customExecutable": false,
+    "headless": true
+  },
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logicalCPUs": 2,
+  "platform": "linux",
+  "date": "2026-12-13T11:51:10.189Z",
+  "cases": [
+    {
+      "kind": "load",
+      "name": "schem/house001",
+      "elapsedMs": 5206.303849,
+      "result": {
+        "tool": "schem",
+        "name": "house001",
+        "storedVoxels": 17853,
+        "dimensions": [
+          44,
+          76,
+          59
+        ],
+        "fileBytes": 23547,
+        "parse": {
+          "totalMs": 39.5,
+          "actionCpuMs": 38.5999999998603,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 39.699999999953434,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "initial": {
+          "totalMs": 413.10000000009313,
+          "actionCpuMs": 0.5,
+          "heartbeatCount": 7,
+          "maxHeartbeatGapMs": 260,
+          "longTaskCount": 2,
+          "maxLongTaskMs": 221,
+          "geometryReadyMs": 409,
+          "visualSubmitMs": 482.9000000001397,
+          "uploadCalls": 10,
+          "uploadBytes": 1138328
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 130.8909090909133,
+          "medianMs": 121.80000000004657,
+          "p90Ms": 190.30000000004657,
+          "p95Ms": 192.19999999995343,
+          "p99Ms": 192.19999999995343,
+          "maxMs": 192.19999999995343,
+          "over50ms": 11,
+          "over100ms": 8,
+          "observedFPS": 7.639949993054344,
+          "meanRenderSubmitMs": 1.224999999976717,
+          "drawCalls": [
+            12,
+            12
+          ],
+          "activeIndices": [
+            39114,
+            39114
+          ],
+          "samples": [
+            126.60000000009313,
+            192.19999999995343,
+            119.19999999995343,
+            121.80000000004657,
+            188.4000000001397,
+            83.19999999995343,
+            190.30000000004657,
+            88.79999999981374,
+            85.60000000009313,
+            122.60000000009313,
+            121.0999999998603
+          ]
+        },
+        "stable": {
+          "highlightEntries": 2,
+          "highlightLogicalBufferBytes": 2688,
+          "highlightJSNumbers": 816,
+          "voxelBytes": 1179648,
+          "cpuGeometryArrayBufferBytes": 1137608,
+          "cpuGeometryJSNumbers": 35562,
+          "gpuLogicalBufferCapacityBytes": 1143680,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 80,
+          "geometries": 20,
+          "meshes": 21,
+          "materials": 14,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 33100000,
+          "domNodes": 202,
+          "workersCreated": 1,
+          "workersTerminated": 0
+        },
+        "operations": [
+          {
+            "totalMs": 11.400000000139698,
+            "actionCpuMs": 0.5,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 10.699999999953434,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 11.600000000093132,
+            "visualSubmitMs": 132.10000000009313,
+            "uploadCalls": 1,
+            "uploadBytes": 406780
+          },
+          {
+            "totalMs": 13.100000000093132,
+            "actionCpuMs": 0.10000000009313226,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 11.400000000139698,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 13,
+            "visualSubmitMs": 167,
+            "uploadCalls": 1,
+            "uploadBytes": 405748
+          },
+          {
+            "totalMs": 13.700000000186265,
+            "actionCpuMs": 0.10000000009313226,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 10.200000000186265,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 13.700000000186265,
+            "visualSubmitMs": 90.9000000001397,
+            "uploadCalls": 1,
+            "uploadBytes": 406780
+          },
+          {
+            "totalMs": 13.300000000046566,
+            "actionCpuMs": 0.10000000009313226,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 10.100000000093132,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 13.300000000046566,
+            "visualSubmitMs": 166.70000000018626,
+            "uploadCalls": 1,
+            "uploadBytes": 405748
+          },
+          {
+            "totalMs": 14.5,
+            "actionCpuMs": 0.09999999986030161,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 10.099999999860302,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 14.5,
+            "visualSubmitMs": 162.80000000004657,
+            "uploadCalls": 1,
+            "uploadBytes": 406780
+          },
+          {
+            "totalMs": 10.5,
+            "actionCpuMs": 0.10000000009313226,
+            "heartbeatCount": 1,
+            "maxHeartbeatGapMs": 10,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 10.5,
+            "visualSubmitMs": 159.19999999995343,
+            "uploadCalls": 1,
+            "uploadBytes": 405748
+          }
+        ],
+        "lifecycle": [
+          {
+            "op": {
+              "totalMs": 85.30000000004657,
+              "actionCpuMs": 3.800000000046566,
+              "heartbeatCount": 4,
+              "maxHeartbeatGapMs": 57.89999999990687,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0,
+              "geometryReadyMs": 85.30000000004657,
+              "visualSubmitMs": 360,
+              "uploadCalls": 10,
+              "uploadBytes": 1138328
+            },
+            "memory": {
+              "highlightEntries": 2,
+              "highlightLogicalBufferBytes": 2688,
+              "highlightJSNumbers": 816,
+              "voxelBytes": 1179648,
+              "cpuGeometryArrayBufferBytes": 1137608,
+              "cpuGeometryJSNumbers": 35562,
+              "gpuLogicalBufferCapacityBytes": 1143680,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 80,
+              "geometries": 20,
+              "meshes": 21,
+              "materials": 14,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 33100000,
+              "domNodes": 202,
+              "workersCreated": 1,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 92.80000000004657,
+              "actionCpuMs": 2.1000000000931323,
+              "heartbeatCount": 6,
+              "maxHeartbeatGapMs": 39.800000000046566,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0,
+              "geometryReadyMs": 88.70000000018626,
+              "visualSubmitMs": 348.80000000004657,
+              "uploadCalls": 10,
+              "uploadBytes": 1138328
+            },
+            "memory": {
+              "highlightEntries": 2,
+              "highlightLogicalBufferBytes": 2688,
+              "highlightJSNumbers": 816,
+              "voxelBytes": 1179648,
+              "cpuGeometryArrayBufferBytes": 1137608,
+              "cpuGeometryJSNumbers": 35562,
+              "gpuLogicalBufferCapacityBytes": 1143680,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 80,
+              "geometries": 20,
+              "meshes": 21,
+              "materials": 14,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 33100000,
+              "domNodes": 202,
+              "workersCreated": 1,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 116.30000000004657,
+              "actionCpuMs": 1.3000000000465661,
+              "heartbeatCount": 8,
+              "maxHeartbeatGapMs": 23.800000000046566,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0,
+              "geometryReadyMs": 112,
+              "visualSubmitMs": 355.39999999990687,
+              "uploadCalls": 10,
+              "uploadBytes": 1138328
+            },
+            "memory": {
+              "highlightEntries": 2,
+              "highlightLogicalBufferBytes": 2688,
+              "highlightJSNumbers": 816,
+              "voxelBytes": 1179648,
+              "cpuGeometryArrayBufferBytes": 1137608,
+              "cpuGeometryJSNumbers": 35562,
+              "gpuLogicalBufferCapacityBytes": 1143680,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 80,
+              "geometries": 20,
+              "meshes": 21,
+              "materials": 14,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 33100000,
+              "domNodes": 202,
+              "workersCreated": 1,
+              "workersTerminated": 0
+            }
+          }
+        ],
+        "after": {
+          "highlightEntries": 2,
+          "highlightLogicalBufferBytes": 2688,
+          "highlightJSNumbers": 816,
+          "voxelBytes": 1179648,
+          "cpuGeometryArrayBufferBytes": 1137608,
+          "cpuGeometryJSNumbers": 35562,
+          "gpuLogicalBufferCapacityBytes": 1143680,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 80,
+          "geometries": 20,
+          "meshes": 21,
+          "materials": 14,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 33100000,
+          "domNodes": 202,
+          "workersCreated": 1,
+          "workersTerminated": 0
+        },
+        "previewLimited": null
+      }
+    },
+    {
+      "kind": "load",
+      "name": "chunk/house001",
+      "elapsedMs": 7438.428861999999,
+      "result": {
+        "tool": "chunk",
+        "name": "house001",
+        "storedVoxels": 17853,
+        "dimensions": [
+          44,
+          76,
+          59
+        ],
+        "fileBytes": 23547,
+        "parse": {
+          "totalMs": 21.399999999906868,
+          "actionCpuMs": 13.800000000046566,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 21.5,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "initial": {
+          "totalMs": 591.5,
+          "actionCpuMs": 0.6999999999534339,
+          "heartbeatCount": 17,
+          "maxHeartbeatGapMs": 236.30000000004657,
+          "longTaskCount": 2,
+          "maxLongTaskMs": 233,
+          "geometryReadyMs": 586.3000000000466,
+          "visualSubmitMs": 600,
+          "uploadCalls": 3,
+          "uploadBytes": 5708976
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 202.53636363637634,
+          "medianMs": 179.10000000009313,
+          "p90Ms": 214.19999999995343,
+          "p95Ms": 515.7000000001863,
+          "p99Ms": 515.7000000001863,
+          "maxMs": 515.7000000001863,
+          "over50ms": 11,
+          "over100ms": 10,
+          "observedFPS": 4.937384981372284,
+          "meanRenderSubmitMs": 0.7500000000388051,
+          "drawCalls": [
+            3,
+            3
+          ],
+          "activeIndices": [
+            186300,
+            186300
+          ],
+          "samples": [
+            214.19999999995343,
+            515.7000000001863,
+            72.19999999995343,
+            179.89999999990687,
+            179.10000000009313,
+            182.19999999995343,
+            179.10000000009313,
+            176.39999999990687,
+            174.19999999995343,
+            178.30000000004657,
+            176.60000000009313
+          ]
+        },
+        "stable": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 1179648,
+          "cpuGeometryArrayBufferBytes": 5704368,
+          "cpuGeometryJSNumbers": 1152,
+          "gpuLogicalBufferCapacityBytes": 4963776,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 8,
+          "geometries": 3,
+          "meshes": 3,
+          "materials": 3,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 50400000,
+          "domNodes": 116,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        },
+        "operations": [
+          {
+            "totalMs": 18.399999999906868,
+            "actionCpuMs": 15.300000000046566,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 18.399999999906868,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 15.300000000046566,
+            "visualSubmitMs": 486.39999999990687,
+            "uploadCalls": 2,
+            "uploadBytes": 4608
+          },
+          {
+            "totalMs": 25.199999999953434,
+            "actionCpuMs": 20.100000000093132,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 25.199999999953434,
+            "longTaskCount": 1,
+            "maxLongTaskMs": 319,
+            "geometryReadyMs": 20.100000000093132,
+            "visualSubmitMs": 194.10000000009313,
+            "uploadCalls": 2,
+            "uploadBytes": 4608
+          },
+          {
+            "totalMs": 20.300000000046566,
+            "actionCpuMs": 16.800000000046566,
+            "heartbeatCount": 0,
+            "maxHeartbeatGapMs": 20.399999999906868,
+            "longTaskCount": 0,
+            "maxLongTaskMs": 0,
+            "geometryReadyMs": 16.899999999906868,
+            "visualSubmitMs": 23.0999999998603,
+            "uploadCalls": 0,
+            "uploadBytes": 0
+          }
+        ],
+        "lifecycle": [
+          {
+            "op": {
+              "totalMs": 982.3000000000466,
+              "actionCpuMs": 1.1999999999534339,
+              "heartbeatCount": 63,
+              "maxHeartbeatGapMs": 264.70000000018626,
+              "longTaskCount": 2,
+              "maxLongTaskMs": 208,
+              "geometryReadyMs": 978.0999999998603,
+              "visualSubmitMs": 1027.8000000000466,
+              "uploadCalls": 5,
+              "uploadBytes": 5713584
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 1179648,
+              "cpuGeometryArrayBufferBytes": 5704368,
+              "cpuGeometryJSNumbers": 1152,
+              "gpuLogicalBufferCapacityBytes": 4963776,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 8,
+              "geometries": 3,
+              "meshes": 3,
+              "materials": 3,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 50400000,
+              "domNodes": 116,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 723.1000000000931,
+              "actionCpuMs": 0.4000000001396984,
+              "heartbeatCount": 47,
+              "maxHeartbeatGapMs": 200.19999999995343,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 191,
+              "geometryReadyMs": 719,
+              "visualSubmitMs": 788.8999999999069,
+              "uploadCalls": 3,
+              "uploadBytes": 5708976
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 1179648,
+              "cpuGeometryArrayBufferBytes": 5704368,
+              "cpuGeometryJSNumbers": 1152,
+              "gpuLogicalBufferCapacityBytes": 4963776,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 8,
+              "geometries": 3,
+              "meshes": 3,
+              "materials": 3,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 50400000,
+              "domNodes": 116,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 826.6999999999534,
+              "actionCpuMs": 0.19999999995343387,
+              "heartbeatCount": 54,
+              "maxHeartbeatGapMs": 192.89999999990687,
+              "longTaskCount": 2,
+              "maxLongTaskMs": 185,
+              "geometryReadyMs": 822.6000000000931,
+              "visualSubmitMs": 857,
+              "uploadCalls": 3,
+              "uploadBytes": 5708976
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 1179648,
+              "cpuGeometryArrayBufferBytes": 5704368,
+              "cpuGeometryJSNumbers": 1152,
+              "gpuLogicalBufferCapacityBytes": 4963776,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 8,
+              "geometries": 3,
+              "meshes": 3,
+              "materials": 3,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 50400000,
+              "domNodes": 116,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          }
+        ],
+        "after": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 1179648,
+          "cpuGeometryArrayBufferBytes": 5704368,
+          "cpuGeometryJSNumbers": 1152,
+          "gpuLogicalBufferCapacityBytes": 4963776,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 8,
+          "geometries": 3,
+          "meshes": 3,
+          "materials": 3,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 50400000,
+          "domNodes": 116,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        },
+        "previewLimited": null
+      }
+    },
+    {
+      "kind": "load",
+      "name": "converter/house001",
+      "elapsedMs": 6497.744187,
+      "result": {
+        "tool": "converter",
+        "name": "house001",
+        "storedVoxels": 17853,
+        "dimensions": [
+          44,
+          76,
+          59
+        ],
+        "fileBytes": 394661,
+        "parse": {
+          "totalMs": 27.300000000046566,
+          "actionCpuMs": 0.5,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 27.300000000046566,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "initial": {
+          "totalMs": 346.80000000004657,
+          "actionCpuMs": 0.4000000001396984,
+          "heartbeatCount": 6,
+          "maxHeartbeatGapMs": 171,
+          "longTaskCount": 1,
+          "maxLongTaskMs": 163,
+          "geometryReadyMs": 341.0999999998603,
+          "visualSubmitMs": 351.5,
+          "uploadCalls": 1,
+          "uploadBytes": 5704368
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 208.7363636363721,
+          "medianMs": 188.5999999998603,
+          "p90Ms": 222.69999999995343,
+          "p95Ms": 524.9000000001397,
+          "p99Ms": 524.9000000001397,
+          "maxMs": 524.9000000001397,
+          "over50ms": 10,
+          "over100ms": 10,
+          "observedFPS": 4.790732110970582,
+          "meanRenderSubmitMs": 0.6583333333449749,
+          "drawCalls": [
+            1,
+            1
+          ],
+          "activeIndices": [
+            186012,
+            186012
+          ],
+          "samples": [
+            38.199999999953434,
+            222.69999999995343,
+            524.9000000001397,
+            187,
+            188.5999999998603,
+            190.10000000009313,
+            187.5,
+            195.10000000009313,
+            186.79999999981374,
+            188.70000000018626,
+            186.5
+          ]
+        },
+        "stable": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 0,
+          "cpuGeometryJSNumbers": 1426092,
+          "gpuLogicalBufferCapacityBytes": 4960320,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 4,
+          "geometries": 1,
+          "meshes": 1,
+          "materials": 2,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 47400000,
+          "domNodes": 97,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        },
+        "operations": [],
+        "lifecycle": [
+          {
+            "op": {
+              "totalMs": 973.8000000000466,
+              "actionCpuMs": 0.20000000018626451,
+              "heartbeatCount": 81,
+              "maxHeartbeatGapMs": 139.80000000004657,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 137,
+              "geometryReadyMs": 969.8000000000466,
+              "visualSubmitMs": 986.6999999999534,
+              "uploadCalls": 1,
+              "uploadBytes": 5704368
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 0,
+              "cpuGeometryArrayBufferBytes": 0,
+              "cpuGeometryJSNumbers": 1426092,
+              "gpuLogicalBufferCapacityBytes": 4960320,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 4,
+              "geometries": 1,
+              "meshes": 1,
+              "materials": 3,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 47400000,
+              "domNodes": 104,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 863.2999999998137,
+              "actionCpuMs": 0.2999999998137355,
+              "heartbeatCount": 64,
+              "maxHeartbeatGapMs": 145.69999999995343,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 135,
+              "geometryReadyMs": 855.7999999998137,
+              "visualSubmitMs": 916.7999999998137,
+              "uploadCalls": 1,
+              "uploadBytes": 5704368
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 0,
+              "cpuGeometryArrayBufferBytes": 0,
+              "cpuGeometryJSNumbers": 1426092,
+              "gpuLogicalBufferCapacityBytes": 4960320,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 4,
+              "geometries": 1,
+              "meshes": 1,
+              "materials": 4,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 47400000,
+              "domNodes": 111,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 958.5999999998603,
+              "actionCpuMs": 0.2999999998137355,
+              "heartbeatCount": 46,
+              "maxHeartbeatGapMs": 464.4000000001397,
+              "longTaskCount": 1,
+              "maxLongTaskMs": 454,
+              "geometryReadyMs": 954.5,
+              "visualSubmitMs": 966.2999999998137,
+              "uploadCalls": 1,
+              "uploadBytes": 5704368
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 0,
+              "cpuGeometryArrayBufferBytes": 0,
+              "cpuGeometryJSNumbers": 1426092,
+              "gpuLogicalBufferCapacityBytes": 4960320,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 4,
+              "geometries": 1,
+              "meshes": 1,
+              "materials": 5,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 47400000,
+              "domNodes": 118,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          }
+        ],
+        "after": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 0,
+          "cpuGeometryJSNumbers": 1426092,
+          "gpuLogicalBufferCapacityBytes": 4960320,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 4,
+          "geometries": 1,
+          "meshes": 1,
+          "materials": 5,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 47400000,
+          "domNodes": 118,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        },
+        "previewLimited": ""
+      }
+    },
+    {
+      "kind": "load",
+      "name": "splitter/house001",
+      "elapsedMs": 28487.151617,
+      "result": {
+        "tool": "splitter",
+        "name": "house001",
+        "storedVoxels": 17853,
+        "dimensions": [
+          44,
+          76,
+          59
+        ],
+        "fileBytes": 23547,
+        "parse": {
+          "totalMs": 34.800000000046566,
+          "actionCpuMs": 30.699999999953434,
+          "heartbeatCount": 0,
+          "maxHeartbeatGapMs": 34.800000000046566,
+          "longTaskCount": 0,
+          "maxLongTaskMs": 0
+        },
+        "initial": {
+          "totalMs": 5529.600000000093,
+          "actionCpuMs": 0.5,
+          "heartbeatCount": 95,
+          "maxHeartbeatGapMs": 559.1000000000931,
+          "longTaskCount": 19,
+          "maxLongTaskMs": 476,
+          "geometryReadyMs": 5525.40000000014,
+          "visualSubmitMs": 5801.800000000047,
+          "uploadCalls": 35,
+          "uploadBytes": 314365104
+        },
+        "movement": {
+          "count": 11,
+          "meanMs": 266.11818181818603,
+          "medianMs": 230.20000000018626,
+          "p90Ms": 302.29999999981374,
+          "p95Ms": 518.4000000001397,
+          "p99Ms": 518.4000000001397,
+          "maxMs": 518.4000000001397,
+          "over50ms": 11,
+          "over100ms": 11,
+          "observedFPS": 3.7577289652580284,
+          "meanRenderSubmitMs": 0.5083333333216918,
+          "drawCalls": [
+            1,
+            1
+          ],
+          "activeIndices": [
+            539964,
+            539964
+          ],
+          "samples": [
+            300.70000000018626,
+            302.29999999981374,
+            518.4000000001397,
+            221.5999999998603,
+            230.20000000018626,
+            234.69999999995343,
+            218,
+            217.5,
+            236.69999999995343,
+            230.10000000009313,
+            217.0999999998603
+          ]
+        },
+        "stable": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 19709712,
+          "cpuGeometryJSNumbers": 0,
+          "gpuLogicalBufferCapacityBytes": 14399040,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 4,
+          "geometries": 1,
+          "meshes": 1,
+          "materials": 1,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 76600000,
+          "domNodes": 46,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        },
+        "operations": [
+          {
+            "detect": {
+              "totalMs": 4192.200000000186,
+              "actionCpuMs": 0.30000000004656613,
+              "heartbeatCount": 101,
+              "maxHeartbeatGapMs": 493,
+              "longTaskCount": 17,
+              "maxLongTaskMs": 469,
+              "geometryReadyMs": 4188.199999999953,
+              "visualSubmitMs": 4366.300000000047,
+              "uploadCalls": 32,
+              "uploadBytes": 259668528
+            }
+          },
+          {
+            "selection": {
+              "totalMs": 12.600000000093132,
+              "actionCpuMs": 11.800000000046566,
+              "heartbeatCount": 0,
+              "maxHeartbeatGapMs": 12.699999999953434,
+              "longTaskCount": 0,
+              "maxLongTaskMs": 0,
+              "geometryReadyMs": 11.800000000046566,
+              "visualSubmitMs": 13.400000000139698,
+              "uploadCalls": 0,
+              "uploadBytes": 0
+            }
+          }
+        ],
+        "lifecycle": [
+          {
+            "op": {
+              "totalMs": 4986.5,
+              "actionCpuMs": 0.4000000001396984,
+              "heartbeatCount": 157,
+              "maxHeartbeatGapMs": 410.4000000001397,
+              "longTaskCount": 21,
+              "maxLongTaskMs": 223,
+              "geometryReadyMs": 4982.300000000047,
+              "visualSubmitMs": 5179.90000000014,
+              "uploadCalls": 35,
+              "uploadBytes": 314365104
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 0,
+              "cpuGeometryArrayBufferBytes": 19709712,
+              "cpuGeometryJSNumbers": 0,
+              "gpuLogicalBufferCapacityBytes": 14399040,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 4,
+              "geometries": 1,
+              "meshes": 1,
+              "materials": 3,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 76600000,
+              "domNodes": 46,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 4371.899999999907,
+              "actionCpuMs": 0.19999999995343387,
+              "heartbeatCount": 101,
+              "maxHeartbeatGapMs": 430.60000000009313,
+              "longTaskCount": 22,
+              "maxLongTaskMs": 345,
+              "geometryReadyMs": 4367.800000000047,
+              "visualSubmitMs": 4568.5,
+              "uploadCalls": 35,
+              "uploadBytes": 314365104
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 0,
+              "cpuGeometryArrayBufferBytes": 19709712,
+              "cpuGeometryJSNumbers": 0,
+              "gpuLogicalBufferCapacityBytes": 14399040,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 4,
+              "geometries": 1,
+              "meshes": 1,
+              "materials": 4,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 76600000,
+              "domNodes": 46,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          },
+          {
+            "op": {
+              "totalMs": 4574.699999999953,
+              "actionCpuMs": 0.19999999995343387,
+              "heartbeatCount": 106,
+              "maxHeartbeatGapMs": 423,
+              "longTaskCount": 21,
+              "maxLongTaskMs": 221,
+              "geometryReadyMs": 4570.600000000093,
+              "visualSubmitMs": 4760.5,
+              "uploadCalls": 35,
+              "uploadBytes": 314365104
+            },
+            "memory": {
+              "highlightEntries": 0,
+              "highlightLogicalBufferBytes": 0,
+              "highlightJSNumbers": 0,
+              "voxelBytes": 0,
+              "cpuGeometryArrayBufferBytes": 19709712,
+              "cpuGeometryJSNumbers": 0,
+              "gpuLogicalBufferCapacityBytes": 14399040,
+              "templateCachedPayloadBytes": 0,
+              "uniqueGPUBufferCount": 4,
+              "geometries": 1,
+              "meshes": 1,
+              "materials": 5,
+              "assetBlockObjects": 0,
+              "browserHeapEstimateBytes": 76600000,
+              "domNodes": 46,
+              "workersCreated": 0,
+              "workersTerminated": 0
+            }
+          }
+        ],
+        "after": {
+          "highlightEntries": 0,
+          "highlightLogicalBufferBytes": 0,
+          "highlightJSNumbers": 0,
+          "voxelBytes": 0,
+          "cpuGeometryArrayBufferBytes": 19709712,
+          "cpuGeometryJSNumbers": 0,
+          "gpuLogicalBufferCapacityBytes": 14399040,
+          "templateCachedPayloadBytes": 0,
+          "uniqueGPUBufferCount": 4,
+          "geometries": 1,
+          "meshes": 1,
+          "materials": 5,
+          "assetBlockObjects": 0,
+          "browserHeapEstimateBytes": 76600000,
+          "domNodes": 46,
+          "workersCreated": 0,
+          "workersTerminated": 0
+        },
+        "previewLimited": null
+      }
+    }
+  ],
+  "sourceFiles": {
+    "index.html": "e41fc84c23d7dd6e1545cc42a88768f5f91298a79f9bb3a587b73ef2e0413329",
+    "schem_placer.html": "b5a5701fbc7389e9b260d615ede9c5d18000687aa1f1b80143d2e7aee3706ecc",
+    "asset_placer.html": "a28b0a916fc2ffde317840c65b4fc27a52c0249f45f58cd0792b0086d26ba75b",
+    "terrain_editor.html": "4f0b5fa08a84f7057548b32e61d8bcc25fcd1a3e5362382c4d6cca47173bb37f",
+    "schem_splitter.html": "4abe57407ae260d5ded5b187ea54f3884f53cc49fb914b1a709edbf12147327b",
+    "schem_converter.html": "9905256844bcb82456e2a9129482e18ca3c0d0914df373e154457d512941ec51",
+    "schem_chunk.html": "b987b85c5d8c8dcd3104349d4a2137f0dacd6c8f4945e7ce1215385e7b198e79",
+    "shell.js": "9acd3e5b261f53ce7cfcf8414670efa7bb55d42ad5994c5cef05e0388f281428",
+    "asset_placer-core.js": "690d353764326319b057d03c1f5ca57f81572db3da8d4b168787aca6726daad2",
+    "asset_placer-ui.js": "868d8800fc2a3c1cd7b6d06a528a2357203ab3854106463a04aed50c61b9b58b",
+    "schem_placer.js": "f2ca26f3e0e54a5e72f14bea0784f1cadcf07a97e5bdaff679c67912a2ed3c8c",
+    "schem_splitter.js": "5c3da8cf787770c9c61c65c47895553901c31ea747cd49c40c9741ceca9ce539",
+    "schem_converter.js": "b0503540e428855545d1ae588b8c99bd8c5631068cf74f6639f82cab9438b252",
+    "schem_chunk.js": "2be132bff6d8a0054c15a2a62b3fc377aa776432968245350b7dfcedf0c88cd8",
+    "terrain_editor.js": "f4717e07006671a128e79ed1560ea7c8c4650a55bcdb47a00f4ed2a83e757146",
+    "generated/voxel.js": "681defadad3e73a3bce79e94ba6080964e170a23bf678a66835b82b7d7a7df90",
+    "generated/voxel-worker.js": "e069465e3fc4dbf1eb4ea8e1d9900169b0c635e04a9db2ce918508c038cbfb4d",
+    "benchmarks/global-page.js": "3ecd26e2d73e82dc5d61050ab6197720d28e3a8ef87f9b38b4553de141463093",
+    "benchmarks/global-instrument.mjs": "30d11def4bc704e2badfe322256c77a2d53744ccc7ceafb200478264ad9b4d1e",
+    "benchmarks/profile-tools.js": "7673b79c343a42eed16ed654b9185762d4fc6735b1f6885d647425b059891367"
+  },
+  "sourceSHA256": "d34f9e1a3b0bbe8415edea55c1db9a8524e4afce9d69a70fbcafdc33be7e9b3d"
+}
