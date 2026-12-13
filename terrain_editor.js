@@ -224,7 +224,7 @@ window.I18N = {
             toolShapeTitle: "Peindre la forme (mode Custom)",
             
             modalTitle: "Télécharger pour Bloxd.io",
-            modalDesc: "Tu obtiens un <strong>.bloxdschem</strong> prêt pour le jeu. S'il dépasse ~200 chunks, il est découpé en plusieurs fichiers dans un <strong>.zip</strong>, avec un guide. Le .json de sauvegarde n'est pas créé ici.",
+            modalDesc: "Tu obtiens un <strong>.bloxdschem</strong> prêt pour le jeu. S'il dépasse ~{chunkLimit} chunks, il est découpé en plusieurs fichiers dans un <strong>.zip</strong>, avec un guide. Le .json de sauvegarde n'est pas créé ici.",
             modalFilenameLabel: "Nom du fichier (si un seul .bloxdschem)",
             modalFoldernameLabel: "Nom du dossier dans le .zip (si plusieurs parties)",
             modalFolderDesc: "Chaque partie s'appelle numéro_[posX,posY,posZ] (ex. 1_[0,0,0]). Ce sont les coordonnées où te placer avant //schematic load.",
@@ -244,8 +244,8 @@ window.I18N = {
             ruleYMaxTip: "Couche haute : altitude maximale où ce biome apparaît toujours",
             ruleLocked: "Prioritaire (bloque la peinture)",
             maxHWarning: "⚠️ Au-delà de 400, l'export sera plus lourd et plus lent en jeu (déconseillé).",
-            modalSingleFile: "📄 Forcer un seul .bloxdschem (sans découpe)",
-            modalSingleFileDesc: "Tout le monde dans un seul fichier. Utile pour un autre site. Bloxd.io refusera le fichier s'il dépasse ~200 chunks : laisse décoché pour jouer.",
+            modalSingleFile: "📄 Préférer un fichier (limite appliquée)",
+            modalSingleFileDesc: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
             toolSphere: "<i class=\"fas fa-globe\"></i><span>Sphère</span>",
             toolSphereTitle: "Poser une sphère (dôme) de terrain — taille réglable ci-dessous",
             toolBox: "<i class=\"fas fa-cube\"></i><span>Pavé</span>",
@@ -287,7 +287,7 @@ window.I18N = {
             presetSaved: "Preset sauvegardé avec succès : ",
             errSchemGen: "Erreur lors de la création du fichier .bloxdschem.",
             
-            guideSplitHeader: "============================================================\n📦 MONDE DÉCOUPÉ EN PARTIES (<200 CHUNKS/FICHIER)\n============================================================\n\nCe monde étant volumineux, il a été découpé en plusieurs fichiers pour respecter\nla limite technique de Bloxd.io (~200 chunks maximum par commande //schematic load).\n\n⚠️ IMPORTANT : Bloxd.io ne repositionne PAS automatiquement chaque partie à sa\nplace dans le monde (comme le fait aussi l'outil officiel M2B pour ses schematics\ndécoupés) : c'est à VOUS de vous déplacer entre deux chargements, sinon toutes\nles parties se superposent au même endroit.\n\nINSTRUCTIONS D'IMPORTATION :\n1. Placez tous les fichiers .bloxdschem du dossier dans le répertoire schématiques de Bloxd.\n2. En jeu, rendez-vous à la position de l'angle de collage indiquée dans le nom du 1er fichier.\n3. Pour chaque fichier ci-dessous, déplacez-vous à la position [posX,posY,posZ] indiquée dans\n   son nom, PUIS chargez-le :\n\n",
+            guideSplitHeader: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
             readmeHeader: "# 📦 Projet Terrain Bloxd.io Personnalisé\nGénéré depuis l'application **Bloxd Terrain Editor**\n\n## 🚀 Contenu de l'archive\n- `generate_terrain.py` : Script de génération configuré avec vos paramètres exacts et biomes.\n- `bloxd_format.py` : Moteur d'écriture binaire Avro (.bloxdschem).\n- `nameToId.json` : Table de mapping des ID de blocs Bloxd.io.\n\n## 🛠️ Comment générer votre carte sur votre ordinateur\n1. Assurez-vous d'avoir Python 3 installé avec `numpy` :\n   ```bash\n   pip install numpy\n   ```\n2. Exécutez le générateur :\n   ```bash\n   python generate_terrain.py\n   ```\n3. Un fichier **`custom_terrain.bloxdschem`** sera généré en quelques secondes.\n\n## 🎮 Comment importer dans Bloxd.io\n1. Lancez Bloxd.io dans votre navigateur (mode Créatif ou serveur Worlds avec permissions).\n2. Placez le fichier `custom_terrain.bloxdschem` dans vos schématiques.\n3. Chargez le schématique en jeu via la commande :\n   `//schematic load custom_terrain`\n\nProfitez de votre nouveau monde Bloxd ! 🌟\n",
             directGuideContent: "============================================================\n📦 GUIDE D'IMPORTATION DIRECTE DANS BLOXD.IO\n============================================================\n\nFélicitations ! Votre monde a été généré en direct par Bloxd Terrain Editor sans avoir besoin de code Python.\nLe fichier schématique prêt à l'emploi est situé dans le dossier \"schematics\" :\n👉 monde_personnalise.bloxdschem\n\nMODE D'EMPLOI EN 3 ÉTAPES SIMPLES :\n1. Lancez Bloxd.io dans votre navigateur internet.\n2. Placez le fichier \"monde_personnalise.bloxdschem\" dans votre dossier de schématiques Bloxd (ou utilisez un proxy/mod compatible).\n3. Ouvrez le tchat en jeu et tapez la commande :\n   //schematic load monde_personnalise\n\nEt voilà ! Votre terrain apparaîtra instantanément dans le jeu.\n============================================================\nNote pour les développeurs : Si vous préférez exécuter les scripts manuellement, \nils sont conservés dans le dossier \"options_avancees_python/\".\n"
         },
@@ -422,7 +422,7 @@ window.I18N = {
             toolShapeTitle: "Paint shape (Custom mode)",
             
             modalTitle: "Download for Bloxd.io",
-            modalDesc: "You get a <strong>.bloxdschem</strong> ready for the game. If it exceeds ~200 chunks, it is split into several files inside a <strong>.zip</strong>, with a guide. The .json save is not created here.",
+            modalDesc: "You get a <strong>.bloxdschem</strong> ready for the game. If it exceeds ~{chunkLimit} chunks, it is split into several files inside a <strong>.zip</strong>, with a guide. The .json save is not created here.",
             modalFilenameLabel: "File name (if a single .bloxdschem)",
             modalFoldernameLabel: "Folder name inside the .zip (if several parts)",
             modalFolderDesc: "Each part is named number_[posX,posY,posZ] (e.g. 1_[0,0,0]). Those are the coordinates to stand on before //schematic load.",
@@ -442,8 +442,8 @@ window.I18N = {
             ruleYMaxTip: "Upper layer: maximum altitude where this biome always appears",
             ruleLocked: "Priority (blocks painting)",
             maxHWarning: "⚠️ Above 400, the export gets heavier and slower in game (not recommended).",
-            modalSingleFile: "📄 Force a single .bloxdschem (no split)",
-            modalSingleFileDesc: "The whole world in one file. Useful for another website. Bloxd.io will reject it above ~200 chunks: leave unchecked to play.",
+            modalSingleFile: "📄 Prefer one file (limit enforced)",
+            modalSingleFileDesc: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
             toolSphere: "<i class=\"fas fa-globe\"></i><span>Sphere</span>",
             toolSphereTitle: "Place a terrain sphere (dome) — size adjustable below",
             toolBox: "<i class=\"fas fa-cube\"></i><span>Box</span>",
@@ -485,7 +485,7 @@ window.I18N = {
             presetSaved: "Preset saved successfully: ",
             errSchemGen: "Error generating .bloxdschem file.",
             
-            guideSplitHeader: "============================================================\n📦 SPLIT WORLD SCHEMATICS (<200 CHUNKS/FILE)\n============================================================\n\nBecause this world is large, it was split into multiple files to comply with\nBloxd.io technical limits (~200 chunks maximum per //schematic load command).\n\n⚠️ IMPORTANT: Bloxd.io does NOT automatically reposition each schematic file\nto its coordinates in the world: YOU must move your character between loads,\notherwise all parts will overlap at the same location.\n\nIMPORT INSTRUCTIONS:\n1. Place all .bloxdschem files from the folder into Bloxd schematic directory.\n2. In game, go to the paste anchor position indicated in the name of file #1.\n3. For each file below, move your character to the [posX,posY,posZ] indicated in\n   its name, THEN load it:\n\n🚨 GOLDEN RULE — CONSTANT Y ALTITUDE:\nBloxd pastes each schematic RELATIVE TO YOUR POSITION, INCLUDING YOUR HEIGHT!\nLoad ALL parts from EXACTLY the same Y altitude.\nIf you walk on already-generated terrain (dunes, hills...), your Y changes and\nthe next part will be VERTICALLY SHIFTED (stone cliffs, raised sand level).\n👉 Tip: use fly mode, position yourself at the exact Y shown on screen,\n   and check that Y before EVERY //schematic load.\n\n",
+            guideSplitHeader: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
             readmeHeader: "# 📦 Custom Bloxd.io Terrain Project\nGenerated from **Bloxd Terrain Editor**\n\n## 🚀 Archive Contents\n- `generate_terrain.py`: Generation script configured with your exact parameters and biomes.\n- `bloxd_format.py`: Avro (.bloxdschem) binary schematic writer.\n- `nameToId.json`: Block mapping table for Bloxd.io block IDs.\n\n## 🛠️ How to generate the map locally on your computer\n1. Make sure Python 3 is installed along with `numpy`:\n   ```bash\n   pip install numpy\n   ```\n2. Run the generator script:\n   ```bash\n   python generate_terrain.py\n   ```\n3. A **`custom_terrain.bloxdschem`** file will be generated in seconds.\n\n## 🎮 How to import into Bloxd.io\n1. Launch Bloxd.io in your web browser (Creative mode or Worlds with build permissions).\n2. Place `custom_terrain.bloxdschem` into your schematic folder.\n3. Load the schematic in game using the chat command:\n   `//schematic load custom_terrain`\n\nEnjoy your new Bloxd world! 🌟\n",
             directGuideContent: "============================================================\n📦 DIRECT BLOXD.IO IMPORT GUIDE\n============================================================\n\nCongratulations! Your world was generated live by Bloxd Terrain Editor without needing Python code.\nThe ready-to-use schematic file is located inside the \"schematics\" folder:\n👉 monde_personnalise.bloxdschem\n\nSIMPLE 3-STEP USER GUIDE:\n1. Launch Bloxd.io in your web browser.\n2. Place the file \"monde_personnalise.bloxdschem\" into your Bloxd schematics folder (or use a compatible proxy/mod).\n3. Open chat in game and type the command:\n   //schematic load monde_personnalise\n\nThat's it! Your terrain will appear immediately in game.\n============================================================\nNote for developers: If you prefer running Python scripts manually,\nthey are preserved inside the \"options_avancees_python/\" folder.\n"
         },
@@ -525,14 +525,14 @@ window.I18N = {
             shapeHexagon:"⬡ 六角形",shapePentagon:"⬠ 五角形",shapeTriangle:"▲ 三角形",shapeOctagon:"⬣ 八角形",
             toolShape:"<i class=\"fas fa-shapes\"></i><span>形状</span>",toolShapeTitle:"形状をペイント",
             modalTitle:"Bloxd.io用にダウンロード",
-            modalDesc:"ゲーム用の <strong>.bloxdschem</strong> をダウンロードします。約200チャンクを超えると <strong>.zip</strong>（複数ファイル＋ガイド）になります。.json の保存はここでは作られません。",
+            modalDesc:"ゲーム用の <strong>.bloxdschem</strong> をダウンロードします。約{chunkLimit}チャンクを超えると <strong>.zip</strong>（複数ファイル＋ガイド）になります。.json の保存はここでは作られません。",
             modalFilenameLabel:"ファイル名（.bloxdschem が1つのとき）",modalFoldernameLabel:".zip内のフォルダ名（分割されたとき）",modalFolderDesc:"各パーツは 番号_[posX,posY,posZ]（例 1_[0,0,0]）。//schematic load の前に立つ座標です。",
             modalAnchorLabel:"ゲーム内の貼り付け位置（1つ目を読み込む場所）",modalDownloadBtn:"<i class=\"fas fa-download\"></i> .bloxdschemダウンロード",
             modalGenerating:"<i class=\"fas fa-cog fa-spin\"></i> スケマティック生成中...",
             biomePlain:"平原",biomeForest:"森林",biomeSand:"砂浜",biomeMountain:"山地",biomeSnow:"雪",biomeDesert:"メサ",biomeVolcano:"火山",
             ruleActive:"有効（高度ルール）",ruleYMinTip:"下層：最低高度",ruleYMaxTip:"上層：最高高度",ruleLocked:"優先（ペイント禁止）",
             maxHWarning:"⚠️ 400を超えるとエクスポートが重く遅くなります。",
-            modalSingleFile:"📄 .bloxdschem を1ファイルに強制（分割しない）",modalSingleFileDesc:"ワールド全体を1ファイルに。他サイト向け。約200チャンク超は Bloxd が拒否します。ゲーム用はオフのまま。",
+            modalSingleFile:"📄 .bloxdschem を1ファイルに強制（分割しない）",modalSingleFileDesc:"空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
             toolSphere:"<i class=\"fas fa-globe\"></i><span>球</span>",toolSphereTitle:"地形の球を配置",
             toolBox:"<i class=\"fas fa-cube\"></i><span>箱</span>",toolBoxTitle:"地形の箱を配置",
             secStampParams:"形状サイズ",labelStampW:"幅 (X)",labelStampD:"奥行 (Z)",labelStampH:"高さ (+/-)",
@@ -608,14 +608,14 @@ window.I18N = {
             shapeHexagon:"⬡ 육각형",shapePentagon:"⬠ 오각형",shapeTriangle:"▲ 삼각형",shapeOctagon:"⬣ 팔각형",
             toolShape:"<i class=\"fas fa-shapes\"></i><span>모양</span>",toolShapeTitle:"모양 페인트",
             modalTitle:"Bloxd.io용 다운로드",
-            modalDesc:"게임용 <strong>.bloxdschem</strong>을 받습니다. 약 200청크를 넘으면 <strong>.zip</strong>(여러 파일+안내)이 됩니다. .json 저장은 여기서 만들지 않습니다.",
+            modalDesc:"게임용 <strong>.bloxdschem</strong>을 받습니다. 약 {chunkLimit}청크를 넘으면 <strong>.zip</strong>(여러 파일+안내)이 됩니다. .json 저장은 여기서 만들지 않습니다.",
             modalFilenameLabel:"파일 이름 (.bloxdschem 1개일 때)",modalFoldernameLabel:".zip 안 폴더 이름 (여러 파트일 때)",modalFolderDesc:"각 파트 이름은 번호_[posX,posY,posZ] (예 1_[0,0,0]). //schematic load 전에 설 좌표입니다.",
             modalAnchorLabel:"게임 안 붙여넣기 위치 (첫 파트를 불러올 자리)",modalDownloadBtn:"<i class=\"fas fa-download\"></i> .bloxdschem 다운로드",
             modalGenerating:"<i class=\"fas fa-cog fa-spin\"></i> 스케매틱 생성 중...",
             biomePlain:"평원",biomeForest:"숲",biomeSand:"모래/해변",biomeMountain:"산악",biomeSnow:"눈",biomeDesert:"메사",biomeVolcano:"화산",
             ruleActive:"활성 (높이 규칙)",ruleYMinTip:"하층: 최소 고도",ruleYMaxTip:"상층: 최대 고도",ruleLocked:"우선 (페인트 차단)",
             maxHWarning:"⚠️ 400 초과 시 내보내기가 느려집니다.",
-            modalSingleFile:"📄 .bloxdschem 1개로 강제 (분할 안 함)",modalSingleFileDesc:"월드 전체를 1개 파일로. 다른 사이트용. 약 200청크를 넘으면 Bloxd가 거부합니다. 게임용은 끄세요.",
+            modalSingleFile:"📄 .bloxdschem 1개로 강제 (분할 안 함)",modalSingleFileDesc:"파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
             toolSphere:"<i class=\"fas fa-globe\"></i><span>구</span>",toolSphereTitle:"지형 구 배치",
             toolBox:"<i class=\"fas fa-cube\"></i><span>상자</span>",toolBoxTitle:"지형 상자 배치",
             secStampParams:"모양 크기",labelStampW:"너비 (X)",labelStampD:"깊이 (Z)",labelStampH:"높이 (+/-)",
@@ -691,14 +691,14 @@ window.I18N = {
             shapeHexagon:"⬡ หกเหลี่ยม",shapePentagon:"⬠ ห้าเหลี่ยม",shapeTriangle:"▲ สามเหลี่ยม",shapeOctagon:"⬣ แปดเหลี่ยม",
             toolShape:"<i class=\"fas fa-shapes\"></i><span>รูปร่าง</span>",toolShapeTitle:"วาดรูปร่าง",
             modalTitle:"ดาวน์โหลดสำหรับ Bloxd.io",
-            modalDesc:"ได้ไฟล์ <strong>.bloxdschem</strong> สำหรับเล่นในเกม ถ้าเกิน ~200 ชังก์ จะถูกแบ่งใน <strong>.zip</strong> พร้อมคู่มือ ไฟล์ .json ไม่ถูกสร้างที่นี่",
+            modalDesc:"ได้ไฟล์ <strong>.bloxdschem</strong> สำหรับเล่นในเกม ถ้าเกิน ~{chunkLimit} ชังก์ จะถูกแบ่งใน <strong>.zip</strong> พร้อมคู่มือ ไฟล์ .json ไม่ถูกสร้างที่นี่",
             modalFilenameLabel:"ชื่อไฟล์ (ถ้ามี .bloxdschem ไฟล์เดียว)",modalFoldernameLabel:"ชื่อโฟลเดอร์ใน .zip (ถ้ามีหลายส่วน)",modalFolderDesc:"แต่ละส่วนชื่อ หมายเลข_[posX,posY,posZ] (เช่น 1_[0,0,0]) คือจุดที่ยืนอยู่ก่อน //schematic load",
             modalAnchorLabel:"มุมวางในเกม (จุดที่ยืนเพื่อโหลดส่วนแรก)",modalDownloadBtn:"<i class=\"fas fa-download\"></i> ดาวน์โหลด .bloxdschem",
             modalGenerating:"<i class=\"fas fa-cog fa-spin\"></i> กำลังสร้างสเคมาติก...",
             biomePlain:"ทุ่งราบ",biomeForest:"ป่า",biomeSand:"หาดทราย",biomeMountain:"ภูเขา",biomeSnow:"หิมะ",biomeDesert:"เมซา",biomeVolcano:"ภูเขาไฟ",
             ruleActive:"ใช้งาน (กฎความสูง)",ruleYMinTip:"ชั้นล่าง: ความสูงต่ำสุด",ruleYMaxTip:"ชั้นบน: ความสูงสูงสุด",ruleLocked:"ลำดับความสำคัญ (บล็อกการวาด)",
             maxHWarning:"⚠️ เกิน 400 จะทำให้การส่งออกช้าลง",
-            modalSingleFile:"📄 บังคับ .bloxdschem ไฟล์เดียว (ไม่แบ่ง)",modalSingleFileDesc:"ทั้งโลกในไฟล์เดียว เหมาะกับเว็บอื่น Bloxd จะปฏิเสธถ้าเกิน ~200 ชังก์ — อย่าติ๊กถ้าจะเล่นในเกม",
+            modalSingleFile:"📄 บังคับ .bloxdschem ไฟล์เดียว (ไม่แบ่ง)",modalSingleFileDesc:"ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
             toolSphere:"<i class=\"fas fa-globe\"></i><span>ทรงกลม</span>",toolSphereTitle:"วางทรงกลมภูมิประเทศ",
             toolBox:"<i class=\"fas fa-cube\"></i><span>กล่อง</span>",toolBoxTitle:"วางกล่องภูมิประเทศ",
             secStampParams:"ขนาดรูปร่าง",labelStampW:"ความกว้าง (X)",labelStampD:"ความลึก (Z)",labelStampH:"ความสูง (+/-)",
@@ -744,9 +744,9 @@ window.I18N = {
 window.t = function(key) {
     const lang = window.I18N.lang || 'en';
     const d = window.I18N.dict[lang] || window.I18N.dict['en'];
-    if (d[key] !== undefined) return d[key];
+    if (d[key] !== undefined) return BloxdChunkPolicy.limitText(d[key]);
     const e = window.I18N.dict['en'];
-    return e[key] !== undefined ? e[key] : key;
+    return BloxdChunkPolicy.limitText(e[key] !== undefined ? e[key] : key);
 };
 
 window.getBiomeName = function(bKey, defaultObj) {
@@ -931,7 +931,8 @@ function teParseBloxdschem(buffer) {
         for (let i = 0; i < blockCount; i++) {
             const cx = teReadAvroInt(buf, off), cy = teReadAvroInt(buf, off), cz = teReadAvroInt(buf, off);
             const rle = teReadAvroBytes(buf, off);
-            const arr = teDecodeChunkRLE(rle, CHUNK_VOL);
+            const arr = BloxdChunkPolicy.decodeRLE(rle);
+            if (!arr) continue;
             let nonAir = 0;
             for (let k = 0; k < arr.length; k++) if (arr[k] !== AIR_ID) nonAir++;
             if (nonAir === 0) continue;
@@ -2647,7 +2648,7 @@ def main():
     print(f"🚀 Génération du monde {WORLD_SIZE_X}x{WORLD_SIZE_Z} ({tiles_x}x{tiles_z} tuiles, {n_y_chunks} couches Y = {total_chunks} chunks)...")
 
     with open(OUTPUT_PATH, "wb") as f:
-        writer = BloxdSchemWriter(f, SCHEM_NAME, WORLD_SIZE_X, n_y_chunks * CHUNK, WORLD_SIZE_Z, pos=(WORLD_MIN_X, 0, WORLD_MIN_Z))
+        writer = BloxdSchemWriter(f, SCHEM_NAME, WORLD_SIZE_X, n_y_chunks * CHUNK, WORLD_SIZE_Z, pos=(0, 0, 0))
         chunks_done = 0
 
         for tx in range(tiles_x):
@@ -2698,9 +2699,6 @@ def main():
                     block_arr = np.where(is_water, water_id, block_arr)
 
                     if not block_arr.any():
-                        rle = rle_encode_vectorized(np.zeros(CHUNK * CHUNK * CHUNK, dtype=np.int32))
-                        writer.add_chunk(tx, cy - chunk_y_lo, tz, rle)
-                        chunks_done += 1
                         continue
 
                     flat = np.transpose(block_arr, (0, 2, 1)).reshape(-1)
@@ -2715,7 +2713,8 @@ def main():
         writer.finish()
 
     dt = time.time() - t_start
-    size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024)
+    size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024) if os.path.exists(OUTPUT_PATH) else 0
+    print(f"Files: {writer.file_count}. Paste ALL parts at the SAME anchor; no more than ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE} chunks per file.")
     print(f"✅ Terminé en {dt:.1f}s ! Fichier créé : {OUTPUT_PATH} ({size_mb:.2f} Mo, {chunks_done} chunks écrits)")
 
 if __name__ == "__main__":
@@ -2750,58 +2749,13 @@ if __name__ == "__main__":
         return 4; // Grass Block fallback
     }
 
-    exportSchematicBinary() {
-        const uvarint = (n) => { let out = []; n = Math.floor(n); while (true) { let b = n & 0x7F; n = Math.floor(n / 128); if (n > 0) out.push(b | 0x80); else { out.push(b); break; } } return new Uint8Array(out); };
-        const avroInt = (n) => { n = Math.floor(n); let zz = (n << 1) ^ (n >> 31); if (n >= 0) zz = n * 2; else zz = (-n * 2) - 1; return uvarint(zz); };
-        const avroString = (s) => { const enc = new TextEncoder().encode(s); const lenBuf = avroInt(enc.length); let res = new Uint8Array(lenBuf.length + enc.length); res.set(lenBuf, 0); res.set(enc, lenBuf.length); return res; };
-        const avroBytes = (b) => { const lenBuf = avroInt(b.length); let res = new Uint8Array(lenBuf.length + b.length); res.set(lenBuf, 0); res.set(b, lenBuf.length); return res; };
-        const rleEncodeBlocks = (arr) => {
-            const n = arr.length; if (n === 0) return new Uint8Array(0);
-            let out = []; let currId = arr[0]; let currAmt = 1;
-            for (let i = 1; i <= n; i++) {
-                let bid = (i < n) ? arr[i] : null;
-                if (bid === currId) currAmt++;
-                else {
-                    let ab = uvarint(currAmt); for (let k = 0; k < ab.length; k++) out.push(ab[k]);
-                    let ib = uvarint(currId); for (let k = 0; k < ib.length; k++) out.push(ib[k]);
-                    currAmt = 1; currId = bid;
-                }
-            }
-            return new Uint8Array(out);
-        };
-
-        class BloxdSchemWriterJS {
-            constructor(name, sizeX, sizeY, sizeZ, posX = 0, posY = 0, posZ = 0) {
-                this.buffers = []; this.chunkCount = 0; this.blockBuffer = []; this.flushEvery = 512;
-                this.buffers.push(new Uint8Array([0, 0, 0, 0])); this.buffers.push(avroString(name));
-                this.buffers.push(avroInt(posX)); this.buffers.push(avroInt(posY)); this.buffers.push(avroInt(posZ));
-                this.buffers.push(avroInt(sizeX)); this.buffers.push(avroInt(sizeY)); this.buffers.push(avroInt(sizeZ));
-            }
-            addChunk(cx, cy, cz, rleBytes) {
-                this.blockBuffer.push(avroInt(cx)); this.blockBuffer.push(avroInt(cy)); this.blockBuffer.push(avroInt(cz));
-                this.blockBuffer.push(avroBytes(rleBytes)); this.chunkCount++;
-                if (this.chunkCount >= this.flushEvery) this.flushBlock();
-            }
-            flushBlock() {
-                if (this.chunkCount === 0) return;
-                this.buffers.push(avroInt(this.chunkCount));
-                for (let b of this.blockBuffer) this.buffers.push(b);
-                this.blockBuffer = []; this.chunkCount = 0;
-            }
-            finish() {
-                this.flushBlock(); this.buffers.push(avroInt(0));
-                let totalLen = 0; for (let b of this.buffers) totalLen += b.length;
-                let res = new Uint8Array(totalLen); let offset = 0;
-                for (let b of this.buffers) { res.set(b, offset); offset += b.length; }
-                return res;
-            }
-        }
-
+    exportSchematicBinary(sink = null) {
         const CHUNK = 32;
-        const exportSizeX = Math.min(this.config.worldSizeX || 640, 2048);
-        const exportSizeZ = Math.min(this.config.worldSizeZ || 640, 2048);
-        const tilesX = Math.max(1, Math.floor(exportSizeX / CHUNK));
-        const tilesZ = Math.max(1, Math.floor(exportSizeZ / CHUNK));
+        const exportSizeX = Math.max(1,Math.round(this.config.worldSizeX || 640));
+        const exportSizeZ = Math.max(1,Math.round(this.config.worldSizeZ || 640));
+        const tilesX = Math.ceil(exportSizeX / CHUNK);
+        const tilesZ = Math.ceil(exportSizeZ / CHUNK);
+        if(tilesX*tilesZ*1024>16777216)throw new Error("Export exceeds the column-memory budget; export smaller zones. No partial map was written.");
         // IMPORTANT : Bloxd.io ignore/coupe silencieusement tout ce qui est en coordonnées
         // négatives lors du //schematic load. Centrer le terrain sur l'origine (0,0) faisait
         // qu'environ la moitié de la zone (tout le côté négatif) disparaissait au chargement
@@ -2809,7 +2763,6 @@ if __name__ == "__main__":
         // On place donc tout le terrain en coordonnées positives, à partir de (0, 0).
         const minX = 0;
         const minZ = 0;
-        const airRle = rleEncodeBlocks(new Int32Array(32768));
 
         const gridRes = this.config.gridResolution || 96;
         const cellW = (this.config.worldSizeX || 4000) / gridRes;
@@ -2864,6 +2817,7 @@ if __name__ == "__main__":
                 for (let lx = 0; lx < CHUNK; lx++) {
                     for (let lz = 0; lz < CHUNK; lz++) {
                         let wx = worldX0 + lx, wz = worldZ0 + lz;
+                                if(wx>=exportSizeX||wz>=exportSizeZ)continue;
                         // MASQUE DE FORME : ignore les blocs hors-forme à l'export
                         if (this.shapeMask) {
                             const m = this.currentGridMeta;
@@ -2983,25 +2937,12 @@ if __name__ == "__main__":
             return colBiomes[nx * colsZ + nz];
         };
 
-        const generateRegion = (startTx, endTx, startTz, endTz, partName) => {
-            const regTilesX = endTx - startTx;
-            const regTilesZ = endTz - startTz;
-            const regMinX = minX + startTx * CHUNK;
-            const regMinZ = minZ + startTz * CHUNK;
-            // FIX BUG "HTTP 400 sur les parties 2+" : Bloxd.io n'utilise PAS le champ position
-            // (x, z) du header pour placer automatiquement chaque partie ailleurs dans le monde.
-            // Comme le fait l'outil officiel M2B (Quentin-X/M2B) pour ses schematics découpés,
-            // seule la position Y garde un sens ; X et Z doivent rester à 0 dans CHAQUE fichier
-            // (c'est au joueur de se déplacer manuellement de regMinX/regMinZ blocs entre deux
-            // //schematic load). Écrire regMinX/regMinZ dans le header faisait que seule la
-            // partie 1 (où regMinX = regMinZ = 0) était acceptée par le serveur ; toutes les
-            // autres étaient rejetées avec une erreur 400.
-            const writer = new BloxdSchemWriterJS(partName, regTilesX * CHUNK, nYChunks * CHUNK, regTilesZ * CHUNK, 0, chunkYLo * CHUNK, 0);
-            let chunksWritten = 0;
-
-            for (let tx = startTx; tx < endTx; tx++) {
+        const size={x:exportSizeX,y:nYChunks*CHUNK,z:exportSizeZ};
+        if(sink?.setSize)sink.setSize(size);
+        const stream=sink||BloxdChunkPolicy.createStream('monde', size);
+            for (let tx = 0; tx < tilesX; tx++) {
                 const worldX0 = minX + tx * CHUNK;
-                for (let tz = startTz; tz < endTz; tz++) {
+                for (let tz = 0; tz < tilesZ; tz++) {
                     const worldZ0 = minZ + tz * CHUNK;
                     for (let cy = chunkYLo; cy <= chunkYHi; cy++) {
                         let yBase = cy * CHUNK;
@@ -3011,6 +2952,11 @@ if __name__ == "__main__":
                         for (let lx = 0; lx < CHUNK; lx++) {
                             for (let lz = 0; lz < CHUNK; lz++) {
                                 let wx = worldX0 + lx, wz = worldZ0 + lz;
+                                if(wx>=exportSizeX||wz>=exportSizeZ)continue;
+                                if(this.shapeMask&&this.currentGridMeta){const m=this.currentGridMeta;
+                                    const gx=Math.floor((wx-halfWorldX-m.startWorldX)/m.stepX),gz=Math.floor((wz-halfWorldZ-m.startWorldZ)/m.stepZ);
+                                    if(!this.isInShape(gx,gz))continue;
+                                }
                                 const colIdx = (tx * CHUNK + lx) * (tilesZ * CHUNK) + (tz * CHUNK + lz);
                                 let topY = colHeights[colIdx];
                                 let bkey = colBiomes[colIdx];
@@ -3053,63 +2999,16 @@ if __name__ == "__main__":
                             }
                         }
 
-                        if (!hasBlocks) {
-                            writer.addChunk(tx - startTx, cy - chunkYLo, tz - startTz, airRle);
-                            chunksWritten++;
-                        } else {
-                            writer.addChunk(tx - startTx, cy - chunkYLo, tz - startTz, rleEncodeBlocks(blocks));
-                            chunksWritten++;
-                        }
+                        if (hasBlocks) stream.add(tx+','+cy+','+tz, blocks);
                     }
                 }
             }
-            return { bytes: writer.finish(), chunks: chunksWritten, offsetX: regMinX, offsetZ: regMinZ };
-        };
 
-        const mainRes = generateRegion(0, tilesX, 0, tilesZ, "Monde Bloxd");
-
-        // EXPORT MONO-FICHIER FORCÉ : ignore la limite ~200 chunks de Bloxd.
-        // Utile pour les outils externes (autres sites/convertisseurs) qui
-        // lisent le .bloxdschem entier ; Bloxd lui-même refusera probablement
-        // un fichier aussi gros via //schematic load.
-        if (this.config.forceSingleSchem) {
-            const outBytes = mainRes.bytes;
-            outBytes.splitFiles = [{ name: "monde_personnalise.bloxdschem", bytes: mainRes.bytes }];
-            return outBytes;
-        }
-
-        if (mainRes.chunks <= 180) {
-            const outBytes = mainRes.bytes;
-            outBytes.splitFiles = [{ name: "monde_personnalise.bloxdschem", bytes: mainRes.bytes }];
-            return outBytes;
-        } else {
-            const maxTilesPerAxis = Math.max(1, Math.floor(Math.sqrt(160 / nYChunks)));
-            const files = [];
-            let partNum = 1;
-            for (let stx = 0; stx < tilesX; stx += maxTilesPerAxis) {
-                const etx = Math.min(tilesX, stx + maxTilesPerAxis);
-                for (let stz = 0; stz < tilesZ; stz += maxTilesPerAxis) {
-                    const etz = Math.min(tilesZ, stz + maxTilesPerAxis);
-                    const res = generateRegion(stx, etx, stz, etz, `Partie ${partNum}`);
-                    if (res.chunks > 0) {
-                        // Le décalage réel (offsetX/offsetZ) est gardé dans le nom du fichier ET
-                        // dans l'objet retourné, pour que le guide généré côté UI (ui.js) puisse
-                        // dire exactement de combien de blocs se déplacer avant chaque
-                        // //schematic load (voir note dans generateRegion plus haut).
-                        files.push({
-                            name: `monde_partie_${partNum}_x${res.offsetX}_z${res.offsetZ}.bloxdschem`,
-                            bytes: res.bytes,
-                            offsetX: res.offsetX,
-                            offsetZ: res.offsetZ
-                        });
-                        partNum++;
-                    }
-                }
-            }
-            const firstValidBytes = files.length > 0 ? files[0].bytes : mainRes.bytes;
-            firstValidBytes.splitFiles = files;
-            return firstValidBytes;
-        }
+        if(sink)return null;
+        const parts=stream.finish();
+        const out=parts.length?parts[0].bytes:new Uint8Array(0);
+        out.splitFiles=parts.map(p=>({name:p.filename,bytes:p.bytes,offsetX:p.ox,offsetZ:p.oz}));
+        return out;
     }
 
 }
@@ -6834,6 +6733,7 @@ class UIManager {
                 const chkSingle = document.getElementById('export-single-file');
                 this.generator.config.forceSingleSchem = !!(chkSingle && chkSingle.checked);
                 const schemBytes = this.generator.exportSchematicBinary();
+                if (!schemBytes.splitFiles?.length) { alert("No meaningful chunks to export."); return; }
                 const anchorX = parseInt(inputAnchorX?.value, 10) || 0;
                 const anchorY = parseInt(inputAnchorY?.value, 10) || 0;
                 const anchorZ = parseInt(inputAnchorZ?.value, 10) || 0;
@@ -6851,34 +6751,13 @@ class UIManager {
                     document.body.removeChild(a);
                     URL.revokeObjectURL(url);
                 } else {
-                    // Si le monde est grand (>180 chunks), on regroupe les parties dans un ZIP
+                    // Plusieurs parties respectant la limite partagée : téléchargement ZIP
                     const foldername = sanitizeName(inputFoldername?.value, "schematics_decoupes");
                     const JSZipLib = await window.ensureJsZip();
                     const zip = new JSZipLib();
                     const schemFolder = zip.folder(foldername);
-                    let guideTxt = (window.t && window.I18N && window.I18N.lang === 'en') ? window.t('guideSplitHeader') : "============================================================\n📦 MONDE DÉCOUPÉ EN PARTIES (<200 CHUNKS/FICHIER)\n";
-                    guideTxt += "============================================================\n\n";
-                    guideTxt += "Ce monde étant volumineux, il a été découpé en plusieurs fichiers pour respecter\n";
-                    guideTxt += "la limite technique de Bloxd.io (~200 chunks maximum par commande //schematic load).\n\n";
-                    guideTxt += "⚠️ IMPORTANT : Bloxd.io ne repositionne PAS automatiquement chaque partie à sa\n";
-                    guideTxt += "place dans le monde (comme le fait aussi l'outil officiel M2B pour ses schematics\n";
-                    guideTxt += "découpés) : c'est à VOUS de vous déplacer entre deux chargements, sinon toutes\n";
-                    guideTxt += "les parties se superposent au même endroit.\n\n";
-                    guideTxt += "Chaque fichier est nommé numéro_[posX,posY,posZ], où posX/posY/posZ correspond à\n";
-                    guideTxt += "la position (dans le monde Bloxd) de l'angle où poser ce schéma, calculée à partir\n";
-                    guideTxt += `de la position d'ancrage que vous avez choisie (${anchorX}, ${anchorY}, ${anchorZ}).\n\n`;
-                    guideTxt += "INSTRUCTIONS D'IMPORTATION :\n";
-                    guideTxt += `1. Placez tous les fichiers .bloxdschem du dossier "${foldername}" dans le répertoire schématiques de Bloxd.\n`;
-                    guideTxt += "2. En jeu, rendez-vous à la position de l'angle de collage indiquée dans le nom du 1er fichier.\n";
-                    guideTxt += "3. Pour chaque fichier ci-dessous, déplacez-vous à la position [posX,posY,posZ] indiquée dans\n";
-                    guideTxt += "   son nom, PUIS chargez-le :\n\n";
-                    guideTxt += "🚨 RÈGLE D'OR — ALTITUDE Y CONSTANTE :\n";
-                    guideTxt += "Bloxd colle chaque schéma PAR RAPPORT À VOTRE POSITION, Y COMPRIS VOTRE HAUTEUR !\n";
-                    guideTxt += `Chargez TOUTES les parties depuis EXACTEMENT la même altitude Y=${anchorY}.\n`;
-                    guideTxt += "Si vous marchez sur le terrain déjà généré (dunes, collines...), votre Y varie et\n";
-                    guideTxt += "la partie suivante sera DÉCALÉE VERTICALEMENT (falaises de roche, sable surélevé).\n";
-                    guideTxt += "👉 Astuce : passez en vol (/fly ou mode créatif), placez-vous à Y exact affiché\n";
-                    guideTxt += "   à l'écran, et vérifiez ce Y avant CHAQUE //schematic load.\n\n";
+                    let guideTxt=(window.t?window.t('guideSplitHeader'):'Maximum '+BloxdChunkPolicy.MAX_CHUNKS_PER_FILE+' chunks per file.')+'\n';
+                    guideTxt+=`ALL parts: paste at the SAME anchor (${anchorX}, ${anchorY}, ${anchorZ}). Missing chunk records are not stored air chunks.\n\n`;
 
                     schemBytes.splitFiles.forEach((file, idx) => {
                         const posX = anchorX + (file.offsetX || 0);
@@ -6921,6 +6800,7 @@ class UIManager {
         const zm = window.zoneManager;
         if (!zm) return;
         btn.innerHTML = '<i class="fas fa-cog fa-spin"></i> Export de toutes les zones...';
+        const savedActive=zm.activeIdx;zm.saveCurrent();
         try {
             const chkPix = document.getElementById('export-pixelated');
             this.generator.config.pixelatedExport = !!(chkPix && chkPix.checked);
@@ -6931,9 +6811,7 @@ class UIManager {
             const anchorZ = parseInt(inputAnchorZ?.value, 10) || 0;
 
             // Sauvegarder la zone active
-            zm.saveCurrent();
-            const savedActive = zm.activeIdx;
-            const allFiles = [];
+            const combined=new Map(),mapSize={x:0,y:0,z:0};
             for (let i = 0; i < zm.zones.length; i++) {
                 const z = zm.zones[i];
                 // Restaurer temporairement cette zone
@@ -6947,22 +6825,13 @@ class UIManager {
                     this.generator.initPermutationTable(z.seed);
                     this.generator.generateGrid(false);
                 }
-                const bytes = this.generator.exportSchematicBinary();
-                const offX = anchorX + z.offsetX;
-                const offZ = anchorZ + z.offsetZ;
-                if (bytes.splitFiles && bytes.splitFiles.length > 1) {
-                    bytes.splitFiles.forEach((f, idx) => {
-                        allFiles.push({ name: `${z.name}_${f.name}`, bytes: f.bytes, zone: z, partIdx: idx, offX, offZ });
-                    });
-                } else {
-                    allFiles.push({ name: `${z.name}.bloxdschem`, bytes, zone: z, partIdx: 0, offX, offZ });
-                }
+                this.generator.exportSchematicBinary({
+                    setSize(size){mapSize.x=Math.max(mapSize.x,z.offsetX+size.x);mapSize.y=Math.max(mapSize.y,size.y);mapSize.z=Math.max(mapSize.z,z.offsetZ+size.z);},
+                    add(key,arr){BloxdChunkPolicy.translateInto(combined,new Map([[key,arr]]),{x:z.offsetX,y:0,z:z.offsetZ});}
+                });
             }
-            // Restaurer la zone active
-            const activeZ = zm.zones[savedActive];
-            if (activeZ.state) this.generator.restoreSnapshot(activeZ.state);
-            zm.activeIdx = savedActive;
-
+            const allFiles=BloxdChunkPolicy.buildOutputs(combined,mapSize,'zones').map((p,i)=>({name:`${i+1}_[${anchorX+p.ox},${anchorY+p.oy},${anchorZ+p.oz}].bloxdschem`,bytes:p.bytes,offX:anchorX+p.ox,offY:anchorY+p.oy,offZ:anchorZ+p.oz}));
+            if(!allFiles.length){alert('No meaningful chunks to export.');return;}
             if (allFiles.length === 1) {
                 const blob = new Blob([allFiles[0].bytes], { type: 'application/octet-stream' });
                 const url = URL.createObjectURL(blob);
@@ -6981,7 +6850,7 @@ class UIManager {
                 guide += 'Chargez chaque fichier avec //schematic load en vous plaçant aux coordonnées indiquées.\n\n';
                 for (const f of allFiles) {
                     folder.file(f.name, f.bytes);
-                    guide += `- ${f.name} → position [${f.offX}, ${anchorY}, ${f.offZ}]\n`;
+                    guide += `- ${f.name} → position [${f.offX}, ${f.offY}, ${f.offZ}]\n`;
                 }
                 folder.file('GUIDE.txt', guide);
                 const zipBlob = await zip.generateAsync({ type: 'blob' });
@@ -6996,6 +6865,7 @@ class UIManager {
             console.error('Erreur export multi-zones:', err);
             alert('Erreur lors de l\'export multi-zones : ' + err.message);
         } finally {
+            const activeZ=zm.zones[savedActive];if(activeZ?.state)this.generator.restoreSnapshot(activeZ.state);zm.activeIdx=savedActive;
             btn.disabled = false;
             btn.innerHTML = '<i class="fas fa-download"></i> Télécharger le fichier .bloxdschem';
         }
@@ -7188,29 +7058,58 @@ def avro_string(s: str) -> bytes:
 def avro_bytes(b: bytes) -> bytes:
     return avro_int(len(b)) + b
 
+MAX_CHUNKS_PER_FILE = ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE}
+
 class BloxdSchemWriter:
     def __init__(self, f, name: str, size_x: int, size_y: int, size_z: int, pos=(0, 0, 0)):
         self.f = f
-        self._chunk_count = 0
+        self._first = f
+        self._path = getattr(f, "name", None)
+        self._size = (size_x, size_y, size_z)
+        self._name = name
+        self._pos = pos
         self._buffer = bytearray()
-        self._flush_every = 512
+        self._chunk_count = 0
+        self.file_count = 0
+        self._seen = set()
+
+    def _header(self):
         self.f.write(b"\\x00\\x00\\x00\\x00")
-        self.f.write(avro_string(name))
-        self.f.write(avro_int(pos[0]))
-        self.f.write(avro_int(pos[1]))
-        self.f.write(avro_int(pos[2]))
-        self.f.write(avro_int(size_x))
-        self.f.write(avro_int(size_y))
-        self.f.write(avro_int(size_z))
+        self.f.write(avro_string(self._name))
+        for n in (*self._pos, *self._size):
+            self.f.write(avro_int(n))
 
     def add_chunk(self, cx: int, cy: int, cz: int, rle_bytes: bytes):
-        self._buffer += avro_int(cx)
-        self._buffer += avro_int(cy)
-        self._buffer += avro_int(cz)
-        self._buffer += avro_bytes(rle_bytes)
-        self._chunk_count += 1
-        if self._chunk_count >= self._flush_every:
+        # Decode run headers only. Air-only chunks never reach an output file.
+        at, meaningful = 0, False
+        while at < len(rle_bytes):
+            values = []
+            for _ in range(2):
+                value, shift = 0, 0
+                while True:
+                    byte = rle_bytes[at]; at += 1
+                    value |= (byte & 127) << shift
+                    if byte < 128: break
+                    shift += 7
+                values.append(value)
+            meaningful |= values[1] != 0
+        if not meaningful: return
+        key = (cx, cy, cz)
+        if key in self._seen: raise ValueError("Duplicate chunk")
+        self._seen.add(key)
+        if self._chunk_count == MAX_CHUNKS_PER_FILE:
+            if not isinstance(self._path, str): raise ValueError("Use a named file for multi-part export")
             self._flush_block()
+            self.f.write(avro_int(0))
+            if self.f is not self._first: self.f.close()
+            import os
+            stem, ext = os.path.splitext(self._path)
+            self.f = open(stem + "_part" + str(self.file_count + 1) + "_x0_z0" + ext, "wb")
+        if self._chunk_count == 0:
+            self.file_count += 1
+            self._header()
+        self._buffer += avro_int(cx) + avro_int(cy) + avro_int(cz) + avro_bytes(rle_bytes)
+        self._chunk_count += 1
 
     def _flush_block(self):
         if self._chunk_count == 0: return
@@ -7220,8 +7119,16 @@ class BloxdSchemWriter:
         self._chunk_count = 0
 
     def finish(self):
+        if not self.file_count:
+            # A truly empty generated world should not leave an empty download.
+            if isinstance(self._path, str):
+                import os
+                self.f.close()
+                os.remove(self._path)
+            return
         self._flush_block()
         self.f.write(avro_int(0))
+        if self.f is not self._first: self.f.close()
 `;
     }
 

@@ -30,7 +30,8 @@
 
 var CHUNK = 32, CHUNK_VOL = 32 * 32 * 32;
 var AIR = 0, DIRT = 2;                 // ids Bloxd
-var MAX_CHUNKS_PER_FILE = 160;         // limite Bloxd (même seuil que Schem Placer)
+var ChunkPolicy = typeof module !== 'undefined' && module.exports ? require('./chunk-policy.js') : global.BloxdChunkPolicy;
+var MAX_CHUNKS_PER_FILE = ChunkPolicy.MAX_CHUNKS_PER_FILE;
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  Varint / zigzag (identique au reste de la suite)
@@ -294,7 +295,11 @@ BloxdGrid.prototype.chunk = function (cx, cy, cz) {
 };
 BloxdGrid.prototype.setBlock = function (x, y, z, id, mcName) {
     if (x < 0 || y < 0 || z < 0 || x >= this.width || y >= this.height || z >= this.length) return;
-    if (id === AIR) { if (mcName) this.mcCount[mcName] = (this.mcCount[mcName] || 0) + 1; return; }
+    if (id === AIR) {
+        var key=Math.floor(x/CHUNK)+','+Math.floor(y/CHUNK)+','+Math.floor(z/CHUNK), existing=this.chunks[key];
+        if(existing){var index=(x%CHUNK)*1024+(y%CHUNK)*32+(z%CHUNK);if(existing[index]!==AIR){existing[index]=AIR;this.total--;if(!ChunkPolicy.meaningful(existing))delete this.chunks[key];}}
+        if (mcName) this.mcCount[mcName] = (this.mcCount[mcName] || 0) + 1; return;
+    }
     var cx = Math.floor(x / CHUNK), cy = Math.floor(y / CHUNK), cz = Math.floor(z / CHUNK);
     var a = this.chunk(cx, cy, cz);
     var i = (x - cx * CHUNK) * 1024 + (y - cy * CHUNK) * 32 + (z - cz * CHUNK);
@@ -526,260 +531,39 @@ async function convertBytes(bytes, name, opts) {
 // ═══════════════════════════════════════════════════════════════════════════
 //  Encodage .bloxdschem (identique à schem_splitter.js / M2B schema0)
 // ═══════════════════════════════════════════════════════════════════════════
-function encodeRLE(arr) {
-    var parts = [], i = 0;
-    while (i < arr.length) {
-        var c = arr[i], r = 1;
-        while (i + r < arr.length && arr[i + r] === c && r < 0x7fffffff) r++;
-        parts.push(wuv(r), wuv(c));
-        i += r;
-    }
-    return cat(parts);
-}
 function encodeSchem(name, chunksMap, sX, sY, sZ) {
-    var airRle = encodeRLE(new Int32Array(CHUNK_VOL));
-    var nCX = Math.ceil(sX / CHUNK), nCY = Math.ceil(sY / CHUNK), nCZ = Math.ceil(sZ / CHUNK);
-    var total = nCX * nCY * nCZ;
-    var ps = [new Uint8Array([0, 0, 0, 0]), was(name), wai(0), wai(0), wai(0), wai(sX), wai(sY), wai(sZ), wai(total)];
-    for (var cx = 0; cx < nCX; cx++) for (var cy = 0; cy < nCY; cy++) for (var cz = 0; cz < nCZ; cz++) {
-        ps.push(wai(cx), wai(cy), wai(cz));
-        var a = chunksMap[cx + ',' + cy + ',' + cz];
-        ps.push(wab(a ? encodeRLE(a) : airRle));
-    }
-    ps.push(wai(0));
-    return cat(ps);
-}
-
-function gridToChunks(grid, ox, oz) {
-    // extrait la grille en map de chunks (avec offset optionnel en blocs)
-    var m = {};
-    for (var k in grid.chunks) {
-        var p = k.split(','), cx = +p[0], cy = +p[1], cz = +p[2];
-        m[(cx - Math.floor(ox / CHUNK)) + ',' + cy + ',' + (cz - Math.floor(oz / CHUNK))] = grid.chunks[k];
-    }
-    return m;
-}
-
-// Partitionne les colonnes XZ non vides en rectangles de chunks. Chaque rectangle
-// contient au plus maxXZ colonnes (donc au plus maxChunksPerPart chunks une fois
-// multiplié par nCY). L'algorithme fait croître des régions à partir des zones
-// les plus denses : les frontières suivent les vides plutôt qu'un découpage en
-// carrés uniformes. Retourne null si le découpage est impossible (nCY > limite).
-function partitionGridChunks(chunks, nCX, nCY, nCZ, maxChunksPerPart) {
-    if (!chunks || !Object.keys(chunks).length) return [];
-    if (nCY > maxChunksPerPart) return null;
-    var maxXZ = Math.floor(maxChunksPerPart / nCY);
-    if (maxXZ < 1) return null;
-
-    // Colonnes (cx,cz) -> densité (nombre de blocs non nuls sur toutes les Y).
-    var colInfo = Object.create(null), colCount = 0;
-    for (var k in chunks) {
-        if (!Object.prototype.hasOwnProperty.call(chunks, k)) continue;
-        var p = k.split(','), cx = +p[0], cy = +p[1], cz = +p[2];
-        if (cx < 0 || cx >= nCX || cz < 0 || cz >= nCZ || cy < 0 || cy >= nCY) continue;
-        var ck = cx + ',' + cz;
-        var info = colInfo[ck];
-        if (!info) { info = {cx: cx, cz: cz, blocks: 0}; colInfo[ck] = info; colCount++; }
-        var arr = chunks[k], n = 0;
-        for (var i = 0; i < arr.length; i++) if (arr[i] !== AIR) n++;
-        info.blocks += n;
-    }
-    if (!colCount) return [];
-
-    // Si toute la grille non vide tient dans un rectangle, une seule partie suffit.
-    var bMinX = Infinity, bMaxX = -Infinity, bMinZ = Infinity, bMaxZ = -Infinity;
-    for (var ck in colInfo) {
-        if (!Object.prototype.hasOwnProperty.call(colInfo, ck)) continue;
-        var ci = colInfo[ck];
-        if (ci.cx < bMinX) bMinX = ci.cx;
-        if (ci.cx > bMaxX) bMaxX = ci.cx;
-        if (ci.cz < bMinZ) bMinZ = ci.cz;
-        if (ci.cz > bMaxZ) bMaxZ = ci.cz;
-    }
-    var bboxArea = (bMaxX - bMinX + 1) * (bMaxZ - bMinZ + 1);
-    if (bboxArea <= maxXZ) return [{minX: bMinX, maxX: bMaxX, minZ: bMinZ, maxZ: bMaxZ}];
-
-    // Régions encore à attribuer.
-    var unassigned = Object.create(null);
-    for (var ck2 in colInfo) if (Object.prototype.hasOwnProperty.call(colInfo, ck2)) unassigned[ck2] = true;
-
-    var rects = [];
-    while (true) {
-        // Amorce = colonne non attribuée la plus dense (les objets serrés d'abord).
-        var seedKey = null, seed = null;
-        for (var sk in unassigned) {
-            if (!Object.prototype.hasOwnProperty.call(unassigned, sk)) continue;
-            var s = colInfo[sk];
-            if (!seed || s.blocks > seed.blocks ||
-                (s.blocks === seed.blocks && (s.cx < seed.cx || (s.cx === seed.cx && s.cz < seed.cz)))) {
-                seed = s; seedKey = sk;
-            }
-        }
-        if (!seedKey) break;
-
-        var rect = {minX: seed.cx, maxX: seed.cx, minZ: seed.cz, maxZ: seed.cz};
-        delete unassigned[seedKey];
-
-        // Croissance un bord à la fois ; on ne garde que les extensions qui ajoutent
-        // une colonne non vide, pour ne pas gonfler le rectangle de chunks vides.
-        var expanded = true;
-        while (expanded) {
-            expanded = false;
-            var best = null;
-            var candidates = [
-                {nx: rect.minX - 1, nz0: rect.minZ, nz1: rect.maxZ, axis: 'x'},
-                {nx: rect.maxX + 1, nz0: rect.minZ, nz1: rect.maxZ, axis: 'x'},
-                {nz: rect.minZ - 1, nx0: rect.minX, nx1: rect.maxX, axis: 'z'},
-                {nz: rect.maxZ + 1, nx0: rect.minX, nx1: rect.maxX, axis: 'z'}
-            ];
-            for (var ci = 0; ci < candidates.length; ci++) {
-                var c = candidates[ci];
-                var nMinX = rect.minX, nMaxX = rect.maxX, nMinZ = rect.minZ, nMaxZ = rect.maxZ;
-                if (c.axis === 'x') {
-                    if (c.nx < 0 || c.nx >= nCX) continue;
-                    if (c.nx < nMinX) nMinX = c.nx; else nMaxX = c.nx;
-                } else {
-                    if (c.nz < 0 || c.nz >= nCZ) continue;
-                    if (c.nz < nMinZ) nMinZ = c.nz; else nMaxZ = c.nz;
-                }
-                var newArea = (nMaxX - nMinX + 1) * (nMaxZ - nMinZ + 1);
-                if (newArea > maxXZ) continue;
-                var addedCols = 0, addedBlocks = 0;
-                if (c.axis === 'x') {
-                    for (var z2 = c.nz0; z2 <= c.nz1; z2++) {
-                        var ik = c.nx + ',' + z2, ii = colInfo[ik];
-                        if (ii && unassigned[ik]) { addedCols++; addedBlocks += ii.blocks; }
-                    }
-                } else {
-                    for (var x2 = c.nx0; x2 <= c.nx1; x2++) {
-                        var ik2 = x2 + ',' + c.nz, ii2 = colInfo[ik2];
-                        if (ii2 && unassigned[ik2]) { addedCols++; addedBlocks += ii2.blocks; }
-                    }
-                }
-                if (!addedCols) continue;
-                var score = addedBlocks / (newArea - (rect.maxX - rect.minX + 1) * (rect.maxZ - rect.minZ + 1));
-                if (!best || score > best.score || (score === best.score && addedBlocks > best.addedBlocks)) {
-                    best = {score: score, addedBlocks: addedBlocks,
-                        rect: {minX: nMinX, maxX: nMaxX, minZ: nMinZ, maxZ: nMaxZ}};
-                }
-            }
-            if (best) {
-                rect = best.rect;
-                // Tout ce qui tombe dans le rectangle (pas seulement la bande ajoutée)
-                // est attribué à cette partie.
-                for (var ax = rect.minX; ax <= rect.maxX; ax++)
-                    for (var az = rect.minZ; az <= rect.maxZ; az++) delete unassigned[ax + ',' + az];
-                expanded = true;
-            }
-        }
-        rects.push(rect);
-    }
-
-    // Ordre stable (haut-gauche → bas-droite) pour des noms de parties prévisibles.
-    rects.sort(function (a, b) { return a.minZ - b.minZ || a.minX - b.minX; });
-    return rects;
-}
-
-// Encode une liste de rectangles de chunks en fichiers .bloxdschem. Les chunks
-// absents d'un rectangle sont écrits comme air (RLE vide) : le fichier reste
-// auto-suffisant pour Bloxd.
-function encodeChunkParts(chunks, width, height, length, name, rects, opts) {
-    opts = opts || {};
-    var nCY = Math.ceil(height / CHUNK);
-    var parts = [], num = 1;
-    for (var i = 0; i < rects.length; i++) {
-        var r = rects[i];
-        var stx = r.minX, etx = r.maxX, stz = r.minZ, etz = r.maxZ;
-        var ox = stx * CHUNK, oz = stz * CHUNK;
-        var pw = Math.min(width, (etx + 1) * CHUNK) - ox;
-        var pl = Math.min(length, (etz + 1) * CHUNK) - oz;
-        if (pw <= 0 || pl <= 0) continue;
-        var sub = {}, hasBlocks = false;
-        for (var k in chunks) {
-            if (!Object.prototype.hasOwnProperty.call(chunks, k)) continue;
-            var q = k.split(','), cx = +q[0], cy = +q[1], cz = +q[2];
-            if (cx < stx || cx > etx || cz < stz || cz > etz) continue;
-            if (cy < 0 || cy >= nCY) continue;
-            sub[(cx - stx) + ',' + cy + ',' + (cz - stz)] = chunks[k];
-            hasBlocks = true;
-        }
-        if (!hasBlocks) continue;
-        var partName = (opts.partName || (name + '_part' + num));
-        var filename = opts.filename || (name + '_x' + ox + '_z' + oz + '.bloxdschem');
-        parts.push({
-            filename: filename,
-            bytes: encodeSchem(partName, sub, pw, height, pl),
-            ox: ox, oz: oz,
-            chunks: (etx - stx + 1) * nCY * (etz - stz + 1),
-            rect: {minX: stx, maxX: etx, minZ: stz, maxZ: etz}
-        });
-        num++;
-    }
-    return parts;
+    return ChunkPolicy.encodeSchem(name, chunksMap, sX, sY, sZ);
 }
 
 function singleOutput(chunks, width, height, length, name) {
-    var nCX = Math.ceil(width / CHUNK), nCY = Math.ceil(height / CHUNK), nCZ = Math.ceil(length / CHUNK);
-    var sub = {};
-    for (var k in chunks) if (Object.prototype.hasOwnProperty.call(chunks, k)) sub[k] = chunks[k];
-    return {
-        filename: name + '.bloxdschem',
-        bytes: encodeSchem(name, sub, width, height, length),
-        ox: 0, oz: 0,
-        chunks: nCX * nCY * nCZ,
-        oversized: nCX * nCY * nCZ > MAX_CHUNKS_PER_FILE
-    };
+    return {filename:name+'.bloxdschem',bytes:encodeSchem(name,chunks,width,height,length),ox:0,oy:0,oz:0,chunks:ChunkPolicy.count(chunks),oversized:false};
 }
-
-// Découpe automatique si > MAX_CHUNKS_PER_FILE chunks (limite Bloxd, cf. Schem Placer).
-// opts.mode : "single" (un seul fichier, même surdimensionné), "split" (découpe
-// optimisée), ou "auto" (single si ≤ limite, sinon split ; défaut).
-// Retourne [{ filename, bytes, ox, oz, chunks }] — les noms des parties contiennent
-// _x…_z… en blocs pour que Schem Placer / Schem Splitter refusionnent les parties.
-function buildOutputs(result, opts) {
-    opts = opts || {};
-    var grid = result.grid, name = result.name || 'schematic';
-    var nCX = Math.ceil(grid.width / CHUNK), nCY = Math.ceil(grid.height / CHUNK), nCZ = Math.ceil(grid.length / CHUNK);
-    var totalChunks = nCX * nCY * nCZ;
-    var mode = opts.mode || 'auto';
-
-    if (mode === 'single' || totalChunks <= MAX_CHUNKS_PER_FILE) {
-        var single = singleOutput(grid.chunks, grid.width, grid.height, grid.length, name);
-        single.mode = 'single';
-        return [single];
+// Compatibility entry points: plans now own explicit keys, never bounding-box air.
+function partitionGridChunks(chunks, nCX, nCY, nCZ, maxChunksPerPart) {
+    return ChunkPolicy.plan(chunks, {x:nCX*CHUNK,y:nCY*CHUNK,z:nCZ*CHUNK}, maxChunksPerPart).groups.map(function(g){
+        var xs=g.map(function(r){return r.pos[0];}), zs=g.map(function(r){return r.pos[2];});
+        return {keys:g.map(function(r){return r.key;}),minX:Math.min.apply(null,xs),maxX:Math.max.apply(null,xs),minZ:Math.min.apply(null,zs),maxZ:Math.max.apply(null,zs)};
+    });
+}
+function encodeChunkParts(chunks, width, height, length, name, groups, opts) {
+    var selected = {}, used = new Set();
+    for (var i=0;i<groups.length;i++) {
+        var g=groups[i], keys=g.keys || Object.keys(chunks).filter(function(k){var p=k.split(',').map(Number);return p[0]>=g.minX&&p[0]<=g.maxX&&p[2]>=g.minZ&&p[2]<=g.maxZ;});
+        for(var j=0;j<keys.length;j++)if(!used.has(keys[j])){used.add(keys[j]);selected[keys[j]]=chunks[keys[j]];}
     }
-
-    var rects = partitionGridChunks(grid.chunks, nCX, nCY, nCZ, MAX_CHUNKS_PER_FILE);
-    if (!rects) {
-        // Y trop grand : aucun découpage XZ ne peut respecter la limite.
-        var forced = singleOutput(grid.chunks, grid.width, grid.height, grid.length, name);
-        forced.mode = 'single';
-        forced.splitImpossible = true;
-        forced.oversized = true;
-        return [forced];
-    }
-    var parts = encodeChunkParts(grid.chunks, grid.width, grid.height, grid.length, name, rects);
-    if (!parts.length) {
-        var empty = singleOutput(grid.chunks, grid.width, grid.height, grid.length, name);
-        empty.mode = 'single';
-        empty.oversized = true;
-        return [empty];
-    }
-    for (var i = 0; i < parts.length; i++) parts[i].mode = 'split';
+    var parts=ChunkPolicy.buildOutputs(selected,{x:width,y:height,z:length},name);
+    if(parts.length===1&&opts){if(opts.filename)parts[0].filename=opts.filename;}
     return parts;
+}
+// 'single' is a preference only; never bypass the hard game limit.
+function buildOutputs(result, opts) {
+    var g=result.grid;
+    return ChunkPolicy.buildOutputs(g.chunks,{x:g.width,y:g.height,z:g.length},result.name||'schematic');
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 //  Décodeur .bloxdschem (pour tests / vérification — portage schem_splitter.js)
 // ═══════════════════════════════════════════════════════════════════════════
-function decodeRLE(rle) {
-    var a = new Int32Array(CHUNK_VOL), o = { v: 0 }, i = 0;
-    while (i < CHUNK_VOL && o.v < rle.length) {
-        var c = ruv(rle, o), id = ruv(rle, o);
-        for (var k = 0; k < c && i < CHUNK_VOL; k++) a[i++] = id;
-    }
-    return a;
-}
 // Lecture directe des chunks : conserve les Int32Array(32768) et leur clé
 // "cx,cy,cz" pour éviter de reconstruire une map "x,y,z" de centaines de
 // milliers d'entrées (le chunk editor et le sélecteur de chunks ont besoin
@@ -798,8 +582,9 @@ function parseBloxdschemRaw(buf) {
         for (i = 0; i < bc; i++) {
             var cx = rai(b, o), cy = rai(b, o), cz = rai(b, o);
             var l = rai(b, o);
-            var rle = b.slice(o.v, o.v + l); o.v += l;
-            var arr = decodeRLE(rle);
+            var rle = b.subarray(o.v, o.v + l); o.v += l;
+            var arr = ChunkPolicy.decodeRLE(rle);
+            if (!arr) continue;
             chunks[cx + ',' + cy + ',' + cz] = arr;
             for (var j = 0; j < arr.length; j++) if (arr[j] !== AIR) total++;
         }
@@ -846,6 +631,7 @@ function parseBloxdschemChunks(buf) {
 // ═══════════════════════════════════════════════════════════════════════════
 var API = {
     CHUNK: CHUNK,
+    CHUNK_VOL: CHUNK_VOL,
     MAX_CHUNKS_PER_FILE: MAX_CHUNKS_PER_FILE,
     init: init,
     setUserMap: function (m) { USER_MAP = m || {}; _m2bCache = {}; },

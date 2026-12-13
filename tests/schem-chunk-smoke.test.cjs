@@ -95,7 +95,7 @@ function run() {
         URL: { createObjectURL: b => { lastBlob = b; return 'blob:x'; }, revokeObjectURL() {} },
         alert: () => {}, setTimeout, clearTimeout,
         TextDecoder, TextEncoder,
-        BloxdSchemConverter: C,
+        BloxdSchemConverter: C, BloxdChunkPolicy: require('../chunk-policy.js'),
         JSZip: class { constructor() { this.files = {}; lastZip = this; } file(name, data) { this.files[name] = data; } generateAsync() { return Promise.resolve(new Blob([this])); } },
     };
     context.window = context.window;
@@ -183,47 +183,20 @@ test('export drops the deselected chunks', async () => {
     assert.ok(exported.totalBlocks < original.totalBlocks, 'deselected chunks are excluded');
 });
 
-test('split export produces parts; single export keeps one file', async () => {
-    const context = run();
-    await new Promise(r => setTimeout(r, 0));
-    const grid = new C.BloxdGrid(10 * 32, 32, 20 * 32);
-    for (let x = 0; x < 10; x++) for (let z = 0; z < 20; z++) grid.setBlock(x * 32 + 1, 1, z * 32 + 1, 2, 'stone');
-    const bytes = C.singleOutput(grid.chunks, grid.width, grid.height, grid.length, 'wide').bytes;
-    const fileInput = el('file-input');
-    fileInput.dispatch('change', { target: { files: [makeFile(bytes)] } });
-    await new Promise(r => setTimeout(r, 20));
-
-    el('btn-download').dispatch('click');
-    el('btn-export-go').dispatch('click');
-    await new Promise(r => setTimeout(r, 0));
-    assert.ok(lastZip, 'a ZIP was generated');
-    assert.equal(Object.keys(lastZip.files).length, 3, 'two parts + GUIDE.txt');
-    assert.ok(lastZip.files['wide_selection_x0_z0.bloxdschem'], 'first part');
-    assert.ok(lastZip.files['wide_selection_x0_z512.bloxdschem'], 'second part');
-
-    el('btn-download').dispatch('click');
-    radioSingle.checked = true;
-    radioSplit.checked = false;
-    el('btn-export-go').dispatch('click');
-    await new Promise(r => setTimeout(r, 0));
-    assert.ok(lastBlob, 'a single file was downloaded');
-    const exported = C.parseBloxdschemChunks(lastBlob.parts[0]);
-    assert.equal(exported.totalBlocks, 200);
+test('exactly 200 selected chunks downloads one file in either mode', async () => {
+    run(); await new Promise(r=>setTimeout(r,0));
+    const grid=new C.BloxdGrid(320,32,640);
+    for(let x=0;x<10;x++)for(let z=0;z<20;z++)grid.setBlock(x*32+1,1,z*32+1,2);
+    el('file-input').dispatch('change',{target:{files:[makeFile(C.singleOutput(grid.chunks,320,32,640,'wide').bytes)]}});
+    await new Promise(r=>setTimeout(r,20));
+    for(const mode of ['single','split']){el('btn-download').dispatch('click');radioSingle.checked=mode==='single';radioSplit.checked=mode==='split';el('btn-export-go').dispatch('click');await new Promise(r=>setTimeout(r,0));assert.equal(C.parseBloxdschemChunks(lastBlob.parts[0]).totalBlocks,200);}
 });
 
-test('a schematic taller than 160 chunks cannot split', async () => {
-    const context = run();
-    await new Promise(r => setTimeout(r, 0));
-    // 1 × 161 × 1 chunks, one block each.
-    const grid = new C.BloxdGrid(32, 161 * 32, 32);
-    for (let y = 0; y < 161; y++) grid.setBlock(1, y * 32 + 1, 1, 2, 'stone');
-    const bytes = C.singleOutput(grid.chunks, grid.width, grid.height, grid.length, 'tall');
-    const fileInput = el('file-input');
-    fileInput.dispatch('change', { target: { files: [makeFile(bytes.bytes)] } });
-    await new Promise(r => setTimeout(r, 20));
-
-    el('btn-download').dispatch('click');
-    const summary = el('export-summary').innerHTML;
-    assert.ok(/impossib|too tall|分割でき|나눌 수 없|แยกไม่ได้/.test(summary), 'split is reported impossible: ' + summary);
+test('tall 200-chunk column is valid, no impossible-split warning', async () => {
+    run();await new Promise(r=>setTimeout(r,0));
+    const grid=new C.BloxdGrid(32,200*32,32);for(let y=0;y<200;y++)grid.setBlock(1,y*32+1,1,2);
+    el('file-input').dispatch('change',{target:{files:[makeFile(C.singleOutput(grid.chunks,32,200*32,32,'tall').bytes)]}});
+    await new Promise(r=>setTimeout(r,20));el('btn-download').dispatch('click');
+    assert.ok(!/too tall|impossible/i.test(el('export-summary').innerHTML));
     assert.ok(el('export-modal').classList.contains('active'));
 });

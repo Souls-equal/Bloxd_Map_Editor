@@ -28,18 +28,17 @@ const T = {
         err_read: 'Unreadable file', too_many_chunks: 'Too many chunks ({n}) for this editor (limit 20,000).',
         preview_limited: '3D preview limited (too many exposed faces). Selection and export remain complete.',
         export_choose: 'Export the selection', export_single: 'One .bloxdschem', export_split: 'Split for Bloxd',
-        export_single_note: 'One file containing the selected chunks, even if above 160 chunks. For another tool; Bloxd may reject it.',
-        export_split_note: 'One file if ≤160 chunks; otherwise a ZIP of parts named _x…_z…, to load in game at the same Y.',
+        export_single_note: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+        export_split_note: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
         export_summary: '{chunks} chunks selected · {blocks} blocks',
         export_parts: '{n} part(s) → ZIP',
-        export_oversize: '⚠ {n} chunks: above the Bloxd limit (~160 per file).',
-        export_impossible: '⚠ Y is too tall to split (more than 160 chunks along Y).',
-        export_single_small: '≤160 chunks: both options produce a single file.',
+        export_oversize: '⚠ {n} chunks: above the Bloxd limit (~{chunkLimit} per file).',
+        export_single_small: '≤{chunkLimit} chunks: both options produce a single file.',
         export_cancel: 'Cancel', export_go: 'Download',
         file: 'file', chunks: 'chunks', blocks: 'blocks', dims: 'Dimensions',
         selected: 'selected', column: 'column', topViewHover: 'Column ({cx}, {cz}) · {n}/{total} chunks{empty}', topViewSelected: '{n} / {total} chunks selected', topViewEmpty: ' · empty', topViewHint: 'One cell = one column (x,z); a click selects or deselects all its chunks.',
         noSelection: 'No chunk with blocks selected.', emptySchem: 'No block in this schematic.',
-        tooMany: 'Too many chunks', export_guide: 'Selected chunks — load the parts in the same order and at the same Y.'
+        tooMany: 'Too many chunks', export_guide: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z)."
     },
     fr: {
         import: 'Importer .bloxdschem', download: 'Exporter', selectAll: 'Tout sélectionner', deselectAll: 'Tout désélectionner', invert: 'Inverser',
@@ -55,18 +54,17 @@ const T = {
         err_read: 'Fichier illisible', too_many_chunks: 'Trop de chunks ({n}) pour cet éditeur (limite 20 000).',
         preview_limited: 'Aperçu 3D limité (trop de faces exposées). La sélection et l\'export restent complets.',
         export_choose: 'Exporter la sélection', export_single: 'Un seul .bloxdschem', export_split: 'Découpé pour Bloxd',
-        export_single_note: 'Un fichier avec les chunks sélectionnés, même au-delà de 160 chunks. Pour un autre outil ; Bloxd peut le refuser.',
-        export_split_note: 'Un fichier si ≤160 chunks ; sinon un ZIP de parties nommées _x…_z…, à charger en jeu au même Y.',
+        export_single_note: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+        export_split_note: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
         export_summary: '{chunks} chunks sélectionnés · {blocks} blocs',
         export_parts: '{n} partie(s) → ZIP',
-        export_oversize: '⚠ {n} chunks : au-delà de la limite Bloxd (~160 par fichier).',
-        export_impossible: '⚠ La hauteur est trop grande pour un découpage (plus de 160 chunks en Y).',
-        export_single_small: '≤160 chunks : les deux options donnent un seul fichier.',
+        export_oversize: '⚠ {n} chunks : au-delà de la limite Bloxd (~{chunkLimit} par fichier).',
+        export_single_small: '≤{chunkLimit} chunks : les deux options donnent un seul fichier.',
         export_cancel: 'Annuler', export_go: 'Télécharger',
         file: 'fichier', chunks: 'chunks', blocks: 'blocs', dims: 'Dimensions',
         selected: 'sélectionnés', column: 'colonne', topViewHover: 'Colonne ({cx}, {cz}) · {n}/{total} chunks{empty}', topViewSelected: '{n} / {total} chunks sélectionnés', topViewEmpty: ' · vide', topViewHint: 'Une cellule = une colonne (x,z) ; un clic sélectionne ou désélectionne tous ses chunks.',
         noSelection: 'Aucun chunk contenant des blocs n’est sélectionné.', emptySchem: 'Aucun bloc dans ce schematic.',
-        tooMany: 'Trop de chunks', export_guide: 'Chunks sélectionnés — charger les parties dans le même ordre et au même Y.'
+        tooMany: 'Trop de chunks', export_guide: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z)."
     },
     ja: {
         import: '.bloxdschem を読込', download: '書き出し', selectAll: 'すべて選択', deselectAll: 'すべて解除', invert: '反転',
@@ -81,18 +79,17 @@ const T = {
         err_read: '読み込めません', too_many_chunks: 'チャンク数が多くすぎます（{n} / 上限20,000）。',
         preview_limited: '3Dプレビューは面数の上限で省略されました。選択と書き出しは完全に機能します。',
         export_choose: '選択を書き出し', export_single: '.bloxdschem 1ファイル', export_split: 'Bloxd用に分割',
-        export_single_note: '160チャンクを超えても選択したチャンクを1ファイルにまとめます。他ツール用；Bloxdが拒否する場合があります。',
-        export_split_note: '160チャンク以下なら1ファイル、それ以上なら _x…_z… 名のZIPに分割。ゲーム内では同じYで読み込みます。',
+        export_single_note: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
+        export_split_note: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
         export_summary: '{chunks} チャンク選択 · {blocks} ブロック',
         export_parts: '{n} パート → ZIP',
-        export_oversize: '⚠ {n} チャンク：Bloxd の上限（1ファイル約160）を超えています。',
-        export_impossible: '⚠ 高さ方向が大きすぎて分割できません（Y が160チャンク超）。',
-        export_single_small: '160チャンク以下では、どちらも1ファイルになります。',
+        export_oversize: '⚠ {n} チャンク：Bloxd の上限（1ファイル約{chunkLimit}）を超えています。',
+        export_single_small: '{chunkLimit}チャンク以下では、どちらも1ファイルになります。',
         export_cancel: 'キャンセル', export_go: 'ダウンロード',
         file: 'ファイル', chunks: 'チャンク', blocks: 'ブロック', dims: 'サイズ',
         selected: '選択', column: '列', topViewHint: '1セル = 1列 (x,z)。クリックでその列の全チャンクを切り替えます。',
         noSelection: 'ブロックを含むチャンクが未選択です。', emptySchem: 'このスケマにはブロックがありません。',
-        tooMany: 'チャンク過多', export_guide: '選択したチャンク — 同じ順番・同じ Y で読み込んでください。'
+        tooMany: 'チャンク過多', export_guide: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。"
     },
     ko: {
         import: '.bloxdschem 가져오기', download: '내보내기', selectAll: '모두 선택', deselectAll: '모두 해제', invert: '반전',
@@ -107,18 +104,17 @@ const T = {
         err_read: '파일을 읽을 수 없음', too_many_chunks: '청크가 너무 많습니다({n} / 최대 20,000).',
         preview_limited: '3D 미리보기는 면 수 제한으로 생략되었습니다. 선택과 내보내기는 정상 동작합니다.',
         export_choose: '선택 내보내기', export_single: '.bloxdschem 1개 파일', export_split: 'Bloxd용으로 분할',
-        export_single_note: '160청크를 넘어도 선택한 청크를 하나의 파일로 묶습니다. 다른 도구에서 재사용할 때 사용하며 Bloxd가 거부할 수 있습니다.',
-        export_split_note: '160청크 이하이면 1개 파일, 그 이상이면 _x…_z… 이름의 ZIP으로 분할합니다. 게임에서는 같은 Y에서 불러오세요.',
+        export_single_note: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
+        export_split_note: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
         export_summary: '{chunks}청크 선택 · {blocks}블록',
         export_parts: '{n}개 파트 → ZIP',
-        export_oversize: '⚠ {n}청크: Bloxd 제한(파일당 약 160)을 초과합니다.',
-        export_impossible: '⚠ 높이가 너무 커서 분할할 수 없습니다(Y가 160청크 초과).',
-        export_single_small: '160청크 이하에서는 두 옵션 모두 단일 파일입니다.',
+        export_oversize: '⚠ {n}청크: Bloxd 제한(파일당 약 {chunkLimit})을 초과합니다.',
+        export_single_small: '{chunkLimit}청크 이하에서는 두 옵션 모두 단일 파일입니다.',
         export_cancel: '취소', export_go: '다운로드',
         file: '파일', chunks: '청크', blocks: '블록', dims: '크기',
         selected: '선택', column: '열', topViewHint: '한 셀 = 한 열 (x,z). 클릭하면 그 열의 모든 청크가 전환됩니다.',
         noSelection: '블록이 있는 청크가 선택되지 않았습니다.', emptySchem: '이 스케마에는 블록이 없습니다.',
-        tooMany: '청크 과다', export_guide: '선택한 청크 — 같은 순서와 같은 Y에서 불러오세요.'
+        tooMany: '청크 과다', export_guide: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요."
     },
     th: {
         import: 'นำเข้า .bloxdschem', download: 'ส่งออก', selectAll: 'เลือกทั้งหมด', deselectAll: 'ยกเลิกทั้งหมด', invert: 'กลับด้าน',
@@ -133,23 +129,22 @@ const T = {
         err_read: 'อ่านไฟล์ไม่ได้', too_many_chunks: 'ชังก์เกินจำกัด ({n} / สูงสุด 20,000)',
         preview_limited: 'ตัวอย่าง 3D ถูกย่นเพื่อข้อจำกัดจำนวนหน้า การเลือกและส่งออกยังทำงานครบ',
         export_choose: 'ส่งออกที่เลือก', export_single: '.bloxdschem ไฟล์เดียว', export_split: 'แยกสำหรับ Bloxd',
-        export_single_note: 'รวมชังก์ที่เลือกในไฟล์เดียว แม้เกิน 160 ชังก์ ใช้สำหรับเครื่องมืออื่น; Bloxd อาจปฏิเสธ',
-        export_split_note: 'ไฟล์เดียวถ้า ≤160 ชังก์; มิฉะนั้นแยกเป็น ZIP ชิ้นส่วน _x…_z… โหลดในเกมที่ Y เดิม',
+        export_single_note: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
+        export_split_note: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
         export_summary: 'เลือกแล้ว {chunks} ชังก์ · {blocks} บล็อก',
         export_parts: '{n} ส่วน → ZIP',
-        export_oversize: '⚠ {n} ชังก์: เกินขีดจำกัด Bloxd (ประมาณ 160 ต่อไฟล์)',
-        export_impossible: '⚠ สูงเกินกว่าจะแยกได้ (Y เกิน 160 ชังก์)',
-        export_single_small: 'เมื่อ ≤160 ชังก์ ทั้งสองทางจะได้ไฟล์เดียว',
+        export_oversize: '⚠ {n} ชังก์: เกินขีดจำกัด Bloxd (ประมาณ {chunkLimit} ต่อไฟล์)',
+        export_single_small: 'เมื่อ ≤{chunkLimit} ชังก์ ทั้งสองทางจะได้ไฟล์เดียว',
         export_cancel: 'ยกเลิก', export_go: 'ดาวน์โหลด',
         file: 'ไฟล์', chunks: 'ชังก์', blocks: 'บล็อก', dims: 'ขนาด',
         selected: 'เลือก', column: 'คอลัมน์', topViewHint: 'หนึ่งเซลล์ = หนึ่งคอลัมน์ (x,z) คลิกเพื่อเลือกหรือยกเลิกทั้งคอลัมน์',
         noSelection: 'ยังไม่มีชังก์ที่มีบล็อกถูกเลือก', emptySchem: 'สเคมาหนึ่งนี้ไม่มีบล็อก',
-        tooMany: 'ชังก์เกิน', export_guide: 'ชังก์ที่เลือก — โหลดส่วน ๆ ตามลำดับและที่ Y เดียวกัน'
+        tooMany: 'ชังก์เกิน', export_guide: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)"
     }
 };
 function t(k) {
     const l = (typeof localStorage !== 'undefined' && localStorage.getItem(LANG_KEY)) || 'en';
-    return (T[l] || T.en)[k] || T.en[k] || k;
+    return BloxdChunkPolicy.limitText((T[l] || T.en)[k] || T.en[k] || k);
 }
 function fmt(s, vars) { return String(s).replace(/\{(\w+)\}/g, (_, n) => vars[n] !== undefined ? vars[n] : '{' + n + '}'); }
 const $ = id => document.getElementById(id);
@@ -169,6 +164,22 @@ let topViewOpen = true;
 
 // ─── Helpers ───
 function hasOwn(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+// Keep the existing dense selector for small grids. Large sparse bounds use
+// default-valued vectors: neither selections nor columns allocate the empty box.
+function sparseVector(length, initial) {
+    const values=new Map();let base=initial;
+    return new Proxy({length,fill(v){base=v;values.clear();},invert(total){base=total-base;for(const[k,v]of values)values.set(k,total-v);}}, {
+        get(o,k){if(k in o)return o[k];return values.has(k)?values.get(k):base;},
+        set(o,k,v){if(v===base)values.delete(k);else values.set(k,v);return true;}
+    });
+}
+function visitGrid(fn) {
+    if(current.sparseUI){for(const m of chunkMeta)fn(m.cx,m.cy,m.cz);return;}
+    for(let cz=0;cz<current.nCZ;cz++)for(let cy=0;cy<current.nCY;cy++)for(let cx=0;cx<current.nCX;cx++)fn(cx,cy,cz);
+}
+function columnYs(cx,cz) {
+    return current.sparseUI?chunkMeta.filter(m=>m.cx===cx&&m.cz===cz).map(m=>m.cy):Array.from({length:current.nCY},(_,i)=>i);
+}
 function chunkKey(cx, cy, cz) { return cx + ',' + cy + ',' + cz; }
 function chunkIndex3(cx, cy, cz) { return cx + cy * current.nCX + cz * current.nCX * current.nCY; }
 function chunkHas(cx, cy, cz) { return current && hasOwn(current.chunks, chunkKey(cx, cy, cz)); }
@@ -398,17 +409,13 @@ function rebuildChunkLines() {
     if (lineMeshes.empty) lineMeshes.empty.dispose();
     lineMeshes = { selected: null, deselected: null, empty: null };
     const selLines = [], desLines = [], emptyLines = [];
-    for (let cz = 0; cz < current.nCZ; cz++) {
-        for (let cy = 0; cy < current.nCY; cy++) {
-            for (let cx = 0; cx < current.nCX; cx++) {
+    visitGrid((cx,cy,cz)=>{
                 const has = chunkHas(cx, cy, cz);
                 const selected = current.selection[chunkIndex3(cx, cy, cz)] === 1;
                 if (!has) addBoxEdges(emptyLines, cx * CHUNK, cy * CHUNK, cz * CHUNK);
                 else if (selected) addBoxEdges(selLines, cx * CHUNK, cy * CHUNK, cz * CHUNK);
                 else addBoxEdges(desLines, cx * CHUNK, cy * CHUNK, cz * CHUNK);
-            }
-        }
-    }
+    });
     lineMeshes.selected = makeLinesMesh('chunklines-selected', selLines, [0.23, 0.83, 0.55], 1);
     lineMeshes.deselected = makeLinesMesh('chunklines-deselected', desLines, [0.88, 0.34, 0.34], 1);
     lineMeshes.empty = makeLinesMesh('chunklines-empty', emptyLines, [0.44, 0.49, 0.63], 0.42);
@@ -461,14 +468,10 @@ function pickChunkAt(clientX, clientY) {
     dir.normalize();
     const ray = new BABYLON.Ray(camera.position, dir);
     let best = null, bestT = Infinity;
-    for (let cz = 0; cz < current.nCZ; cz++) {
-        for (let cy = 0; cy < current.nCY; cy++) {
-            for (let cx = 0; cx < current.nCX; cx++) {
+    visitGrid((cx,cy,cz)=>{
                 const t = rayBox(ray, cx * CHUNK, cy * CHUNK, cz * CHUNK, (cx + 1) * CHUNK, (cy + 1) * CHUNK, (cz + 1) * CHUNK);
                 if (t !== null && t < bestT) { bestT = t; best = {cx: cx, cy: cy, cz: cz}; }
-            }
-        }
-    }
+    });
     if (best) toggleChunk(best.cx, best.cy, best.cz);
 }
 
@@ -501,7 +504,7 @@ function toggleChunk(cx, cy, cz) { setChunkSelected(cx, cy, cz, current.selectio
 function applyColumnColors(cx, cz, selected) {
     const j = buildJob || meshJob;
     if (!j) return;
-    for (let cy = 0; cy < current.nCY; cy++) {
+    for (const cy of columnYs(cx,cz)) {
         const mi = chunkIndex.get(chunkKey(cx, cy, cz));
         if (mi !== undefined) applyFaceColors(j, chunkMeta[mi], selected);
     }
@@ -512,11 +515,11 @@ function toggleColumn(cx, cz) {
     if (!current) return;
     const ci = cx + cz * current.nCX;
     let allSelected = true;
-    for (let cy = 0; cy < current.nCY; cy++) {
+    for (const cy of columnYs(cx,cz)) {
         if (current.selection[chunkIndex3(cx, cy, cz)] !== 1) { allSelected = false; break; }
     }
     const value = allSelected ? 0 : 1;
-    for (let cy = 0; cy < current.nCY; cy++) setChunkSelected(cx, cy, cz, value, true);
+    for (const cy of columnYs(cx,cz)) setChunkSelected(cx, cy, cz, value, true);
     applyColumnColors(cx, cz, value === 1);
     scheduleLinesRebuild();
     drawTopView();
@@ -525,7 +528,7 @@ function toggleColumn(cx, cz) {
 
 function selectAllChunks() {
     if (!current) return;
-    for (let i = 0; i < current.selection.length; i++) current.selection[i] = 1;
+    current.selection.fill(1);
     current.selectedCount = current.selection.length;
     current.deselectedCount = 0;
     current.columnSelected.fill(current.nCY);
@@ -538,7 +541,7 @@ function selectAllChunks() {
 
 function deselectAllChunks() {
     if (!current) return;
-    for (let i = 0; i < current.selection.length; i++) current.selection[i] = 0;
+    current.selection.fill(0);
     current.selectedCount = 0;
     current.deselectedCount = current.selection.length;
     current.columnSelected.fill(0);
@@ -551,6 +554,10 @@ function deselectAllChunks() {
 
 function invertSelection() {
     if (!current) return;
+    if(current.sparseUI){
+        current.selection.invert(1);current.columnSelected.invert(current.nCY);
+        const old=current.selectedCount;current.selectedCount=current.deselectedCount;current.deselectedCount=old;
+    } else {
     for (let i = 0; i < current.selection.length; i++) current.selection[i] = current.selection[i] ? 0 : 1;
     current.selectedCount = 0;
     for (let i = 0; i < current.selection.length; i++) if (current.selection[i]) current.selectedCount++;
@@ -560,6 +567,7 @@ function invertSelection() {
         let n = 0;
         for (let cy = 0; cy < current.nCY; cy++) if (current.selection[chunkIndex3(cx, cy, cz)]) n++;
         current.columnSelected[cx + cz * current.nCX] = n;
+    }
     }
     current.selectedBlockChunks = 0;
     for (let mi = 0; mi < chunkMeta.length; mi++) {
@@ -581,7 +589,8 @@ function updateInfo() {
     let html = `<div class="file-block">
         <div class="file-name">📁 ${esc(current.name)}</div>
         <div class="file-meta"><b>${t('dims')}:</b> ${current.size.x} × ${current.size.y} × ${current.size.z} · <b>${current.totalBlocks.toLocaleString()}</b> ${t('blocks')}</div>
-        <div class="file-meta"><b>${t('chunks')}:</b> ${current.nCX}×${current.nCY}×${current.nCZ} = ${total.toLocaleString()} · <b>${current.selectedCount.toLocaleString()}</b> ${t('selected')}${current.selectedBlockChunks !== current.selectedCount ? ` (${current.selectedBlockChunks.toLocaleString()} avec blocs)` : ''}</div>
+        <div class="file-meta"><b>${t('chunks')}:</b> ${current.totalBlockChunks.toLocaleString()} · <b>${current.selectedBlockChunks.toLocaleString()}</b> ${t('selected')}</div>
+        <div class="file-meta">${t('dims')}: ${current.nCX}×${current.nCY}×${current.nCZ} = ${total.toLocaleString()} grid cells (including unstored air)</div>
         ${buildLimited ? `<div class="warn-line">⚠ ${t('preview_limited')}</div>` : ''}
     </div>`;
     html += `<hr><div class="legend-row"><i class="legend-sw selected"></i>${t('legendSelected')}</div>
@@ -612,12 +621,12 @@ function drawTopView() {
     ctx.fillRect(0, 0, W, H);
     const pad = 10;
     const gw = Math.max(1, W - pad * 2), gh = Math.max(1, H - pad * 2);
-    const cell = Math.max(1, Math.floor(Math.min(gw / current.nCX, gh / current.nCZ)));
+    const cell = current.sparseUI?Math.min(gw/current.nCX,gh/current.nCZ):Math.max(1, Math.floor(Math.min(gw / current.nCX, gh / current.nCZ)));
     const gridW = cell * current.nCX, gridH = cell * current.nCZ;
     const gx = pad + (gw - gridW) / 2, gy = pad + (gh - gridH) / 2;
     topViewGeom = { gx: gx, gy: gy, cell: cell };
-    for (let cz = 0; cz < current.nCZ; cz++) {
-        for (let cx = 0; cx < current.nCX; cx++) {
+    const columns=current.sparseUI?Array.from(new Set(chunkMeta.map(m=>m.cx+','+m.cz))).map(k=>k.split(',').map(Number)):null;
+    const paint=(cx,cz)=>{
             const x = gx + cx * cell, y = gy + cz * cell;
             const ci = cx + cz * current.nCX;
             const has = current.columnHasBlocks[ci];
@@ -638,8 +647,9 @@ function drawTopView() {
             ctx.strokeStyle = 'rgba(255,255,255,0.055)';
             ctx.lineWidth = 1;
             ctx.strokeRect(x + 0.5, y + 0.5, Math.max(1, cell - 1), Math.max(1, cell - 1));
-        }
-    }
+    };
+    if(columns)for(const[cx,cz]of columns)paint(cx,cz);
+    else for(let cz=0;cz<current.nCZ;cz++)for(let cx=0;cx<current.nCX;cx++)paint(cx,cz);
     if (hoverCell) {
         const hx = gx + hoverCell.cx * cell, hy = gy + hoverCell.cz * cell;
         ctx.strokeStyle = '#2dd4bf';
@@ -654,7 +664,7 @@ function drawTopView() {
             const has = current.columnHasBlocks[ci];
             status.textContent = fmt(t('topViewHover'), { cx: hoverCell.cx, cz: hoverCell.cz, n: n, total: current.nCY, empty: has ? '' : t('topViewEmpty') });
         } else {
-            status.textContent = fmt(t('topViewSelected'), { n: current.selectedCount.toLocaleString(), total: (current.nCX * current.nCY * current.nCZ).toLocaleString() });
+            status.textContent = fmt(t('topViewSelected'), { n: current.selectedBlockChunks.toLocaleString(), total: current.totalBlockChunks.toLocaleString() });
         }
     }
 }
@@ -685,11 +695,17 @@ function showTopView(open) {
 async function loadFile(file) {
     try {
         const buf = new Uint8Array(await file.arrayBuffer());
-        const parsed = BloxdSchemConverter.parseBloxdschemChunks(buf);
+        let parsed = BloxdSchemConverter.parseBloxdschemChunks(buf);
+        const normalized=BloxdChunkPolicy.plan(parsed.chunks,parsed.size),sourceOrigin={x:parsed.pos.x+normalized.offset.x,y:parsed.pos.y+normalized.offset.y,z:parsed.pos.z+normalized.offset.z};
+        if(Object.values(normalized.offset).some(n=>n!==0)||['x','y','z'].some(k=>normalized.size[k]!==parsed.size[k])){
+            const shifted={};for(const group of normalized.groups)for(const r of group)shifted[r.pos.join(',')]=r.data;
+            parsed={...parsed,size:normalized.size,chunks:shifted,nCX:Math.ceil(normalized.size.x/32),nCY:Math.ceil(normalized.size.y/32),nCZ:Math.ceil(normalized.size.z/32)};
+        }
         if (!parsed.size.x || !parsed.size.y || !parsed.size.z) throw new Error(t('err_read'));
         const nCX = parsed.nCX, nCY = parsed.nCY, nCZ = parsed.nCZ;
         const total = nCX * nCY * nCZ;
-        if (total > MAX_EDITOR_CHUNKS) throw new Error(fmt(t('too_many_chunks'), { n: total }));
+        if (!Number.isSafeInteger(total) || Object.keys(parsed.chunks).length > MAX_EDITOR_CHUNKS) throw new Error(fmt(t('too_many_chunks'), { n: Object.keys(parsed.chunks).length }));
+        const sparseUI=total>MAX_EDITOR_CHUNKS;
 
         // On ne garde que les chunks non vides et cohérents avec la grille.
         const chunks = {};
@@ -706,9 +722,9 @@ async function loadFile(file) {
             totalBlocks += n;
         }
 
-        const selection = new Uint8Array(total).fill(1);
-        const columnSelected = new Uint16Array(nCX * nCZ).fill(nCY);
-        const columnHasBlocks = new Uint8Array(nCX * nCZ);
+        const selection = sparseUI?sparseVector(total,1):new Uint8Array(total).fill(1);
+        const columnSelected = sparseUI?sparseVector(nCX*nCZ,nCY):new Uint16Array(nCX * nCZ).fill(nCY);
+        const columnHasBlocks = sparseUI?sparseVector(nCX*nCZ,0):new Uint8Array(nCX * nCZ);
         const meta = [];
         for (const k in chunks) {
             if (!hasOwn(chunks, k)) continue;
@@ -721,8 +737,8 @@ async function loadFile(file) {
 
         current = {
             name: parsed.name || file.name.replace(/\.[^.]+$/, ''),
-            pos: parsed.pos, size: parsed.size, chunks: chunks,
-            nCX: nCX, nCY: nCY, nCZ: nCZ,
+            pos: parsed.pos, sourceOrigin, size: parsed.size, chunks: chunks,
+            nCX: nCX, nCY: nCY, nCZ: nCZ, sparseUI,
             selection: selection, columnSelected: columnSelected, columnHasBlocks: columnHasBlocks,
             selectedCount: total, deselectedCount: 0,
             selectedBlockChunks: meta.length, totalBlockChunks: meta.length,
@@ -790,15 +806,15 @@ function buildSelectedMap() {
     const map = {};
     for (const k of keys) {
         const p = k.split(','), cx = +p[0], cy = +p[1], cz = +p[2];
-        map[(cx - minX) + ',' + cy + ',' + (cz - minZ)] = current.chunks[k];
+        map[k] = current.chunks[k];
     }
     return {
         chunks: map, blocks: blocks,
-        width: (maxX - minX + 1) * CHUNK,
-        length: (maxZ - minZ + 1) * CHUNK,
-        height: (maxY + 1) * CHUNK,
-        nCX: maxX - minX + 1,
-        nCZ: maxZ - minZ + 1
+        width: current.size.x,
+        length: current.size.z,
+        height: current.size.y,
+        nCX: current.nCX,
+        nCZ: current.nCZ
     };
 }
 
@@ -807,22 +823,20 @@ function openExportModal() {
     const sel = buildSelectedMap();
     if (!sel) { showToast(t('noSelection')); return; }
     const nCY = Math.ceil(sel.height / CHUNK);
-    const totalChunks = sel.nCX * nCY * sel.nCZ;
-    const rects = nCY <= 160 ? BloxdSchemConverter.partitionGridChunks(sel.chunks, sel.nCX, nCY, sel.nCZ, 160) : null;
-    const canSplit = !!rects;
-    const splitParts = canSplit ? rects.length : 0;
+    const totalChunks = BloxdChunkPolicy.count(sel.chunks);
+    const rects = BloxdSchemConverter.partitionGridChunks(sel.chunks, sel.nCX, nCY, sel.nCZ, BloxdChunkPolicy.MAX_CHUNKS_PER_FILE);
+    const splitParts = rects.length;
 
     let summary = `<b>${totalChunks.toLocaleString()}</b> ${t('chunks')} · 🧱 <b>${sel.blocks.toLocaleString()}</b> ${t('blocks')}`;
-    if (totalChunks > 160) summary += `<div class="warn">${fmt(t('export_oversize'), { n: totalChunks })}</div>`;
-    if (!canSplit) summary += `<div class="warn">${t('export_impossible')}</div>`;
-    else if (totalChunks > 160) summary += `<div>${t('export_split')} : ${fmt(t('export_parts'), { n: splitParts })}</div>`;
+    if (totalChunks > BloxdChunkPolicy.MAX_CHUNKS_PER_FILE) summary += `<div class="warn">${fmt(t('export_oversize'), { n: totalChunks })}</div>`;
+    if (totalChunks > BloxdChunkPolicy.MAX_CHUNKS_PER_FILE) summary += `<div>${t('export_split')} : ${fmt(t('export_parts'), { n: splitParts })}</div>`;
     $('export-summary').innerHTML = summary;
-    $('lbl-export-note').textContent = totalChunks <= 160 ? t('export_single_small') : t('export_choose');
+    $('lbl-export-note').textContent = totalChunks <= BloxdChunkPolicy.MAX_CHUNKS_PER_FILE ? t('export_single_small') : t('export_choose');
 
     const single = document.querySelector('input[name="export-mode"][value="single"]');
     const split = document.querySelector('input[name="export-mode"][value="split"]');
     const splitLabel = split.closest('.radio-label');
-    if (canSplit && totalChunks > 160) {
+    if (totalChunks > BloxdChunkPolicy.MAX_CHUNKS_PER_FILE) {
         split.checked = true;
         if (splitLabel) splitLabel.classList.remove('disabled');
     } else {
@@ -830,8 +844,7 @@ function openExportModal() {
         split.checked = false;
         if (splitLabel) splitLabel.classList.add('disabled');
     }
-    if (!canSplit) split.disabled = true;
-    else split.disabled = false;
+    split.disabled = false;
     $('export-modal').classList.add('active');
 }
 
@@ -849,16 +862,8 @@ async function doExport(mode) {
     if (!sel) { showToast(t('noSelection')); return; }
     const nCY = Math.ceil(sel.height / CHUNK);
     const baseName = (current.name.replace(/\.bloxdschem$/i, '') + '_selection').replace(/[^\w\-]+/g, '_') || 'selection';
-    let parts;
-    if (mode === 'split') {
-        const rects = nCY <= 160 ? BloxdSchemConverter.partitionGridChunks(sel.chunks, sel.nCX, nCY, sel.nCZ, 160) : null;
-        if (!rects) { showToast(t('export_impossible')); return; }
-        parts = BloxdSchemConverter.encodeChunkParts(sel.chunks, sel.width, sel.height, sel.length, baseName, rects);
-    } else {
-        parts = BloxdSchemConverter.encodeChunkParts(sel.chunks, sel.width, sel.height, sel.length, baseName,
-            [{ minX: 0, maxX: sel.nCX - 1, minZ: 0, maxZ: sel.nCZ - 1 }],
-            { filename: baseName + '.bloxdschem', partName: baseName });
-    }
+    const parts=BloxdSchemConverter.buildOutputs({name:baseName,grid:{chunks:sel.chunks,width:sel.width,height:sel.height,length:sel.length}},{mode});
+    for(const p of parts){const o=current.sourceOrigin||{x:0,y:0,z:0};p.ox+=o.x;p.oy+=o.y;p.oz+=o.z;if(o.x||o.y||o.z)p.filename=p.filename.replace(/(?:_x-?\d+(?:_y-?\d+)?_z-?\d+)?\.bloxdschem$/,`_x${p.ox}${p.oy?'_y'+p.oy:''}_z${p.oz}.bloxdschem`);}
     if (!parts.length) { showToast(t('noSelection')); return; }
     if (parts.length === 1) {
         downloadBlob(new Blob([parts[0].bytes], { type: 'application/octet-stream' }), parts[0].filename);
@@ -869,7 +874,7 @@ async function doExport(mode) {
     const lines = [t('export_guide'), ''];
     for (const p of parts) {
         zip.file(p.filename, p.bytes);
-        lines.push(`  • ${p.filename} → offset (${p.ox}, 0, ${p.oz})`);
+        lines.push(`  • ${p.filename} → offset (${p.ox}, ${p.oy}, ${p.oz})`);
     }
     zip.file('GUIDE.txt', lines.join('\n'));
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });

@@ -12,7 +12,7 @@ function gridOf(width, height, length, blocks) {
     return grid;
 }
 
-test('single-file mode keeps one file even above the 160-chunk limit', () => {
+test('exactly 200 chunks fits one valid file in single mode', () => {
     const blocks = [];
     for (let x = 0; x < 10; x++) for (let z = 0; z < 20; z++) blocks.push({ x: x * 32 + 1, z: z * 32 + 1 });
     const grid = gridOf(10 * 32, 32, 20 * 32, blocks);
@@ -20,27 +20,27 @@ test('single-file mode keeps one file even above the 160-chunk limit', () => {
     assert.equal(parts.length, 1);
     assert.equal(parts[0].filename, 'big.bloxdschem');
     assert.equal(parts[0].chunks, 200);
-    assert.equal(parts[0].oversized, true);
+    assert.equal(parts[0].oversized, false);
     const parsed = C.parseBloxdschemChunks(parts[0].bytes);
     assert.equal(parsed.totalBlocks, 200);
 });
 
-test('split mode stays under 160 chunks per part and covers every block', () => {
+test('split mode uses one file at exactly 200 chunks and covers every block', () => {
     const blocks = [];
     for (let x = 0; x < 10; x++) for (let z = 0; z < 20; z++) blocks.push({ x: x * 32 + 1, z: z * 32 + 1 });
     const grid = gridOf(10 * 32, 32, 20 * 32, blocks);
     const parts = C.buildOutputs({ name: 'big', grid }, { mode: 'split' });
-    assert.ok(parts.length >= 2);
+    assert.equal(parts.length, 1);
     let sum = 0;
     for (const part of parts) {
         assert.ok(part.chunks <= C.MAX_CHUNKS_PER_FILE, part.filename + ' has ' + part.chunks + ' chunks');
         const parsed = C.parseBloxdschemChunks(part.bytes);
         assert.ok(parsed.totalBlocks > 0);
         sum += parsed.totalBlocks;
-        const m = part.filename.match(/_x(-?\d+)_z(-?\d+)\.bloxdschem$/);
+        const m = part.filename.match(/big\.bloxdschem$/);
         assert.ok(m, part.filename);
-        assert.equal(+m[1], part.ox);
-        assert.equal(+m[2], part.oz);
+        assert.equal(part.ox, 0);
+        assert.equal(part.oz, 0);
     }
     assert.equal(sum, 200);
 });
@@ -58,7 +58,7 @@ test('partition follows dense areas instead of uniform squares', () => {
     assert.ok(rects.length <= 4, 'too many parts: ' + rects.length);
     for (const r of rects) {
         const area = (r.maxX - r.minX + 1) * (r.maxZ - r.minZ + 1);
-        assert.ok(area <= 4);
+        assert.ok(r.keys.length <= 4);
         assert.ok(r.minX >= 0 && r.maxX < 5 && r.minZ >= 0 && r.maxZ < 5);
     }
     // Les quatre colonnes non vides doivent être couvertes.
@@ -67,9 +67,9 @@ test('partition follows dense areas instead of uniform squares', () => {
     for (const key of ['0,0', '0,3', '1,0', '1,3']) assert.ok(covered.has(key), key + ' not covered');
 });
 
-test('partition is impossible when a single Y column exceeds the limit', () => {
+test('empty allocated Y columns require no output groups', () => {
     const chunks = { '0,0,0': new Int32Array(C.CHUNK_VOL) };
-    assert.equal(C.partitionGridChunks(chunks, 1, 161, 1, 160), null);
+    assert.deepEqual(C.partitionGridChunks(chunks, 1, 201, 1, 200), []);
 });
 
 test('chunk parser keeps per-chunk arrays and the legacy parser still works', () => {

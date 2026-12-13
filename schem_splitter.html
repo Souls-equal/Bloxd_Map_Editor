@@ -15,6 +15,7 @@
         <button class="tbtn primary" id="btn-import"><span>📂</span> Import .bloxdschem</button>
         <input id="file-input" type="file" accept=".bloxdschem,.schem,.bin" multiple style="display:none">
         <span class="tbtn-sep"></span>
+        <button class="tbtn success" id="btn-pack-map" title="Preserve all blocks, platforms and map coordinates; minimum file count">Pack full map (≤200 chunks/file)</button>
         <button class="tbtn" id="btn-detect"><span>✂️</span> Detect & Split</button>
         <button class="tbtn success" id="btn-download"><span>📦</span> Download ZIP</button>
     </div>
@@ -34,6 +35,7 @@
     <div id="info-panel"></div>
     <div id="drop-overlay"><div class="drop-msg">📥 Drop your .bloxdschem here</div></div>
 
+    <script src="chunk-policy.js"></script>
     <script defer src="terrain_editor_babylon.min.js"></script>
     <script defer src="vendor/jszip.min.js"></script>
     <script defer src="block_colors.js"></script>

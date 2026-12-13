@@ -72,7 +72,7 @@ const I18N = {
             "📂 <b>Import</b>: déposez un .schem (Sponge), .schematic (MCEdit) ou .litematic (Litematica)",
             "🔄 <b>Conversion</b>: automatique à l'import — l'axe Z est adapté à Bloxd",
             "🧱 <b>Blocs sans équivalent</b>: remplacés par de la Dirt — ajustables via Mappings (choix mémorisé)",
-            "📦 <b>Export</b>: découpage automatique au-delà de 160 chunks, ou choix d'un seul fichier",
+            "📦 Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
             "📄 <b>Parties _x…_z…</b>: refusionnées automatiquement par Schem Placer à l'import",
             "🖱️ <b>Clic gauche + glisser</b>: orbiter · <b>Clic droit</b>: déplacer (pan)",
             "🖥️ <b>Molette</b>: zoom",
@@ -85,7 +85,7 @@ const I18N = {
             "🖱️ <b>Clic</b>: basculer le chunk pointé (sans glisser).",
             "🗺️ <b>Vue du haut</b>: une cellule = une colonne (x,z) ; un clic sélectionne ou désélectionne tous ses chunks.",
             "📦 <b>Export</b>: uniquement les chunks sélectionnés, en un fichier ou un ZIP de parties.",
-            "📄 <b>Un seul fichier</b> possible au-delà de 160 chunks (pour un autre outil).",
+            "📦 Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
             "🖥️ <b>Molette</b>: zoom · <b>Clic droit + glisser</b>: déplacer la vue",
         ],
         help_terrain: [
@@ -206,7 +206,7 @@ const I18N = {
             "📂 <b>Import</b>: drop a .schem (Sponge), .schematic (MCEdit) or .litematic (Litematica)",
             "🔄 <b>Conversion</b>: automatic on import — the Z axis is adapted to Bloxd",
             "🧱 <b>Blocks with no equivalent</b>: replaced with Dirt — adjustable via Mappings (choice remembered)",
-            "📦 <b>Export</b>: automatic split above 160 chunks, or a single file if you prefer",
+            "📦 Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
             "📄 <b>_x…_z… parts</b>: automatically re-merged by Schem Placer on import",
             "🖱️ <b>Left-click + drag</b>: orbit · <b>Right-click</b>: pan",
             "🖥️ <b>Wheel</b>: zoom",
@@ -219,7 +219,7 @@ const I18N = {
             "🖱️ <b>Click</b>: toggle the chunk under the cursor (without dragging).",
             "🗺️ <b>Top view</b>: one cell = one column (x,z); a click selects or deselects all its chunks.",
             "📦 <b>Export</b>: only the selected chunks, as one file or a ZIP of parts.",
-            "📄 <b>One file</b> is possible above 160 chunks (for another tool).",
+            "📦 Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
             "🖥️ <b>Wheel</b>: zoom · <b>Right-click + drag</b>: pan",
         ],
     },
@@ -252,9 +252,9 @@ const I18N = {
         fmt_mc_t: ".schem · .schematic · .litematic",
         fmt_mc: "Minecraft 形式。Schem Converter だけが .bloxdschem に変換します。",
         converter_desc: "Minecraft（.schem / .schematic / .litematic）→ Bloxd 用 .bloxdschem。大きすぎると ZIP。",
-        help_converter: ["🔄 <b>一方通行</b>: Minecraft → Bloxd。.bloxdschem（大きすぎると ZIP）。","📂 <b>インポート</b>: .schem（Sponge）/ .schematic（MCEdit）/ .litematic（Litematica）をドロップ","🔄 <b>変換</b>: 読み込み時に自動 — Z軸はBloxd向けに調整","🧱 <b>対応なしブロック</b>: Dirtに置換 — 「ブロック対応」で調整可（保存される）","📦 <b>書き出し</b>: 160チャンク超は自動分割、または1ファイルも選択可","📄 <b>_x…_z… パーツ</b>: Schem Placerがインポート時に自動再結合","🖱️ <b>左クリック+ドラッグ</b>: 回転 · <b>右クリック</b>: パン","🖥️ <b>ホイール</b>: ズーム","🎮 <b>WASD/ZQSD</b>: 飛行 · <b>Space/Ctrl</b>: 上昇/下降 · <b>Shift</b>: ×2"],
+        help_converter: ["🔄 <b>一方通行</b>: Minecraft → Bloxd。.bloxdschem（大きすぎると ZIP）。","📂 <b>インポート</b>: .schem（Sponge）/ .schematic（MCEdit）/ .litematic（Litematica）をドロップ","🔄 <b>変換</b>: 読み込み時に自動 — Z軸はBloxd向けに調整","🧱 <b>対応なしブロック</b>: Dirtに置換 — 「ブロック対応」で調整可（保存される）","📦 空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。","📄 <b>_x…_z… パーツ</b>: Schem Placerがインポート時に自動再結合","🖱️ <b>左クリック+ドラッグ</b>: 回転 · <b>右クリック</b>: パン","🖥️ <b>ホイール</b>: ズーム","🎮 <b>WASD/ZQSD</b>: 飛行 · <b>Space/Ctrl</b>: 上昇/下降 · <b>Shift</b>: ×2"],
         chunk_tag: "選択", chunk_desc: "複数のチャンクを含む .bloxdschem を読み込み、3Dで確認しながら不要なチャンクを解除し、選択分だけを書き出します。",
-        help_chunk: ["📂 <b>入力</b>: .bloxdschem。各 32³ チャンクが3Dで枠線表示されます。","🖱️ <b>クリック</b>: カーソル下のチャンクを切替（ドラッグなし）。","🗺️ <b>上から見る</b>: 1セル = 1列 (x,z)。クリックで列全体のチャンクを一括切替。","📦 <b>書き出し</b>: 選択したチャンクのみを1ファイルまたは分割ZIPで出力。","📄 160チャンク超でも1ファイルにまとめられます（他ツール用）。","🖥️ <b>ホイール</b>: ズーム · <b>右クリック+ドラッグ</b>: パン"],
+        help_chunk: ["📂 <b>入力</b>: .bloxdschem。各 32³ チャンクが3Dで枠線表示されます。","🖱️ <b>クリック</b>: カーソル下のチャンクを切替（ドラッグなし）。","🗺️ <b>上から見る</b>: 1セル = 1列 (x,z)。クリックで列全体のチャンクを一括切替。","📦 <b>書き出し</b>: 選択したチャンクのみを1ファイルまたは分割ZIPで出力。","📦 空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。","🖥️ <b>ホイール</b>: ズーム · <b>右クリック+ドラッグ</b>: パン"],
     },
     ko: {
         brand_sub: "에디터 모음", settings: "설정", tab_home: "홈",
@@ -285,9 +285,9 @@ const I18N = {
         fmt_mc_t: ".schem · .schematic · .litematic",
         fmt_mc: "마인크래프트 형식. Schem Converter만 .bloxdschem으로 바꿉니다.",
         converter_desc: "마인크래프트(.schem / .schematic / .litematic) → Bloxd용 .bloxdschem. 너무 크면 ZIP.",
-        help_converter: ["🔄 <b>한 방향</b>: 마인크래프트 → Bloxd. .bloxdschem (너무 크면 ZIP).","📂 <b>가져오기</b>: .schem(Sponge) / .schematic(MCEdit) / .litematic(Litematica) 드롭","🔄 <b>변환</b>: 가져오기 시 자동 — Z축이 Bloxd에 맞게 조정됨","🧱 <b>대응 없는 블록</b>: Dirt로 대체 — 「블록 매핑」에서 조정(저장됨)","📦 <b>내보내기</b>: 160청크 초과 시 자동 분할, 또는 단일 파일 선택 가능","📄 <b>_x…_z… 파트</b>: Schem Placer에서 가져오면 자동 병합","🖱️ <b>좌클릭+드래그</b>: 회전 · <b>우클릭</b>: 팬","🖥️ <b>휠</b>: 줌","🎮 <b>WASD/ZQSD</b>: 비행 · <b>Space/Ctrl</b>: 상승/하강 · <b>Shift</b>: ×2"],
+        help_converter: ["🔄 <b>한 방향</b>: 마인크래프트 → Bloxd. .bloxdschem (너무 크면 ZIP).","📂 <b>가져오기</b>: .schem(Sponge) / .schematic(MCEdit) / .litematic(Litematica) 드롭","🔄 <b>변환</b>: 가져오기 시 자동 — Z축이 Bloxd에 맞게 조정됨","🧱 <b>대응 없는 블록</b>: Dirt로 대체 — 「블록 매핑」에서 조정(저장됨)","📦 파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.","📄 <b>_x…_z… 파트</b>: Schem Placer에서 가져오면 자동 병합","🖱️ <b>좌클릭+드래그</b>: 회전 · <b>우클릭</b>: 팬","🖥️ <b>휠</b>: 줌","🎮 <b>WASD/ZQSD</b>: 비행 · <b>Space/Ctrl</b>: 상승/하강 · <b>Shift</b>: ×2"],
         chunk_tag: "선택", chunk_desc: "여러 청크가 들어 있는 .bloxdschem을 불러와 3D로 확인하고, 제거할 청크를 해제한 뒤 선택된 부분만 내보냅니다.",
-        help_chunk: ["📂 <b>입력</b>: .bloxdschem. 각 32³ 청크가 3D 외곽선으로 표시됩니다.","🖱️ <b>클릭</b>: 커서 아래의 청크를 전환(드래그 없이).","🗺️ <b>상단 보기</b>: 한 셀 = 한 열 (x,z). 클릭하면 해당 열의 모든 청크가 한 번에 전환됩니다.","📦 <b>내보내기</b>: 선택한 청크만 단일 파일 또는 분할 ZIP으로 출력.","📄 160청크를 넘어도 단일 파일로 묶을 수 있습니다(다른 도구용).","🖥️ <b>휠</b>: 줌 · <b>우클릭+드래그</b>: 이동"],
+        help_chunk: ["📂 <b>입력</b>: .bloxdschem. 각 32³ 청크가 3D 외곽선으로 표시됩니다.","🖱️ <b>클릭</b>: 커서 아래의 청크를 전환(드래그 없이).","🗺️ <b>상단 보기</b>: 한 셀 = 한 열 (x,z). 클릭하면 해당 열의 모든 청크가 한 번에 전환됩니다.","📦 <b>내보내기</b>: 선택한 청크만 단일 파일 또는 분할 ZIP으로 출력.","📦 파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.","🖥️ <b>휠</b>: 줌 · <b>우클릭+드래그</b>: 이동"],
     },
     th: {
         brand_sub: "ชุดเครื่องมือแก้ไข", settings: "ตั้งค่า", tab_home: "หน้าแรก",
@@ -318,9 +318,9 @@ const I18N = {
         fmt_mc_t: ".schem · .schematic · .litematic",
         fmt_mc: "รูปแบบ Minecraft ใช้ได้แค่ Schem Converter ซึ่งแปลงเป็น .bloxdschem",
         converter_desc: "Minecraft (.schem / .schematic / .litematic) → .bloxdschem ใหญ่เกินจะได้ .zip",
-        help_converter: ["🔄 <b>ทางเดียว</b>: Minecraft → Bloxd ได้ .bloxdschem (ใหญ่เกินเป็น ZIP)","📂 <b>นำเข้า</b>: วางไฟล์ .schem (Sponge) / .schematic (MCEdit) / .litematic (Litematica)","🔄 <b>แปลง</b>: อัตโนมัติเมื่อนำเข้า — แกน Z ปรับให้เข้ากับ Bloxd","🧱 <b>บล็อกไม่มีตัวเทียบ</b>: แทนด้วย Dirt — ปรับได้ที่「การจับคู่บล็อก」(จดจำไว้)","📦 <b>ส่งออก</b>: แยกอัตโนมัติเมื่อเกิน 160 ชังก์ หรือเลือกไฟล์เดียวได้","📄 <b>ชิ้นส่วน _x…_z…</b>: Schem Placer รวมกลับอัตโนมัติเมื่อนำเข้า","🖱️ <b>คลิกซ้าย+ลาก</b>: หมุน · <b>คลิกขวา</b>: เลื่อน","🖥️ <b>ล้อ</b>: ซูม","🎮 <b>WASD/ZQSD</b>: บิน · <b>Space/Ctrl</b>: ขึ้น/ลง · <b>Shift</b>: ×2"],
+        help_converter: ["🔄 <b>ทางเดียว</b>: Minecraft → Bloxd ได้ .bloxdschem (ใหญ่เกินเป็น ZIP)","📂 <b>นำเข้า</b>: วางไฟล์ .schem (Sponge) / .schematic (MCEdit) / .litematic (Litematica)","🔄 <b>แปลง</b>: อัตโนมัติเมื่อนำเข้า — แกน Z ปรับให้เข้ากับ Bloxd","🧱 <b>บล็อกไม่มีตัวเทียบ</b>: แทนด้วย Dirt — ปรับได้ที่「การจับคู่บล็อก」(จดจำไว้)","📦 ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)","📄 <b>ชิ้นส่วน _x…_z…</b>: Schem Placer รวมกลับอัตโนมัติเมื่อนำเข้า","🖱️ <b>คลิกซ้าย+ลาก</b>: หมุน · <b>คลิกขวา</b>: เลื่อน","🖥️ <b>ล้อ</b>: ซูม","🎮 <b>WASD/ZQSD</b>: บิน · <b>Space/Ctrl</b>: ขึ้น/ลง · <b>Shift</b>: ×2"],
         chunk_tag: "เลือก", chunk_desc: "นำเข้า .bloxdschem ที่มีหลายชังก์ ดูใน 3D แล้วยกเลิกชังก์ที่ไม่ต้องการ ส่งออกเฉพาะส่วนที่เหลือ",
-        help_chunk: ["📂 <b>อินพุต</b>: .bloxdschem แต่ละชังก์ 32³ แสดงกรอบใน 3D","🖱️ <b>คลิก</b>: สลับชังก์ใต้เคอร์เซอร์ (ไม่ลาก)","🗺️ <b>มุมมองจากบน</b>: หนึ่งเซลล์ = หนึ่งคอลัมน์ (x,z) คลิกเพื่อสลับทั้งคอลัมน์","📦 <b>ส่งออก</b>: เฉพาะชังก์ที่เลือก ในไฟล์เดียวหรือ ZIP หลายส่วน","📄 รวมเป็นไฟล์เดียวได้แม้เกิน 160 ชังก์ (สำหรับเครื่องมืออื่น)","🖥️ <b>ล้อ</b>: ซูม · <b>คลิกขวา+ลาก</b>: เลื่อน"],
+        help_chunk: ["📂 <b>อินพุต</b>: .bloxdschem แต่ละชังก์ 32³ แสดงกรอบใน 3D","🖱️ <b>คลิก</b>: สลับชังก์ใต้เคอร์เซอร์ (ไม่ลาก)","🗺️ <b>มุมมองจากบน</b>: หนึ่งเซลล์ = หนึ่งคอลัมน์ (x,z) คลิกเพื่อสลับทั้งคอลัมน์","📦 <b>ส่งออก</b>: เฉพาะชังก์ที่เลือก ในไฟล์เดียวหรือ ZIP หลายส่วน","📦 ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)","🖥️ <b>ล้อ</b>: ซูม · <b>คลิกขวา+ลาก</b>: เลื่อน"],
     }
 };
 function detectLang() {
@@ -331,6 +331,8 @@ function detectLang() {
     } catch (e) {}
     return 'en';
 }
+for(const dict of Object.values(I18N))for(const key of Object.keys(dict))dict[key]=BloxdChunkPolicy.limitText(dict[key]);
+
 function getLang() {
     const stored = localStorage.getItem(LANG_KEY);
     if (stored && I18N[stored]) return stored;

@@ -12,10 +12,13 @@
     "bench:application": "node benchmarks/application.mjs",
     "validate": "npm run typecheck && npm run build:check && npm test && npm run test:browser",
     "bench:global": "node benchmarks/global-runner.mjs",
-    "report:global": "node tools/report-global.mjs"
+    "report:global": "node tools/report-global.mjs",
+    "bench:chunks": "node --expose-gc benchmarks/chunk-packing.mjs --isolated",
+    "report:chunks": "node tools/report-chunk-packing.mjs"
   },
   "devDependencies": {
     "@sparticuz/chromium": "131.0.1",
+    "avsc": "5.7.9",
     "esbuild": "0.25.12",
     "playwright-core": "1.56.1",
     "typescript": "5.9.3"

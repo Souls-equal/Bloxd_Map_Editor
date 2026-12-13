@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {environment} from '../tools/browser-env.mjs';
 import {optimizationBrowserTests} from './optimization-browser.mjs';
+import {chunkPackingBrowserTests} from './chunk-packing-browser.mjs';
 import {globalPreviewRegressions} from './global-browser.mjs';
 const env=await environment();const report=[];
 try {
@@ -111,5 +112,6 @@ try {
   }
   report.push({optimizationRegressions:await optimizationBrowserTests(env)});
   report.push({globalPreviewRegressions:await globalPreviewRegressions(env)});
+  report.push({chunkPackingRegressions:await chunkPackingBrowserTests(env)});
   await fs.writeFile('benchmarks/results/integration.json',JSON.stringify({date:new Date().toISOString(),browser:env.browser.version(),basePath:'/Bloxd_Map_Editor/',report},null,2)+'\n');
 } finally {await env.close();}

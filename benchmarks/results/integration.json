@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13T12:51:23.785Z",
+  "date": "2026-12-13T14:00:08.370Z",
   "browser": "131.0.6778.0",
   "basePath": "/Bloxd_Map_Editor/",
   "report": [
@@ -14,7 +14,7 @@
       "greedyIndices": 39684,
       "picking": true,
       "rebuildAndCancellation": true,
-      "exportBytes": 23546
+      "exportBytes": 23520
     },
     {
       "entry": "asset_placer.html",
@@ -77,6 +77,16 @@
         "splitterPreviewParityProgressAndDetection": true,
         "converterMaterialLifecycle": true
       }
+    },
+    {
+      "chunkPackingRegressions": [
+        "Schem Placer negative XYZ export/reimport, 201 chunks",
+        "Splitter sparse lossless full map + oversized component safety",
+        "Chunk Editor sparse bounds, selection and forced-single download",
+        "Converter real MCEdit -> forced-single 200+1 ZIP",
+        "Terrain actual sampler 225 occupied chunks -> 200+25; forceSingle enforced",
+        "Asset 12 matrix/rotation/scale cases and low-level strict cap"
+      ]
     }
   ]
 }

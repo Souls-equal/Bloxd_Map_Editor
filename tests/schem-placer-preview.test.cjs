@@ -17,6 +17,7 @@ vm.runInContext(fs.readFileSync(path.join(root, 'schem_placer-preview.js'), 'utf
 let placer = fs.readFileSync(path.join(root, 'schem_placer.js'), 'utf8');
 const last = placer.lastIndexOf('})();');
 placer = placer.slice(0, last) + 'window.__parseSchemForTest = parseSchem;\n' + placer.slice(last);
+context.BloxdChunkPolicy=require('../chunk-policy.js');
 vm.runInContext(placer, context);
 
 function canvas() {

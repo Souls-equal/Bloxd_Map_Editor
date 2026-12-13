@@ -92,13 +92,13 @@ window.I18N = {
             exportModeAll: "Entire scene (terrain + assets)",
             exportModeSelected: "Selected asset only (single schem)",
             exportModeSelectedHint: "Select an asset in the scene first to enable this option.",
-            exportForceSingleLabel: "📄 Force a single .bloxdschem file",
-            exportForceSingleDesc: "Exports everything as one schematic, without splitting. Useful for external tools. ⚠️ Bloxd.io will reject the file if it exceeds ~200 chunks: keep unchecked to import in-game.",
+            exportForceSingleLabel: "📄 Prefer one file (limit enforced)",
+            exportForceSingleDesc: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
             exportConfirmBtn: "⬇️ Download .bloxdschem",
             exportGenerating: "⏳ Generating schematic...",
             exportNoSelectionAlert: "Select an asset first.",
             exportZipMissing: "JSZip is missing: add the JSZip script tag to asset_placer.html to enable multi-file export.",
-            exportSplitTruncated: "Export truncated at safety limit (same policy as Terrain Editor). For larger scenes, export sections separately."
+            exportSplitTruncated: "Export aborted at safety limit; no partial map downloaded. Export sections separately."
         },
         fr: {
             library: "📚 Bibliothèque d'assets",
@@ -175,8 +175,8 @@ window.I18N = {
             exportModeAll: "Toute la scène (terrain + assets)",
             exportModeSelected: "Asset sélectionné uniquement (1 seul schem)",
             exportModeSelectedHint: "Sélectionne d'abord un asset dans la scène pour activer cette option.",
-            exportForceSingleLabel: "📄 Forcer un seul fichier .bloxdschem",
-            exportForceSingleDesc: "Exporte tout en un unique schématique, sans découpage. Utile pour des outils externes. ⚠️ Bloxd.io refusera ce fichier s'il dépasse ~200 chunks : garde la case décochée pour importer en jeu.",
+            exportForceSingleLabel: "📄 Préférer un fichier (limite appliquée)",
+            exportForceSingleDesc: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
             exportConfirmBtn: "⬇️ Télécharger le .bloxdschem",
             exportGenerating: "⏳ Génération du schématique...",
             exportNoSelectionAlert: "Sélectionne d'abord un asset.",
@@ -283,7 +283,7 @@ window.I18N = {
 
     t(key) {
         const dict = this.translations[this.lang] || this.translations.en;
-        return dict[key] || this.translations.en[key] || key;
+        return BloxdChunkPolicy.limitText(dict[key] || this.translations.en[key] || key);
     }
 };
 /* ═══════════════════════════════════════════════════════════════ */
@@ -441,7 +441,8 @@ window.I18N = {
                 const cy = readAvroInt(buf, off);
                 const cz = readAvroInt(buf, off);
                 const rle = readAvroBytes(buf, off);
-                const arr = decodeChunkRLE(rle);
+                const arr = BloxdChunkPolicy.decodeRLE(rle);
+                if (!arr) continue;
 
                 let nonAir = 0;
                 for (let k = 0; k < arr.length; k++) if (arr[k] !== AIR_ID) nonAir++;
@@ -702,47 +703,10 @@ window.I18N = {
             });
         }
 
-        const parts = [];
-        parts.push(new Uint8Array([0, 0, 0, 0]));
-        parts.push(writeAvroString(name));
-        parts.push(writeAvroInt(0));
-        parts.push(writeAvroInt(0));
-        parts.push(writeAvroInt(0));
-        parts.push(writeAvroInt(sizeX));
-        parts.push(writeAvroInt(sizeY));
-        parts.push(writeAvroInt(sizeZ));
-
-        const nCX = Math.round(sizeX / CHUNK);
-        const nCY = Math.round(sizeY / CHUNK);
-        const nCZ = Math.round(sizeZ / CHUNK);
-        const airRle = encodeChunkRLE(new Int32Array(CHUNK_VOL));
-        const allChunkKeys = [];
-        for (let cx = 0; cx < nCX; cx++) {
-            for (let cy = 0; cy < nCY; cy++) {
-                for (let cz = 0; cz < nCZ; cz++) {
-                    allChunkKeys.push(cx + "," + cy + "," + cz);
-                }
-            }
-        }
-        const totalChunks = allChunkKeys.length;
-        parts.push(writeAvroInt(totalChunks));
-        for (const key of allChunkKeys) {
-            const [cx, cy, cz] = key.split(",").map(Number);
-            parts.push(writeAvroInt(cx));
-            parts.push(writeAvroInt(cy));
-            parts.push(writeAvroInt(cz));
-            const cArr = worldChunks.get(key);
-            parts.push(writeAvroBytes(cArr ? encodeChunkRLE(cArr) : airRle));
-        }
-        parts.push(writeAvroInt(0));
-
-        const bytes = concatBytes(parts);
-        return {
-            bytes,
-            origin: { x: worldMinX, y: worldMinY, z: worldMinZ },
-            size: { x: sizeX, y: sizeY, z: sizeZ },
-            totalChunks
-        };
+        const outputs=BloxdChunkPolicy.buildOutputs(worldChunks,{x:sizeX,y:sizeY,z:sizeZ},name);
+        return {bytes:outputs.length===1?outputs[0].bytes:null,outputs,
+            origin:{x:worldMinX,y:worldMinY,z:worldMinZ},size:{x:sizeX,y:sizeY,z:sizeZ},
+            totalChunks:outputs.reduce((n,p)=>n+p.chunks,0)};
     }
 
     const BLOCK_COLORS = { /* ... same as before ... */ 
