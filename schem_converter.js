@@ -295,7 +295,7 @@ function initPreview() {
 }
 
 function clearPreview() {
-    if (previewMesh) { previewMesh.dispose(); previewMesh = null; }
+    if (previewMesh) { previewMesh.dispose(false, true); previewMesh = null; }
     buildJob = null;
     currentPreviewResult = null;
 }
