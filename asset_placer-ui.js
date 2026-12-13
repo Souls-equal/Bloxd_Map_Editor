@@ -2137,9 +2137,9 @@ window.Exporter = class Exporter {
         assetCells.clear(); // priorités déjà résolues dans les chunks
 
         const outputs = BloxdChunkPolicy.buildOutputs(chunks,
-            {x:gMaxX-gMinX,y:sizeY,z:gMaxZ-gMinZ}, 'scene');
-        const files = outputs.map((p,i) => ({name:outputs.length===1?'full.bloxdschem':`${i+1}_[${anchor.x},${anchor.y},${anchor.z}].bloxdschem`,
-            bytes:p.bytes,posX:anchor.x,posY:anchor.y,posZ:anchor.z,chunkCount:p.chunks}));
+            {x:gMaxX-gMinX,y:sizeY,z:gMaxZ-gMinZ}, 'scene', {forceSingle});
+        const files = outputs.map((p,i) => ({name:`${i+1}_[${anchor.x+p.ox},${anchor.y+p.oy},${anchor.z+p.oz}].bloxdschem`,
+            bytes:p.bytes,posX:anchor.x+p.ox,posY:anchor.y+p.oy,posZ:anchor.z+p.oz,chunkCount:p.coveredChunks}));
         const totalChunks=files.reduce((n,f)=>n+f.chunkCount,0);
         return {mode:files.length>1?'split':'single',anchor,files,totalChunks,stats,
             elapsedMs:Math.round(performance.now()-t0)};
@@ -2155,7 +2155,7 @@ window.Exporter = class Exporter {
         const foldername = options.foldername || 'schematics_decoupes';
 
         if (result.mode === 'single') {
-            this._downloadBinary(result.files[0].bytes, `${filename}.bloxdschem`, 'application/octet-stream');
+            this._downloadBinary(result.files[0].bytes, `${filename}_[${result.files[0].posX},${result.files[0].posY},${result.files[0].posZ}].bloxdschem`, 'application/octet-stream');
             return;
         }
 
@@ -2171,7 +2171,7 @@ window.Exporter = class Exporter {
         const zip = new window.JSZip();
         const schemFolder = zip.folder(foldername);
 
-        let guideTxt=`Maximum ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE} meaningful chunks per file.\nPaste ALL parts at the SAME anchor (${anchor.x}, ${anchor.y}, ${anchor.z}).\n\n`;
+        let guideTxt=`Maximum ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE} covered chunks per file, including air.\nPaste each part at its listed XYZ position, relative to anchor (${anchor.x}, ${anchor.y}, ${anchor.z}).\n\n`;
         files.forEach(f => {
             schemFolder.file(f.name, f.bytes);
             const short = f.name.replace(/\.bloxdschem$/i, '');

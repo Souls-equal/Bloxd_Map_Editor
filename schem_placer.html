@@ -132,7 +132,7 @@
                     <label class="chk"><input type="checkbox" id="export-coords" checked> <span data-i18n="export_coords">Ajouter les coordonnées _x…_z… dans les noms</span></label>
                 </div>
                 <div class="form-row inline">
-                    <label class="chk"><input type="checkbox" id="export-single"> <span data-i18n="export_single">Préférer un fichier (limite appliquée)</span></label>
+                    <label class="chk"><input type="checkbox" id="export-single"> <span data-i18n="export_single">Forcer un fichier (refus au-delà de la limite)</span></label>
                 </div>
                 <div class="form-row">
                     <div id="export-mode-hint" class="small"></div>
@@ -150,7 +150,7 @@
                 <div style="display:flex;flex-direction:column;gap:10px;margin:14px 0;">
                     <button class="tbtn primary" id="btn-me-single" style="justify-content:flex-start;padding:12px 14px;gap:10px;">
                         <span data-i18n="me_single">📄 Un seul schem</span>
-                        <div class="small" data-i18n="me_single_sub" style="font-weight:normal;opacity:.85;font-size:11px;">Tout fusionné en UN .bloxdschem, jamais découpé. Bloxd peut le refuser s'il est trop grand.</div>
+                        <div class="small" data-i18n="me_single_sub" style="font-weight:normal;opacity:.85;font-size:11px;">Un seul fichier, refusé au-delà de 200 chunks couverts, air compris.</div>
                     </button>
                     <button class="tbtn" id="btn-me-separate" style="justify-content:flex-start;padding:12px 14px;gap:10px;">
                         <span data-i18n="me_separate">📑 Plusieurs schems (séparés)</span>
@@ -158,7 +158,7 @@
                     </button>
                     <button class="tbtn" id="btn-me-autosplit" style="justify-content:flex-start;padding:12px 14px;gap:10px;">
                         <span data-i18n="me_autosplit">✂️ Fusion + découpe auto</span>
-                        <div class="small" data-i18n="me_autosplit_sub" style="font-weight:normal;opacity:.85;font-size:11px;">Fusionne tout, puis un .zip de parties si > 200 chunks (limite Bloxd). À charger en jeu au même Y.</div>
+                        <div class="small" data-i18n="me_autosplit_sub" style="font-weight:normal;opacity:.85;font-size:11px;">Fusionne puis découpe en régions de 200 chunks couverts maximum, air compris. Coller chaque partie à sa position XYZ indiquée.</div>
                     </button>
                 </div>
                 <div class="modal-buttons"><button class="tbtn" id="btn-me-cancel" data-i18n="cancel">Annuler</button></div>

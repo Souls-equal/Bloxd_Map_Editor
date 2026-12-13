@@ -153,7 +153,7 @@ window.I18N = {
             formatTitle: "Quel fichier pour quoi ?",
             formatLead: "Trois formats différents. Les mélanger est la cause n°1 des erreurs.",
             formatBloxd: "fichier du jeu. Charge-le avec //schematic load nom (sans l'extension).",
-            formatZip: "seulement si le monde est trop grand : plusieurs .bloxdschem + un guide. Charge chaque partie au même Y.",
+            formatZip: "seulement si le monde est trop grand : plusieurs .bloxdschem + un guide. Colle chaque partie à sa position XYZ indiquée.",
             formatJson: "sauvegarde pour rééditer ici. Bloxd ne charge pas ce fichier.",
             formatMc: "Minecraft (.schem, .schematic, .litematic) : d'abord Schem Converter, qui produit un .bloxdschem.",
             formatDownloadHint: "Petit monde → 1 .bloxdschem. Monde trop grand → un .zip. Le .json n'est pas inclus : c'est le bouton en dessous.",
@@ -166,7 +166,7 @@ window.I18N = {
             modalIngameTitle: "En jeu",
             modalIngame1: "Place le .bloxdschem dans le dossier schématiques de Bloxd.",
             modalIngame2: "Ouvre le tchat et tape //schematic load nomdufichier (sans .bloxdschem).",
-            modalIngame3: "Si tu as un .zip : ouvre-le, lis le guide, et charge chaque partie en restant à la même hauteur Y. Sinon les morceaux se décalent.",
+            modalIngame3: "Si tu as un .zip : ouvre-le, lis le guide, et colle chaque partie à sa position XYZ indiquée.",
             
             secBiomes: "Biomes (cliquer pour défaut)",
             secZones: "Zones du terrain", zoneHint: "Créez des zones adjacentes pour construire un grand monde sans faire laguer. Seule la zone active est chargée.",
@@ -244,8 +244,8 @@ window.I18N = {
             ruleYMaxTip: "Couche haute : altitude maximale où ce biome apparaît toujours",
             ruleLocked: "Prioritaire (bloque la peinture)",
             maxHWarning: "⚠️ Au-delà de 400, l'export sera plus lourd et plus lent en jeu (déconseillé).",
-            modalSingleFile: "📄 Préférer un fichier (limite appliquée)",
-            modalSingleFileDesc: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+            modalSingleFile: "📄 Forcer un fichier (refus au-delà de la limite)",
+            modalSingleFileDesc: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
             toolSphere: "<i class=\"fas fa-globe\"></i><span>Sphère</span>",
             toolSphereTitle: "Poser une sphère (dôme) de terrain — taille réglable ci-dessous",
             toolBox: "<i class=\"fas fa-cube\"></i><span>Pavé</span>",
@@ -287,7 +287,7 @@ window.I18N = {
             presetSaved: "Preset sauvegardé avec succès : ",
             errSchemGen: "Erreur lors de la création du fichier .bloxdschem.",
             
-            guideSplitHeader: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+            guideSplitHeader: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
             readmeHeader: "# 📦 Projet Terrain Bloxd.io Personnalisé\nGénéré depuis l'application **Bloxd Terrain Editor**\n\n## 🚀 Contenu de l'archive\n- `generate_terrain.py` : Script de génération configuré avec vos paramètres exacts et biomes.\n- `bloxd_format.py` : Moteur d'écriture binaire Avro (.bloxdschem).\n- `nameToId.json` : Table de mapping des ID de blocs Bloxd.io.\n\n## 🛠️ Comment générer votre carte sur votre ordinateur\n1. Assurez-vous d'avoir Python 3 installé avec `numpy` :\n   ```bash\n   pip install numpy\n   ```\n2. Exécutez le générateur :\n   ```bash\n   python generate_terrain.py\n   ```\n3. Un fichier **`custom_terrain.bloxdschem`** sera généré en quelques secondes.\n\n## 🎮 Comment importer dans Bloxd.io\n1. Lancez Bloxd.io dans votre navigateur (mode Créatif ou serveur Worlds avec permissions).\n2. Placez le fichier `custom_terrain.bloxdschem` dans vos schématiques.\n3. Chargez le schématique en jeu via la commande :\n   `//schematic load custom_terrain`\n\nProfitez de votre nouveau monde Bloxd ! 🌟\n",
             directGuideContent: "============================================================\n📦 GUIDE D'IMPORTATION DIRECTE DANS BLOXD.IO\n============================================================\n\nFélicitations ! Votre monde a été généré en direct par Bloxd Terrain Editor sans avoir besoin de code Python.\nLe fichier schématique prêt à l'emploi est situé dans le dossier \"schematics\" :\n👉 monde_personnalise.bloxdschem\n\nMODE D'EMPLOI EN 3 ÉTAPES SIMPLES :\n1. Lancez Bloxd.io dans votre navigateur internet.\n2. Placez le fichier \"monde_personnalise.bloxdschem\" dans votre dossier de schématiques Bloxd (ou utilisez un proxy/mod compatible).\n3. Ouvrez le tchat en jeu et tapez la commande :\n   //schematic load monde_personnalise\n\nEt voilà ! Votre terrain apparaîtra instantanément dans le jeu.\n============================================================\nNote pour les développeurs : Si vous préférez exécuter les scripts manuellement, \nils sont conservés dans le dossier \"options_avancees_python/\".\n"
         },
@@ -358,7 +358,7 @@ window.I18N = {
             formatTitle: "Which file is which?",
             formatLead: "Three different formats. Mixing them up is the #1 reason imports fail.",
             formatBloxd: "the game file. Load it with //schematic load name (no extension).",
-            formatZip: "only when the world is too big: several .bloxdschem files plus a guide. Load each part at the same Y.",
+            formatZip: "only when the world is too big: several .bloxdschem files plus a guide. Paste each part at its listed XYZ position.",
             formatJson: "a save so you can edit again here. Bloxd cannot load this file.",
             formatMc: "Minecraft (.schem, .schematic, .litematic): use Schem Converter first. It outputs a .bloxdschem.",
             formatDownloadHint: "Small world → 1 .bloxdschem. Too big → a .zip. The .json is not included: that's the button below.",
@@ -371,7 +371,7 @@ window.I18N = {
             modalIngameTitle: "In game",
             modalIngame1: "Put the .bloxdschem in Bloxd's schematics folder.",
             modalIngame2: "Open chat and type //schematic load filename (without .bloxdschem).",
-            modalIngame3: "If you got a .zip: open it, read the guide, and load each part while staying at the same Y. Otherwise the pieces shift.",
+            modalIngame3: "If you got a .zip: open it, read the guide, and paste each part at its listed XYZ position.",
             
             secBiomes: "Biomes (click for default)",
             secZones: "Terrain zones", zoneHint: "Create adjacent zones to build a large world without lag. Only the active zone is loaded.",
@@ -442,8 +442,8 @@ window.I18N = {
             ruleYMaxTip: "Upper layer: maximum altitude where this biome always appears",
             ruleLocked: "Priority (blocks painting)",
             maxHWarning: "⚠️ Above 400, the export gets heavier and slower in game (not recommended).",
-            modalSingleFile: "📄 Prefer one file (limit enforced)",
-            modalSingleFileDesc: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+            modalSingleFile: "📄 Force one file (reject above limit)",
+            modalSingleFileDesc: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
             toolSphere: "<i class=\"fas fa-globe\"></i><span>Sphere</span>",
             toolSphereTitle: "Place a terrain sphere (dome) — size adjustable below",
             toolBox: "<i class=\"fas fa-cube\"></i><span>Box</span>",
@@ -485,7 +485,7 @@ window.I18N = {
             presetSaved: "Preset saved successfully: ",
             errSchemGen: "Error generating .bloxdschem file.",
             
-            guideSplitHeader: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+            guideSplitHeader: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
             readmeHeader: "# 📦 Custom Bloxd.io Terrain Project\nGenerated from **Bloxd Terrain Editor**\n\n## 🚀 Archive Contents\n- `generate_terrain.py`: Generation script configured with your exact parameters and biomes.\n- `bloxd_format.py`: Avro (.bloxdschem) binary schematic writer.\n- `nameToId.json`: Block mapping table for Bloxd.io block IDs.\n\n## 🛠️ How to generate the map locally on your computer\n1. Make sure Python 3 is installed along with `numpy`:\n   ```bash\n   pip install numpy\n   ```\n2. Run the generator script:\n   ```bash\n   python generate_terrain.py\n   ```\n3. A **`custom_terrain.bloxdschem`** file will be generated in seconds.\n\n## 🎮 How to import into Bloxd.io\n1. Launch Bloxd.io in your web browser (Creative mode or Worlds with build permissions).\n2. Place `custom_terrain.bloxdschem` into your schematic folder.\n3. Load the schematic in game using the chat command:\n   `//schematic load custom_terrain`\n\nEnjoy your new Bloxd world! 🌟\n",
             directGuideContent: "============================================================\n📦 DIRECT BLOXD.IO IMPORT GUIDE\n============================================================\n\nCongratulations! Your world was generated live by Bloxd Terrain Editor without needing Python code.\nThe ready-to-use schematic file is located inside the \"schematics\" folder:\n👉 monde_personnalise.bloxdschem\n\nSIMPLE 3-STEP USER GUIDE:\n1. Launch Bloxd.io in your web browser.\n2. Place the file \"monde_personnalise.bloxdschem\" into your Bloxd schematics folder (or use a compatible proxy/mod).\n3. Open chat in game and type the command:\n   //schematic load monde_personnalise\n\nThat's it! Your terrain will appear immediately in game.\n============================================================\nNote for developers: If you prefer running Python scripts manually,\nthey are preserved inside the \"options_avancees_python/\" folder.\n"
         },
@@ -532,7 +532,7 @@ window.I18N = {
             biomePlain:"平原",biomeForest:"森林",biomeSand:"砂浜",biomeMountain:"山地",biomeSnow:"雪",biomeDesert:"メサ",biomeVolcano:"火山",
             ruleActive:"有効（高度ルール）",ruleYMinTip:"下層：最低高度",ruleYMaxTip:"上層：最高高度",ruleLocked:"優先（ペイント禁止）",
             maxHWarning:"⚠️ 400を超えるとエクスポートが重く遅くなります。",
-            modalSingleFile:"📄 .bloxdschem を1ファイルに強制（分割しない）",modalSingleFileDesc:"空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
+            modalSingleFile:"📄 .bloxdschem を1ファイルに強制（分割しない）",modalSingleFileDesc:"空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",
             toolSphere:"<i class=\"fas fa-globe\"></i><span>球</span>",toolSphereTitle:"地形の球を配置",
             toolBox:"<i class=\"fas fa-cube\"></i><span>箱</span>",toolBoxTitle:"地形の箱を配置",
             secStampParams:"形状サイズ",labelStampW:"幅 (X)",labelStampD:"奥行 (Z)",labelStampH:"高さ (+/-)",
@@ -559,7 +559,7 @@ window.I18N = {
             coachStep3:"下でファイルを選ぶ：ゲーム用は .bloxdschem、続きは .json。",
             formatTitle:"どのファイル？",formatLead:"3つの形式があります。混ぜると失敗します。",
             formatBloxd:"ゲーム用ファイル。//schematic load 名前（拡張子なし）で読み込みます。",
-            formatZip:"ワールドが大きすぎるときだけ。複数の .bloxdschem とガイド。各パーツは同じ Y で読み込みます。",
+            formatZip:"ワールドが大きすぎるときだけ。複数の .bloxdschem とガイド。各パーツは指定のXYZ座標で貼り付けます。",
             formatJson:"ここで編集を再開するための保存。Bloxd は読めません。",
             formatMc:"Minecraft（.schem / .schematic / .litematic）は先に Schem Converter。.bloxdschem が出力されます。",
             formatDownloadHint:"小さいワールド → .bloxdschem 1つ。大きすぎる → .zip。.json は下のボタンです。",
@@ -569,7 +569,7 @@ window.I18N = {
             modalIngameTitle:"ゲーム内",
             modalIngame1:".bloxdschem を Bloxd のスケマフォルダに置きます。",
             modalIngame2:"チャットで //schematic load ファイル名（.bloxdschem なし）。",
-            modalIngame3:".zip の場合はガイドを読み、同じ高さ Y のまま各パーツを読み込みます。Y が変わるとずれます。",
+            modalIngame3:".zip の場合はガイドを読み、各パーツを指定のXYZ座標で貼り付けます。",
             errSchemGen:".bloxdschem生成エラー。"
         },
         ko: {
@@ -615,7 +615,7 @@ window.I18N = {
             biomePlain:"평원",biomeForest:"숲",biomeSand:"모래/해변",biomeMountain:"산악",biomeSnow:"눈",biomeDesert:"메사",biomeVolcano:"화산",
             ruleActive:"활성 (높이 규칙)",ruleYMinTip:"하층: 최소 고도",ruleYMaxTip:"상층: 최대 고도",ruleLocked:"우선 (페인트 차단)",
             maxHWarning:"⚠️ 400 초과 시 내보내기가 느려집니다.",
-            modalSingleFile:"📄 .bloxdschem 1개로 강제 (분할 안 함)",modalSingleFileDesc:"파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
+            modalSingleFile:"📄 .bloxdschem 1개로 강제 (분할 안 함)",modalSingleFileDesc:"공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",
             toolSphere:"<i class=\"fas fa-globe\"></i><span>구</span>",toolSphereTitle:"지형 구 배치",
             toolBox:"<i class=\"fas fa-cube\"></i><span>상자</span>",toolBoxTitle:"지형 상자 배치",
             secStampParams:"모양 크기",labelStampW:"너비 (X)",labelStampD:"깊이 (Z)",labelStampH:"높이 (+/-)",
@@ -642,7 +642,7 @@ window.I18N = {
             coachStep3:"아래에서 파일을 고르세요. 게임용은 .bloxdschem, 이어하기는 .json.",
             formatTitle:"어떤 파일인가요?",formatLead:"형식이 세 가지입니다. 섞으면 실패합니다.",
             formatBloxd:"게임 파일입니다. //schematic load 이름 (확장자 없이)으로 불러옵니다.",
-            formatZip:"월드가 너무 클 때만. 여러 .bloxdschem과 안내. 각 파트는 같은 Y에서 불러오세요.",
+            formatZip:"월드가 너무 클 때만. 여러 .bloxdschem과 안내. 각 파트를 지정된 XYZ 좌표에 붙여 넣으세요.",
             formatJson:"여기서 다시 편집하는 저장입니다. Bloxd는 읽지 못합니다.",
             formatMc:"마인크래프트(.schem / .schematic / .litematic)는 먼저 Schem Converter. .bloxdschem이 나옵니다.",
             formatDownloadHint:"작은 월드 → .bloxdschem 1개. 너무 크면 → .zip. .json은 아래 버튼입니다.",
@@ -652,7 +652,7 @@ window.I18N = {
             modalIngameTitle:"게임 안에서",
             modalIngame1:".bloxdschem을 Bloxd 스케매 폴더에 넣으세요.",
             modalIngame2:"채팅에 //schematic load 파일이름 (.bloxdschem 없이).",
-            modalIngame3:".zip이면 안내를 읽고, 같은 높이 Y에서 각 파트를 불러오세요. Y가 바뀌면 어긋납니다.",
+            modalIngame3:".zip이면 안내를 읽고, 각 파트를 지정된 XYZ 좌표에 붙여 넣으세요.",
             errSchemGen:".bloxdschem 생성 오류."
         },
         th: {
@@ -698,7 +698,7 @@ window.I18N = {
             biomePlain:"ทุ่งราบ",biomeForest:"ป่า",biomeSand:"หาดทราย",biomeMountain:"ภูเขา",biomeSnow:"หิมะ",biomeDesert:"เมซา",biomeVolcano:"ภูเขาไฟ",
             ruleActive:"ใช้งาน (กฎความสูง)",ruleYMinTip:"ชั้นล่าง: ความสูงต่ำสุด",ruleYMaxTip:"ชั้นบน: ความสูงสูงสุด",ruleLocked:"ลำดับความสำคัญ (บล็อกการวาด)",
             maxHWarning:"⚠️ เกิน 400 จะทำให้การส่งออกช้าลง",
-            modalSingleFile:"📄 บังคับ .bloxdschem ไฟล์เดียว (ไม่แบ่ง)",modalSingleFileDesc:"ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
+            modalSingleFile:"📄 บังคับ .bloxdschem ไฟล์เดียว (ไม่แบ่ง)",modalSingleFileDesc:"แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
             toolSphere:"<i class=\"fas fa-globe\"></i><span>ทรงกลม</span>",toolSphereTitle:"วางทรงกลมภูมิประเทศ",
             toolBox:"<i class=\"fas fa-cube\"></i><span>กล่อง</span>",toolBoxTitle:"วางกล่องภูมิประเทศ",
             secStampParams:"ขนาดรูปร่าง",labelStampW:"ความกว้าง (X)",labelStampD:"ความลึก (Z)",labelStampH:"ความสูง (+/-)",
@@ -725,7 +725,7 @@ window.I18N = {
             coachStep3:"ด้านล่าง เลือกไฟล์ให้ถูก: .bloxdschem สำหรับเกม, .json เพื่อทำต่อ",
             formatTitle:"ไฟล์ไหนใช้ทำอะไร?",formatLead:"มี 3 รูปแบบ อย่าปนกัน ไม่งั้นใช้ไม่ได้",
             formatBloxd:"ไฟล์ของเกม โหลดด้วย //schematic load ชื่อ (ไม่ใส่นามสกุล)",
-            formatZip:"เฉพาะเมื่อโลกใหญ่เกิน: หลายไฟล์ .bloxdschem พร้อมคู่มือ โหลดแต่ละส่วนที่ความสูง Y เดิม",
+            formatZip:"เฉพาะเมื่อโลกใหญ่เกิน: หลายไฟล์ .bloxdschem พร้อมคู่มือ โหลดแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
             formatJson:"ไฟล์เซฟเพื่อแก้ต่อที่นี่ Bloxd โหลดไม่ได้",
             formatMc:"Minecraft (.schem / .schematic / .litematic): ใช้ Schem Converter ก่อน จะได้ .bloxdschem",
             formatDownloadHint:"โลกเล็ก → .bloxdschem 1 ไฟล์ ใหญ่เกิน → .zip ส่วน .json คือปุ่มด้านล่าง",
@@ -735,7 +735,7 @@ window.I18N = {
             modalIngameTitle:"ในเกม",
             modalIngame1:"วางไฟล์ .bloxdschem ในโฟลเดอร์สเคมาของ Bloxd",
             modalIngame2:"เปิดแชทแล้วพิมพ์ //schematic load ชื่อไฟล์ (ไม่ใส่ .bloxdschem)",
-            modalIngame3:"ถ้าได้ .zip: เปิดอ่านคู่มือ แล้วโหลดแต่ละส่วนโดยอยู่ที่ความสูง Y เดิม ไม่งั้นชิ้นส่วนจะเหลื่อม",
+            modalIngame3:"ถ้าได้ .zip: เปิดอ่านคู่มือ แล้วโหลดแต่ละส่วนโดยอยู่ตามพิกัด XYZ ที่ระบุ ไม่งั้นชิ้นส่วนจะเหลื่อม",
             errSchemGen:"ข้อผิดพลาดในการสร้าง .bloxdschem"
         }
     }
@@ -965,7 +965,7 @@ class TerrainGenerator {
             shapeMode: 'square',
             gridResolution: 256, // Résolution de la grille globale (96/128/256)
             pixelatedExport: false, // Export en gros blocs texturés (effet pixelisé) au lieu du lissage bilinéaire
-            forceSingleSchem: false, // Forcer l'export en un seul .bloxdschem (pour outils externes, dépasse la limite Bloxd)
+            forceSingleSchem: false, // Reject if the full spatial frame exceeds 200 chunks.
             viewportMode: 'global', // Mode unique : grille globale (le "Focus Écran Dynamique" a été retiré ;
             // le détail au zoom est désormais assuré par les chunks 16x16 chargés à la demande, cf. getDetailChunk)
             seed: 54321,
@@ -2634,8 +2634,8 @@ def rle_encode_vectorized(arr_1d):
 def main():
     import time
     t_start = time.time()
-    tiles_x = WORLD_SIZE_X // CHUNK
-    tiles_z = WORLD_SIZE_Z // CHUNK
+    tiles_x = (WORLD_SIZE_X + CHUNK - 1) // CHUNK
+    tiles_z = (WORLD_SIZE_Z + CHUNK - 1) // CHUNK
     water_id = block_id(WATER_BLOCK)
     
     y_lo = min(BASE_Y, MIN_HEIGHT, SEA_Y)
@@ -2698,6 +2698,10 @@ def main():
                     block_arr = np.where(is_top, top3, block_arr)
                     block_arr = np.where(is_water, water_id, block_arr)
 
+                    valid_x = tx*CHUNK + np.arange(CHUNK) < WORLD_SIZE_X
+                    valid_z = tz*CHUNK + np.arange(CHUNK) < WORLD_SIZE_Z
+                    block_arr = np.where((valid_x[:, None] & valid_z[None, :])[:, :, None], block_arr, 0)
+
                     if not block_arr.any():
                         continue
 
@@ -2714,8 +2718,10 @@ def main():
 
     dt = time.time() - t_start
     size_mb = os.path.getsize(OUTPUT_PATH) / (1024 * 1024) if os.path.exists(OUTPUT_PATH) else 0
-    print(f"Files: {writer.file_count}. Paste ALL parts at the SAME anchor; no more than ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE} chunks per file.")
-    print(f"✅ Terminé en {dt:.1f}s ! Fichier créé : {OUTPUT_PATH} ({size_mb:.2f} Mo, {chunks_done} chunks écrits)")
+    print(f"Files: {writer.file_count}. Paste each part at the XYZ offset in its filename; no more than ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE} covered chunks per file (including air).")
+    for part in writer.parts:
+        print(f"{part['filename']}: XYZ {part['offset']}, {part['covered_chunks']} covered chunks")
+    print(f"✅ Terminé en {dt:.1f}s ! {writer.file_count} files, {chunks_done} occupied chunks")
 
 if __name__ == "__main__":
     main()
@@ -2939,7 +2945,7 @@ if __name__ == "__main__":
 
         const size={x:exportSizeX,y:nYChunks*CHUNK,z:exportSizeZ};
         if(sink?.setSize)sink.setSize(size);
-        const stream=sink||BloxdChunkPolicy.createStream('monde', size);
+        const stream=sink||BloxdChunkPolicy.createStream('monde', size,{forceSingle:this.config.forceSingleSchem});
             for (let tx = 0; tx < tilesX; tx++) {
                 const worldX0 = minX + tx * CHUNK;
                 for (let tz = 0; tz < tilesZ; tz++) {
@@ -3007,7 +3013,7 @@ if __name__ == "__main__":
         if(sink)return null;
         const parts=stream.finish();
         const out=parts.length?parts[0].bytes:new Uint8Array(0);
-        out.splitFiles=parts.map(p=>({name:p.filename,bytes:p.bytes,offsetX:p.ox,offsetZ:p.oz}));
+        out.splitFiles=parts.map(p=>({name:p.filename,bytes:p.bytes,offsetX:p.ox,offsetY:p.oy,offsetZ:p.oz}));
         return out;
     }
 
@@ -6745,7 +6751,8 @@ class UIManager {
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement("a");
                     a.href = url;
-                    a.download = `${filename}.bloxdschem`;
+                    const part=schemBytes.splitFiles[0];
+                    a.download = `${filename}_[${anchorX+(part.offsetX||0)},${anchorY+(part.offsetY||0)},${anchorZ+(part.offsetZ||0)}].bloxdschem`;
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -6757,11 +6764,11 @@ class UIManager {
                     const zip = new JSZipLib();
                     const schemFolder = zip.folder(foldername);
                     let guideTxt=(window.t?window.t('guideSplitHeader'):'Maximum '+BloxdChunkPolicy.MAX_CHUNKS_PER_FILE+' chunks per file.')+'\n';
-                    guideTxt+=`ALL parts: paste at the SAME anchor (${anchorX}, ${anchorY}, ${anchorZ}). Missing chunk records are not stored air chunks.\n\n`;
+                    guideTxt+=`Paste each part at its listed XYZ position. Every header covers at most 200 chunks, including air.\n\n`;
 
                     schemBytes.splitFiles.forEach((file, idx) => {
                         const posX = anchorX + (file.offsetX || 0);
-                        const posY = anchorY;
+                        const posY = anchorY + (file.offsetY || 0);
                         const posZ = anchorZ + (file.offsetZ || 0);
                         const schemName = `${idx + 1}_[${posX},${posY},${posZ}]`;
                         schemFolder.file(`${schemName}.bloxdschem`, file.bytes);
@@ -6782,7 +6789,7 @@ class UIManager {
                 }
             } catch (err) {
                 console.error("Erreur lors de la génération du fichier .bloxdschem:", err);
-                alert(window.t ? window.t('errSchemGen') : "Erreur lors de la création du fichier .bloxdschem.");
+                alert((window.t ? window.t('errSchemGen') : "Erreur lors de la création du fichier .bloxdschem.")+" "+err.message);
             } finally {
                 btnDownloadZip.disabled = false;
                 btnDownloadZip.innerHTML = '<i class="fas fa-download"></i> Télécharger le fichier .bloxdschem';
@@ -6811,6 +6818,7 @@ class UIManager {
             const anchorZ = parseInt(inputAnchorZ?.value, 10) || 0;
 
             // Sauvegarder la zone active
+            const forceSingle=!!(chkSingle&&chkSingle.checked);
             const combined=new Map(),mapSize={x:0,y:0,z:0};
             for (let i = 0; i < zm.zones.length; i++) {
                 const z = zm.zones[i];
@@ -6830,7 +6838,7 @@ class UIManager {
                     add(key,arr){BloxdChunkPolicy.translateInto(combined,new Map([[key,arr]]),{x:z.offsetX,y:0,z:z.offsetZ});}
                 });
             }
-            const allFiles=BloxdChunkPolicy.buildOutputs(combined,mapSize,'zones').map((p,i)=>({name:`${i+1}_[${anchorX+p.ox},${anchorY+p.oy},${anchorZ+p.oz}].bloxdschem`,bytes:p.bytes,offX:anchorX+p.ox,offY:anchorY+p.oy,offZ:anchorZ+p.oz}));
+            const allFiles=BloxdChunkPolicy.buildOutputs(combined,mapSize,'zones',{forceSingle}).map((p,i)=>({name:`${i+1}_[${anchorX+p.ox},${anchorY+p.oy},${anchorZ+p.oz}].bloxdschem`,bytes:p.bytes,offX:anchorX+p.ox,offY:anchorY+p.oy,offZ:anchorZ+p.oz}));
             if(!allFiles.length){alert('No meaningful chunks to export.');return;}
             if (allFiles.length === 1) {
                 const blob = new Blob([allFiles[0].bytes], { type: 'application/octet-stream' });
@@ -7061,74 +7069,185 @@ def avro_bytes(b: bytes) -> bytes:
 MAX_CHUNKS_PER_FILE = ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE}
 
 class BloxdSchemWriter:
-    def __init__(self, f, name: str, size_x: int, size_y: int, size_z: int, pos=(0, 0, 0)):
-        self.f = f
-        self._first = f
-        self._path = getattr(f, "name", None)
-        self._size = (size_x, size_y, size_z)
-        self._name = name
-        self._pos = pos
-        self._buffer = bytearray()
-        self._chunk_count = 0
-        self.file_count = 0
-        self._seen = set()
+    """Spatial coverage counts omitted air. Parts use local coordinates + XYZ filenames.
 
-    def _header(self):
-        self.f.write(b"\\x00\\x00\\x00\\x00")
-        self.f.write(avro_string(self._name))
-        for n in (*self._pos, *self._size):
-            self.f.write(avro_int(n))
+    All maximal <=200-cell tile shapes and both-end alignments are compared.
+    This bounded spatial heuristic is not a global optimality certificate.
+    Only encoded records/coordinates are retained until finish, not voxel arrays.
+    """
+    def __init__(self, f, name: str, size_x: int, size_y: int, size_z: int, pos=(0, 0, 0), force_single=False):
+        self.f, self._name = f, name
+        self._size, self._pos = (size_x, size_y, size_z), tuple(pos)
+        if any(not isinstance(n, int) or n < 0 or n > 2147483647 for n in self._size):
+            raise ValueError("Invalid schematic dimensions")
+        self._coverage = self._covered(self._size)
+        if force_single and self._coverage > MAX_CHUNKS_PER_FILE:
+            raise ValueError("Schematic covers more than 200 chunks including air; choose split export")
+        self._records, self._seen = [], set()
+        self.file_count, self.parts = 0, []
+        self._finished = False
+
+    @staticmethod
+    def _covered(size):
+        return ((size[0]+31)//32)*((size[1]+31)//32)*((size[2]+31)//32)
+
+    @staticmethod
+    def _bounds(records):
+        lo = tuple(min(r[0][j] for r in records) for j in range(3))
+        hi = tuple(max(r[0][j] for r in records) for j in range(3))
+        return lo, hi, (hi[0]-lo[0]+1)*(hi[1]-lo[1]+1)*(hi[2]-lo[2]+1)
 
     def add_chunk(self, cx: int, cy: int, cz: int, rle_bytes: bytes):
-        # Decode run headers only. Air-only chunks never reach an output file.
-        at, meaningful = 0, False
+        if self._finished: raise ValueError("Writer already finished")
+        key = (cx, cy, cz)
+        if any(not isinstance(n, int) or n < 0 or n*32 >= self._size[j] for j, n in enumerate(key)):
+            raise ValueError("Invalid chunk coordinates")
+        # Validate complete runs, including non-air cells outside partial edges.
+        at, cells, meaningful = 0, 0, False
         while at < len(rle_bytes):
             values = []
             for _ in range(2):
                 value, shift = 0, 0
-                while True:
+                for _ in range(5):
+                    if at >= len(rle_bytes): raise ValueError("Truncated RLE")
                     byte = rle_bytes[at]; at += 1
                     value |= (byte & 127) << shift
                     if byte < 128: break
                     shift += 7
+                else: raise ValueError("Invalid RLE varint")
+                if value > 4294967295: raise ValueError("RLE integer overflow")
                 values.append(value)
-            meaningful |= values[1] != 0
+            run, block_id = values
+            if run <= 0 or cells+run > 32768: raise ValueError("Invalid RLE run")
+            if block_id:
+                meaningful = True
+                if any(n*32+32 > self._size[j] for j, n in enumerate(key)):
+                    for i in range(cells, cells+run):
+                        if cx*32+(i>>10) >= self._size[0] or cy*32+((i>>5)&31) >= self._size[1] or cz*32+(i&31) >= self._size[2]:
+                            raise ValueError("Meaningful block outside dimensions")
+            cells += run
+        if cells != 32768: raise ValueError("Incomplete RLE")
         if not meaningful: return
-        key = (cx, cy, cz)
         if key in self._seen: raise ValueError("Duplicate chunk")
         self._seen.add(key)
-        if self._chunk_count == MAX_CHUNKS_PER_FILE:
-            if not isinstance(self._path, str): raise ValueError("Use a named file for multi-part export")
-            self._flush_block()
-            self.f.write(avro_int(0))
-            if self.f is not self._first: self.f.close()
-            import os
-            stem, ext = os.path.splitext(self._path)
-            self.f = open(stem + "_part" + str(self.file_count + 1) + "_x0_z0" + ext, "wb")
-        if self._chunk_count == 0:
-            self.file_count += 1
-            self._header()
-        self._buffer += avro_int(cx) + avro_int(cy) + avro_int(cz) + avro_bytes(rle_bytes)
-        self._chunk_count += 1
+        self._records.append((key, bytes(rle_bytes)))
 
-    def _flush_block(self):
-        if self._chunk_count == 0: return
-        self.f.write(avro_int(self._chunk_count))
-        self.f.write(bytes(self._buffer))
-        self._buffer = bytearray()
-        self._chunk_count = 0
+    @staticmethod
+    def _adaptive_groups(records):
+        # Same bounded planar guillotine refinement as the browser policy.
+        axes = [sorted(set(r[0][j] for r in records)) for j in range(3)]
+        active = [j for j in range(3) if len(axes[j]) > 1]
+        if len(active) > 2 or any(len(a) > 24 for a in axes): return None
+        ax = active[0] if active else 0
+        ay = active[1] if len(active)>1 else next(j for j in range(3) if j != ax)
+        xs, ys = axes[ax], axes[ay]
+        nx, ny = len(xs), len(ys)
+        prefix = [[0]*(ny+1) for _ in range(nx+1)]
+        for r in records: prefix[xs.index(r[0][ax])+1][ys.index(r[0][ay])+1] += 1
+        for x in range(1, nx+1):
+            for y in range(1, ny+1):
+                prefix[x][y] += prefix[x-1][y]+prefix[x][y-1]-prefix[x-1][y-1]
+        def count(x0, x1, y0, y1):
+            return prefix[x1][y1]-prefix[x0][y1]-prefix[x1][y0]+prefix[x0][y0]
+        from functools import lru_cache
+        @lru_cache(maxsize=None)
+        def solve(x0, x1, y0, y1):
+            if not count(x0, x1, y0, y1): return (0, 0, None, None, None)
+            while not count(x0, x0+1, y0, y1): x0 += 1
+            while not count(x1-1, x1, y0, y1): x1 -= 1
+            while not count(x0, x1, y0, y0+1): y0 += 1
+            while not count(x0, x1, y1-1, y1): y1 -= 1
+            volume = (xs[x1-1]-xs[x0]+1)*(ys[y1-1]-ys[y0]+1)
+            if volume <= MAX_CHUNKS_PER_FILE: return (1, volume, None, None, (x0, x1, y0, y1))
+            best = (float('inf'), float('inf'), None, None, None)
+            for x in range(x0+1, x1):
+                a, b = solve(x0, x, y0, y1), solve(x, x1, y0, y1)
+                if (a[0]+b[0], a[1]+b[1]) < best[:2]: best = (a[0]+b[0], a[1]+b[1], a, b, None)
+            for y in range(y0+1, y1):
+                a, b = solve(x0, x1, y0, y), solve(x0, x1, y, y1)
+                if (a[0]+b[0], a[1]+b[1]) < best[:2]: best = (a[0]+b[0], a[1]+b[1], a, b, None)
+            return best
+        groups = []
+        def collect(node):
+            if not node[0]: return
+            if node[2] is not None:
+                collect(node[2]); collect(node[3])
+            else:
+                x0, x1, y0, y1 = node[4]
+                groups.append([r for r in records if xs[x0] <= r[0][ax] <= xs[x1-1] and ys[y0] <= r[0][ay] <= ys[y1-1]])
+        collect(solve(0, nx, 0, ny))
+        return groups
+
+    def _groups(self):
+        records = self._records
+        if not records: return []
+        lo, hi, volume = self._bounds(records)
+        if volume <= MAX_CHUNKS_PER_FILE: return [records]
+        best, best_score = [[r] for r in records], (len(records), len(records))
+        for x in range(1, MAX_CHUNKS_PER_FILE+1):
+            for y in range(1, MAX_CHUNKS_PER_FILE//x+1):
+                z = MAX_CHUNKS_PER_FILE//x//y
+                if (x+1)*y*z <= MAX_CHUNKS_PER_FILE or x*(y+1)*z <= MAX_CHUNKS_PER_FILE: continue
+                d = (x, y, z)
+                for align in range(8):
+                    origin = tuple(hi[j]+1-d[j] if align & (1<<j) else lo[j] for j in range(3))
+                    tiles = dict()
+                    for r in records:
+                        key = tuple((r[0][j]-origin[j])//d[j] for j in range(3))
+                        tiles.setdefault(key, []).append(r)
+                    if len(tiles) > best_score[0]: continue
+                    groups = list(tiles.values())
+                    score = (len(groups), sum(self._bounds(g)[2] for g in groups))
+                    if score < best_score: best, best_score = groups, score
+        adaptive = self._adaptive_groups(records)
+        if adaptive is not None:
+            score = (len(adaptive), sum(self._bounds(g)[2] for g in adaptive))
+            if score < best_score: best = adaptive
+        return best
 
     def finish(self):
-        if not self.file_count:
-            # A truly empty generated world should not leave an empty download.
-            if isinstance(self._path, str):
-                import os
+        if self._finished: raise ValueError("Writer already finished")
+        self._finished = True
+        import os
+        groups = self._groups()
+        path = getattr(self.f, "name", None)
+        if not groups:
+            if isinstance(path, str):
                 self.f.close()
-                os.remove(self._path)
+                os.remove(path)
             return
-        self._flush_block()
-        self.f.write(avro_int(0))
-        if self.f is not self._first: self.f.close()
+        preserve = self._coverage <= MAX_CHUNKS_PER_FILE
+        if len(groups) > 1 and not isinstance(path, str):
+            raise ValueError("Use a named file for multi-part export")
+        for i, group in enumerate(groups):
+            lo, hi, _ = self._bounds(group)
+            if preserve: lo = (0, 0, 0)
+            size = self._size if preserve else tuple(min(self._size[j], (hi[j]+1)*32)-lo[j]*32 for j in range(3))
+            if self._covered(size) > MAX_CHUNKS_PER_FILE: raise ValueError("More than 200 covered chunks including air")
+            offset = tuple(lo[j]*32+self._pos[j] for j in range(3))
+            suffix = "_x%d_y%d_z%d" % offset
+            if isinstance(path, str):
+                stem, ext = os.path.splitext(path)
+                target = stem + ("_part%d" % (i+1) if len(groups)>1 else "") + (suffix if len(groups)>1 or any(offset) else "") + ext
+            else: target = None
+            out = self.f if i == 0 else open(target, "wb")
+            out.write(b"\\x00\\x00\\x00\\x00" + avro_string(self._name))
+            for n in (0, 0, 0, *size): out.write(avro_int(n))
+            # Conservative full covered-grid serialization, bounded to <=200.
+            # Air is an encoded constant, never a 32768-cell Python allocation.
+            out.write(avro_int(self._covered(size)))
+            encoded_by_pos = dict((tuple(key[j]-lo[j] for j in range(3)), data) for key, data in group)
+            air = _uvarint(32768) + _uvarint(0)
+            for x in range((size[0]+31)//32):
+                for y in range((size[1]+31)//32):
+                    for z in range((size[2]+31)//32):
+                        for n in (x, y, z): out.write(avro_int(n))
+                        out.write(avro_bytes(encoded_by_pos.get((x, y, z), air)))
+            out.write(avro_int(0))
+            if i > 0 or isinstance(path, str): out.close()
+            if i == 0 and target and target != path: os.replace(path, target)
+            self.parts.append(dict(filename=target, offset=offset, size=size, covered_chunks=self._covered(size)))
+            self.file_count += 1
 `;
     }
 

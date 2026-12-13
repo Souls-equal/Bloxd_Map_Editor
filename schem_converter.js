@@ -22,8 +22,8 @@ const T = {
         single_file: '1 .bloxdschem file', parts_zip: 'part(s) → ZIP (Bloxd {chunkLimit}-chunk limit)',
         export_single: 'One .bloxdschem file',
         export_split: 'Split for Bloxd',
-        export_single_note: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
-        export_split_note: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+        export_single_note: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
+        export_split_note: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
         export_choose: 'Choose the output format',
         export_summary: '{chunks} chunks · {blocks} blocks',
         export_parts: '{n} part(s) → ZIP',
@@ -58,8 +58,8 @@ const T = {
         single_file: '1 fichier .bloxdschem', parts_zip: 'partie(s) → ZIP (limite de {chunkLimit} chunks Bloxd)',
         export_single: 'Un seul .bloxdschem',
         export_split: 'Découpé pour Bloxd',
-        export_single_note: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
-        export_split_note: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+        export_single_note: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
+        export_split_note: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
         export_choose: 'Choisir le format de sortie',
         export_summary: '{chunks} chunks · {blocks} blocs',
         export_parts: '{n} partie(s) → ZIP',
@@ -94,8 +94,8 @@ const T = {
         single_file: '.bloxdschem 1ファイル', parts_zip: '分割 → ZIP（Bloxdの{chunkLimit}チャンク制限）',
         export_single: '.bloxdschem 1ファイル',
         export_split: 'Bloxd用に分割',
-        export_single_note: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
-        export_split_note: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
+        export_single_note: "空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",
+        export_split_note: "空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",
         export_choose: '出力形式を選択',
         export_summary: '{chunks}チャンク · {blocks}ブロック',
         export_parts: '{n}パート → ZIP',
@@ -130,8 +130,8 @@ const T = {
         single_file: '.bloxdschem 1개 파일', parts_zip: '분할 → ZIP (Bloxd {chunkLimit}청크 제한)',
         export_single: '.bloxdschem 1개 파일',
         export_split: 'Bloxd용으로 분할',
-        export_single_note: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
-        export_split_note: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
+        export_single_note: "공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",
+        export_split_note: "공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",
         export_choose: '출력 형식 선택',
         export_summary: '{chunks}청크 · {blocks}블록',
         export_parts: '{n}개 파트 → ZIP',
@@ -166,8 +166,8 @@ const T = {
         single_file: 'ไฟล์ .bloxdschem 1 ไฟล์', parts_zip: 'ส่วน → ZIP (จำกัด {chunkLimit} ชังก์ต่อไฟล์)',
         export_single: '.bloxdschem ไฟล์เดียว',
         export_split: 'แยกสำหรับ Bloxd',
-        export_single_note: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
-        export_split_note: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
+        export_single_note: "แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
+        export_split_note: "แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
         export_choose: 'เลือกรูปแบบการส่งออก',
         export_summary: '{chunks} ชังก์ · {blocks} บล็อก',
         export_parts: '{n} ส่วน → ZIP',
@@ -512,7 +512,7 @@ function renderPanel() {
         }
         const res = r.result;
         const nCX = Math.ceil(res.width / 32), nCY = Math.ceil(res.height / 32), nCZ = Math.ceil(res.length / 32);
-        const nChunks = BloxdChunkPolicy.count(res.grid.chunks);
+        const nChunks = BloxdChunkPolicy.coveredCount({x:res.grid.width,y:res.grid.height,z:res.grid.length});
         const nUnknown = Object.keys(res.unknown).length;
         const active = i === selected ? ' style="outline:1px solid var(--accent)"' : '';
         let partsLine;
@@ -573,7 +573,7 @@ function downloadBlob(blob, name) {
 }
 
 function chunksOf(res) {
-    return BloxdChunkPolicy.count(res.grid.chunks);
+    return BloxdChunkPolicy.coveredCount({x:res.grid.width,y:res.grid.height,z:res.grid.length});
 }
 
 // Number of meaningful-record groups under the shared strict limit.
@@ -620,6 +620,10 @@ function closeExportModal() {
 }
 
 async function doExport(mode) {
+    try { return await performExport(mode); }
+    catch (error) { alert(error.message || String(error)); }
+}
+async function performExport(mode) {
     closeExportModal();
     const ok = RESULTS.filter(r => !r.error);
     if (!ok.length) return;
@@ -642,7 +646,7 @@ async function doExport(mode) {
         if (used[fn]) { const m = fn.match(/^(.*?)(\.bloxdschem)$/); fn = m[1] + '_' + (used[fn] + 1) + m[2]; }
         used[p.filename] = (used[p.filename] || 0) + 1;
         zip.file(fn, p.bytes);
-        if (allParts.length > 1) lines.push('  • ' + fn + ' → offset (' + p.ox + ', 0, ' + p.oz + ')');
+        if (allParts.length > 1) lines.push('  • ' + fn + ' → offset (' + p.ox + ', ' + p.oy + ', ' + p.oz + ')');
     }
     if (allParts.length > 1) zip.file('GUIDE.txt', lines.join('\n'));
     const blob = await zip.generateAsync({ type: 'blob', compression: 'DEFLATE' });

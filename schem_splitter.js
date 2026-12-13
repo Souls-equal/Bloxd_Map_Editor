@@ -145,6 +145,7 @@ function parseSchem(buf){
 
 // ─── Parse offset from filename (_x123_z456) ───
 function parseOffsetFromName(filename){
+    if (/(?:_x-?\d+(?:_y-?\d+)?_z-?\d+|\[-?\d+,\s*-?\d+,\s*-?\d+\])\.[^.]+$/i.test(filename)) return BloxdChunkPolicy.filenameOffset(filename);
     const mx=filename.match(/_x(-?\d+)/i),mz=filename.match(/_z(-?\d+)/i);
     if(mx&&mz)return{x:parseInt(mx[1],10),y:Number(filename.match(/_y(-?\d+)/i)?.[1]||0),z:parseInt(mz[1],10)};
     const mx2=filename.match(/-x(-?\d+)/i),mz2=filename.match(/-z(-?\d+)/i);
@@ -726,7 +727,7 @@ async function handlePackDownload() {
     const parts=packFullMap();if(!parts.length)return;
     if(parts.length===1){const url=URL.createObjectURL(new Blob([parts[0].bytes]));const a=document.createElement('a');a.href=url;a.download=parts[0].filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;}
     const zip=new JSZip();for(const p of parts)zip.file(p.filename,p.bytes);
-    zip.file('GUIDE.txt','Lossless full map. Paste ALL parts at the SAME anchor.\n'+parts.map(p=>`${p.filename}: offset (${p.ox},${p.oy},${p.oz})`).join('\n'));
+    zip.file('GUIDE.txt','Lossless full map. At most 200 covered chunks per part, including air. Paste each part at its listed XYZ offset.\n'+parts.map(p=>`${p.filename}: offset (${p.ox},${p.oy},${p.oz})`).join('\n'));
     const url=URL.createObjectURL(await zip.generateAsync({type:'blob',compression:'DEFLATE'}));const a=document.createElement('a');a.href=url;a.download='map.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 

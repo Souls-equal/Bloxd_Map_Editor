@@ -13,7 +13,7 @@ The repository remains a static GitHub Pages site. Visitors do not need to insta
 - [Phase 2 editing/asset correctness, matched benchmarks and baseline reconciliation](docs/phase2-editing-results.md)
 - [Phase 3 global performance and stress-test results](docs/phase3-global-results.md)
 - [Phase 3 pre-implementation bottleneck analysis](docs/phase3-bottlenecks.md)
-- [Phase 4 chunk architecture, optimal packing, matched results and game-validation caveat](docs/phase4-chunk-packing.md)
+- [Phase 4 correction: air-inclusive spatial limit, packing results and live-game gate](docs/phase4-chunk-packing.md)
 - [GitHub Pages deployment contract and verification status](docs/deployment.md)
 - [Existing asset-index build utility](tools/README.md)
 
@@ -54,8 +54,8 @@ BENCH_REV=f79f223 BENCH_LABEL=my-global-before npm run bench:global
 BENCH_LABEL=my-global-after npm run bench:global
 npm run report:global # historical Phase 3 canonical results
 # Phase 4: fixed-input shared chunk export matrix, fresh process per case
-BENCH_REV=ccfa1ae BENCH_LABEL=before npm run bench:chunks
-BENCH_LABEL=after npm run bench:chunks
+BENCH_REV=fac2e3c BENCH_LABEL=coverage-before npm run bench:chunks
+BENCH_LABEL=coverage-after npm run bench:chunks
 npm run report:chunks
 ```
 
@@ -65,15 +65,19 @@ Solid volumes are best cases for greedy meshing. Alternating material/checkerboa
 
 ## Chunk export policy
 
-All tools enforce **200 meaningful chunks per schematic**, including a request for a single file. Air-only/empty records are omitted; each fixed-grid map needs `ceil(occupiedChunks / 200)` files under the sparse-record model. Parts retain the same complete map frame: **paste all parts at the same XYZ anchor** shown by their guide, not at each island's occupied minimum.
+All tools enforce **200 spatially covered chunks per schematic, INCLUDING AIR**: `ceil(sizeX/32) × ceil(sizeY/32) × ceil(sizeZ/32)`. Serialized record count is not the definition. Exactly 200 is allowed; forced-single requests fail clearly above the limit.
+
+Auto export compares compact spatial partitions and rebases each part to local dimensions. **Paste each part at its listed XYZ position**, including Y offsets—not at one common anchor. Distant islands cannot share a file when the intervening volume exceeds 200. Small cases use exhaustive disjoint-box search; arbitrary-large global optimality is not claimed. Parts conservatively serialize the full bounded grid, including compact air records, because sparse omission has historical game-load failure evidence. Entirely empty maps produce no output.
+
+**Correction to PR #23:** its record-only validity and universal `ceil(occupied/200)` claim were wrong and are withdrawn. The corrected report shows 38 oversized files in its 40-file fixture output. This follow-up preserves PR #23's history rather than treating those outputs as valid benchmark wins.
 
 For lossless whole-map repacking in Schem Splitter, use **Pack full map**. The existing **Detect & Split** remains a separate object-extraction workflow that intentionally removes platform floors.
 
-**In-game sparse-paste acceptance remains unverified.** Independent Avro validation, exact reconstruction and all-tool browser tests pass, but they do not certify current Bloxd server behavior. See the Phase 4 report's compatibility caveat and in-game acceptance checklist before deployment.
+**Live Bloxd acceptance remains unverified.** Coverage, complete-grid Avro validation, exact reconstruction and all-tool browser tests pass offline. Sparse omission is not relied on; actual 200/201 server rejection, part anchors and both paste orders still need in-game testing. See the report's separate acceptance checklist before deployment.
 
 ## Source boundaries
 
-- `chunk-policy.js`: shared 200-chunk limit, meaningful-data rules, sparse schema-0 encoding, exact packing and coordinate translation; no rendering dependency.
+- `chunk-policy.js`: shared air-inclusive spatial limit, meaningful-data rules, bounded full-grid schema-0 encoding, spatial grouping and coordinate translation; no rendering dependency.
 - `src/voxel/chunks.ts`: existing 32³ X-major/Z-fast layout, negative coordinate conversion, dirty-neighbor indexing and bounded halo extraction.
 - `src/voxel/mesher.ts`: engine-independent opaque surface geometry and material-ID output; colorization is separate.
 - `src/voxel/client.ts`, `worker.ts`: one in-flight chunk, transferable result buffers, real cancellation, worker-error/timeout fallback.

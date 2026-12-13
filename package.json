@@ -14,7 +14,8 @@
     "bench:global": "node benchmarks/global-runner.mjs",
     "report:global": "node tools/report-global.mjs",
     "bench:chunks": "node --expose-gc benchmarks/chunk-packing.mjs --isolated",
-    "report:chunks": "node tools/report-chunk-packing.mjs"
+    "report:chunks": "node tools/report-chunk-packing.mjs",
+    "test:python": "node tools/test-generated-terrain.mjs"
   },
   "devDependencies": {
     "@sparticuz/chromium": "131.0.1",

@@ -83,7 +83,7 @@ window.I18N = {
             assetLoadError: "This asset could not be loaded (file missing?).",
             libraryReady: "🗂️ {n} assets listed — each file is downloaded only when you place it.",
             exportModalTitle: "📤 Export schematic",
-            exportModalDesc: "You get a .bloxdschem for Bloxd. If the scene is too big, it becomes a .zip of parts — load each part in game at the same Y. The session .json is a different button, and Bloxd cannot load it.",
+            exportModalDesc: "You get a .bloxdschem for Bloxd. If the scene is too big, it becomes a .zip of parts — paste each part at its listed XYZ position. The session .json is a different button, and Bloxd cannot load it.",
             exportFilenameLabel: "File name (if single schem)",
             exportFoldernameLabel: "Folder name (if split into multiple schems)",
             exportFolderDesc: "Each schematic in the folder will be named number_[posX,posY,posZ] (e.g. 1_[0,0,0]).",
@@ -92,8 +92,8 @@ window.I18N = {
             exportModeAll: "Entire scene (terrain + assets)",
             exportModeSelected: "Selected asset only (single schem)",
             exportModeSelectedHint: "Select an asset in the scene first to enable this option.",
-            exportForceSingleLabel: "📄 Prefer one file (limit enforced)",
-            exportForceSingleDesc: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+            exportForceSingleLabel: "📄 Force one file (reject above limit)",
+            exportForceSingleDesc: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
             exportConfirmBtn: "⬇️ Download .bloxdschem",
             exportGenerating: "⏳ Generating schematic...",
             exportNoSelectionAlert: "Select an asset first.",
@@ -166,7 +166,7 @@ window.I18N = {
             assetLoadError: "Cet asset n’a pas pu être chargé (fichier manquant ?).",
             libraryReady: "🗂️ {n} assets affichés — un fichier n’est téléchargé qu’au placement.",
             exportModalTitle: "📤 Export du schematic",
-            exportModalDesc: "Tu obtiens un .bloxdschem pour Bloxd. Si la scène est trop grande, c'est un .zip de parties — charge chaque partie en jeu au même Y. Le .json de session est un autre bouton, Bloxd ne le charge pas.",
+            exportModalDesc: "Tu obtiens un .bloxdschem pour Bloxd. Si la scène est trop grande, c'est un .zip de parties — colle chaque partie à sa position XYZ indiquée. Le .json de session est un autre bouton, Bloxd ne le charge pas.",
             exportFilenameLabel: "Nom du fichier (si un seul schem)",
             exportFoldernameLabel: "Nom du dossier (si plusieurs schems)",
             exportFolderDesc: "Chaque schéma du dossier sera nommé numéro_[posX,posY,posZ] (ex : 1_[0,0,0]).",
@@ -175,8 +175,8 @@ window.I18N = {
             exportModeAll: "Toute la scène (terrain + assets)",
             exportModeSelected: "Asset sélectionné uniquement (1 seul schem)",
             exportModeSelectedHint: "Sélectionne d'abord un asset dans la scène pour activer cette option.",
-            exportForceSingleLabel: "📄 Préférer un fichier (limite appliquée)",
-            exportForceSingleDesc: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+            exportForceSingleLabel: "📄 Forcer un fichier (refus au-delà de la limite)",
+            exportForceSingleDesc: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
             exportConfirmBtn: "⬇️ Télécharger le .bloxdschem",
             exportGenerating: "⏳ Génération du schématique...",
             exportNoSelectionAlert: "Sélectionne d'abord un asset.",
@@ -204,7 +204,7 @@ window.I18N = {
             sessionMenu:"💾 セッション",saveSession:"保存 (ブラウザ)",loadSession:"読込 (ブラウザ)",
             exportScene:"セッション保存 (.json) — ゲーム用ではない",importScene:"セッションを再開 (.json)",
             exportModalTitle:"📤 スケマを書き出し",
-            exportModalDesc:"Bloxd用の .bloxdschem をダウンロード。大きすぎるとパーツの .zip。ゲームでは同じYで読み込みます。.json は別ボタンで、Bloxdは読めません。",
+            exportModalDesc:"Bloxd用の .bloxdschem をダウンロード。大きすぎるとパーツの .zip。ゲームでは指定のXYZ座標で貼り付けます。.json は別ボタンで、Bloxdは読めません。",
             exportConfirmBtn:"⬇️ .bloxdschem をダウンロード",
             clearAllAssets:"すべて削除",deleteSave:"保存データを削除",
             sessionSaved:"{n} 件保存 ✓",sessionLoaded:"{n} 件読込 ✓",sceneImported:"{n} 件取込 ✓",
@@ -236,7 +236,7 @@ window.I18N = {
             sessionMenu:"💾 세션",saveSession:"저장 (브라우저)",loadSession:"불러오기 (브라우저)",
             exportScene:"세션 저장 (.json) — 게임용 아님",importScene:"세션 이어하기 (.json)",
             exportModalTitle:"📤 스케매 내보내기",
-            exportModalDesc:"Bloxd용 .bloxdschem을 받습니다. 너무 크면 파트의 .zip. 게임에서는 같은 Y로 불러오세요. .json은 다른 버튼이며 Bloxd가 읽지 못합니다.",
+            exportModalDesc:"Bloxd용 .bloxdschem을 받습니다. 너무 크면 파트의 .zip. 지정된 XYZ 좌표에 각 파트를 붙여 넣으세요. .json은 다른 버튼이며 Bloxd가 읽지 못합니다.",
             exportConfirmBtn:"⬇️ .bloxdschem 다운로드",
             clearAllAssets:"모두 삭제",deleteSave:"저장 데이터 삭제",
             sessionSaved:"{n}개 저장 ✓",sessionLoaded:"{n}개 불러옴 ✓",sceneImported:"{n}개 가져옴 ✓",
@@ -268,7 +268,7 @@ window.I18N = {
             sessionMenu:"💾 เซสชัน",saveSession:"บันทึก (เบราว์เซอร์)",loadSession:"โหลด (เบราว์เซอร์)",
             exportScene:"บันทึกเซสชัน (.json) — ไม่ใช่ไฟล์เกม",importScene:"เปิดเซสชันต่อ (.json)",
             exportModalTitle:"📤 ส่งออกสเคมา",
-            exportModalDesc:"ได้ .bloxdschem สำหรับ Bloxd ใหญ่เกินจะเป็น .zip ของชิ้นส่วน โหลดในเกมที่ความสูง Y เดิม .json เป็นปุ่มอีกปุ่ม Bloxd โหลดไม่ได้",
+            exportModalDesc:"ได้ .bloxdschem สำหรับ Bloxd ใหญ่เกินจะเป็น .zip ของชิ้นส่วน โหลดในเกมตามพิกัด XYZ ที่ระบุ .json เป็นปุ่มอีกปุ่ม Bloxd โหลดไม่ได้",
             exportConfirmBtn:"⬇️ ดาวน์โหลด .bloxdschem",
             clearAllAssets:"ลบทั้งหมด",deleteSave:"ลบข้อมูลที่บันทึก",
             sessionSaved:"บันทึก {n} รายการ ✓",sessionLoaded:"โหลด {n} รายการ ✓",sceneImported:"นำเข้า {n} รายการ ✓",
@@ -629,7 +629,7 @@ window.I18N = {
         };
     }
 
-    function buildMergedSchem(instances, name = "Merged Schem") {
+    function buildMergedSchem(instances, name = "Merged Schem", options = {}) {
         let gMinX = Infinity, gMinY = Infinity, gMinZ = Infinity;
         let gMaxX = -Infinity, gMaxY = -Infinity, gMaxZ = -Infinity;
 
@@ -703,7 +703,7 @@ window.I18N = {
             });
         }
 
-        const outputs=BloxdChunkPolicy.buildOutputs(worldChunks,{x:sizeX,y:sizeY,z:sizeZ},name);
+        const outputs=BloxdChunkPolicy.buildOutputs(worldChunks,{x:sizeX,y:sizeY,z:sizeZ},name,options);
         return {bytes:outputs.length===1?outputs[0].bytes:null,outputs,
             origin:{x:worldMinX,y:worldMinY,z:worldMinZ},size:{x:sizeX,y:sizeY,z:sizeZ},
             totalChunks:outputs.reduce((n,p)=>n+p.chunks,0)};

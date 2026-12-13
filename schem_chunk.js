@@ -28,8 +28,8 @@ const T = {
         err_read: 'Unreadable file', too_many_chunks: 'Too many chunks ({n}) for this editor (limit 20,000).',
         preview_limited: '3D preview limited (too many exposed faces). Selection and export remain complete.',
         export_choose: 'Export the selection', export_single: 'One .bloxdschem', export_split: 'Split for Bloxd',
-        export_single_note: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
-        export_split_note: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z).",
+        export_single_note: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
+        export_split_note: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset.",
         export_summary: '{chunks} chunks selected · {blocks} blocks',
         export_parts: '{n} part(s) → ZIP',
         export_oversize: '⚠ {n} chunks: above the Bloxd limit (~{chunkLimit} per file).',
@@ -38,7 +38,7 @@ const T = {
         file: 'file', chunks: 'chunks', blocks: 'blocks', dims: 'Dimensions',
         selected: 'selected', column: 'column', topViewHover: 'Column ({cx}, {cz}) · {n}/{total} chunks{empty}', topViewSelected: '{n} / {total} chunks selected', topViewEmpty: ' · empty', topViewHint: 'One cell = one column (x,z); a click selects or deselects all its chunks.',
         noSelection: 'No chunk with blocks selected.', emptySchem: 'No block in this schematic.',
-        tooMany: 'Too many chunks', export_guide: "Minimum file count, up to {chunkLimit} meaningful chunks per file. Larger maps always split. Paste ALL parts at the SAME anchor (X, Y and Z)."
+        tooMany: 'Too many chunks', export_guide: "At most {chunkLimit} covered chunks per file, INCLUDING AIR. Single-file requests fail above this limit. Auto-split uses compact regions; paste each at its listed XYZ offset."
     },
     fr: {
         import: 'Importer .bloxdschem', download: 'Exporter', selectAll: 'Tout sélectionner', deselectAll: 'Tout désélectionner', invert: 'Inverser',
@@ -54,8 +54,8 @@ const T = {
         err_read: 'Fichier illisible', too_many_chunks: 'Trop de chunks ({n}) pour cet éditeur (limite 20 000).',
         preview_limited: 'Aperçu 3D limité (trop de faces exposées). La sélection et l\'export restent complets.',
         export_choose: 'Exporter la sélection', export_single: 'Un seul .bloxdschem', export_split: 'Découpé pour Bloxd',
-        export_single_note: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
-        export_split_note: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z).",
+        export_single_note: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
+        export_split_note: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée.",
         export_summary: '{chunks} chunks sélectionnés · {blocks} blocs',
         export_parts: '{n} partie(s) → ZIP',
         export_oversize: '⚠ {n} chunks : au-delà de la limite Bloxd (~{chunkLimit} par fichier).',
@@ -64,7 +64,7 @@ const T = {
         file: 'fichier', chunks: 'chunks', blocks: 'blocs', dims: 'Dimensions',
         selected: 'sélectionnés', column: 'colonne', topViewHover: 'Colonne ({cx}, {cz}) · {n}/{total} chunks{empty}', topViewSelected: '{n} / {total} chunks sélectionnés', topViewEmpty: ' · vide', topViewHint: 'Une cellule = une colonne (x,z) ; un clic sélectionne ou désélectionne tous ses chunks.',
         noSelection: 'Aucun chunk contenant des blocs n’est sélectionné.', emptySchem: 'Aucun bloc dans ce schematic.',
-        tooMany: 'Trop de chunks', export_guide: "Nombre minimal de fichiers, {chunkLimit} chunks non vides maximum par fichier. Au-delà, découpe obligatoire. Coller TOUTES les parties à la MÊME ancre (X, Y et Z)."
+        tooMany: 'Trop de chunks', export_guide: "Maximum {chunkLimit} chunks couverts par fichier, AIR COMPRIS. Le mode fichier unique refuse tout dépassement. La découpe utilise des régions compactes : coller chacune à sa position XYZ indiquée."
     },
     ja: {
         import: '.bloxdschem を読込', download: '書き出し', selectAll: 'すべて選択', deselectAll: 'すべて解除', invert: '反転',
@@ -79,8 +79,8 @@ const T = {
         err_read: '読み込めません', too_many_chunks: 'チャンク数が多くすぎます（{n} / 上限20,000）。',
         preview_limited: '3Dプレビューは面数の上限で省略されました。選択と書き出しは完全に機能します。',
         export_choose: '選択を書き出し', export_single: '.bloxdschem 1ファイル', export_split: 'Bloxd用に分割',
-        export_single_note: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
-        export_split_note: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。",
+        export_single_note: "空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",
+        export_split_note: "空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。",
         export_summary: '{chunks} チャンク選択 · {blocks} ブロック',
         export_parts: '{n} パート → ZIP',
         export_oversize: '⚠ {n} チャンク：Bloxd の上限（1ファイル約{chunkLimit}）を超えています。',
@@ -89,7 +89,7 @@ const T = {
         file: 'ファイル', chunks: 'チャンク', blocks: 'ブロック', dims: 'サイズ',
         selected: '選択', column: '列', topViewHint: '1セル = 1列 (x,z)。クリックでその列の全チャンクを切り替えます。',
         noSelection: 'ブロックを含むチャンクが未選択です。', emptySchem: 'このスケマにはブロックがありません。',
-        tooMany: 'チャンク過多', export_guide: "空でないチャンクを1ファイル最大{chunkLimit}個まで格納し、ファイル数を最小化します。上限を超える場合は必ず分割します。全パーツを同じ座標 (X, Y, Z) に貼り付けてください。"
+        tooMany: 'チャンク過多', export_guide: "空気を含む範囲全体で1ファイル最大{chunkLimit}チャンクです。超過時は単一ファイル出力を拒否します。自動分割した各パーツは指定のXYZ座標に貼り付けてください。"
     },
     ko: {
         import: '.bloxdschem 가져오기', download: '내보내기', selectAll: '모두 선택', deselectAll: '모두 해제', invert: '반전',
@@ -104,8 +104,8 @@ const T = {
         err_read: '파일을 읽을 수 없음', too_many_chunks: '청크가 너무 많습니다({n} / 최대 20,000).',
         preview_limited: '3D 미리보기는 면 수 제한으로 생략되었습니다. 선택과 내보내기는 정상 동작합니다.',
         export_choose: '선택 내보내기', export_single: '.bloxdschem 1개 파일', export_split: 'Bloxd용으로 분할',
-        export_single_note: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
-        export_split_note: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요.",
+        export_single_note: "공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",
+        export_split_note: "공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요.",
         export_summary: '{chunks}청크 선택 · {blocks}블록',
         export_parts: '{n}개 파트 → ZIP',
         export_oversize: '⚠ {n}청크: Bloxd 제한(파일당 약 {chunkLimit})을 초과합니다.',
@@ -114,7 +114,7 @@ const T = {
         file: '파일', chunks: '청크', blocks: '블록', dims: '크기',
         selected: '선택', column: '열', topViewHint: '한 셀 = 한 열 (x,z). 클릭하면 그 열의 모든 청크가 전환됩니다.',
         noSelection: '블록이 있는 청크가 선택되지 않았습니다.', emptySchem: '이 스케마에는 블록이 없습니다.',
-        tooMany: '청크 과다', export_guide: "파일당 비어 있지 않은 청크 최대 {chunkLimit}개로 파일 수를 최소화합니다. 초과 시 항상 분할합니다. 모든 파트를 같은 좌표 (X, Y, Z)에 붙여 넣으세요."
+        tooMany: '청크 과다', export_guide: "공기를 포함한 전체 범위가 파일당 최대 {chunkLimit}청크입니다. 초과 시 단일 파일 요청은 거부됩니다. 자동 분할한 각 파트를 표시된 XYZ 좌표에 붙여 넣으세요."
     },
     th: {
         import: 'นำเข้า .bloxdschem', download: 'ส่งออก', selectAll: 'เลือกทั้งหมด', deselectAll: 'ยกเลิกทั้งหมด', invert: 'กลับด้าน',
@@ -129,8 +129,8 @@ const T = {
         err_read: 'อ่านไฟล์ไม่ได้', too_many_chunks: 'ชังก์เกินจำกัด ({n} / สูงสุด 20,000)',
         preview_limited: 'ตัวอย่าง 3D ถูกย่นเพื่อข้อจำกัดจำนวนหน้า การเลือกและส่งออกยังทำงานครบ',
         export_choose: 'ส่งออกที่เลือก', export_single: '.bloxdschem ไฟล์เดียว', export_split: 'แยกสำหรับ Bloxd',
-        export_single_note: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
-        export_split_note: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)",
+        export_single_note: "แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
+        export_split_note: "แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ",
         export_summary: 'เลือกแล้ว {chunks} ชังก์ · {blocks} บล็อก',
         export_parts: '{n} ส่วน → ZIP',
         export_oversize: '⚠ {n} ชังก์: เกินขีดจำกัด Bloxd (ประมาณ {chunkLimit} ต่อไฟล์)',
@@ -139,7 +139,7 @@ const T = {
         file: 'ไฟล์', chunks: 'ชังก์', blocks: 'บล็อก', dims: 'ขนาด',
         selected: 'เลือก', column: 'คอลัมน์', topViewHint: 'หนึ่งเซลล์ = หนึ่งคอลัมน์ (x,z) คลิกเพื่อเลือกหรือยกเลิกทั้งคอลัมน์',
         noSelection: 'ยังไม่มีชังก์ที่มีบล็อกถูกเลือก', emptySchem: 'สเคมาหนึ่งนี้ไม่มีบล็อก',
-        tooMany: 'ชังก์เกิน', export_guide: "ใช้จำนวนไฟล์น้อยที่สุด ไม่เกิน {chunkLimit} ชังก์ที่มีบล็อกต่อไฟล์ เกินขีดจำกัดจะแยกเสมอ วางทุกส่วนที่พิกัดเดียวกัน (X, Y, Z)"
+        tooMany: 'ชังก์เกิน', export_guide: "แต่ละไฟล์ครอบคลุมได้ไม่เกิน {chunkLimit} ชังก์ รวมอากาศ หากเกินจะปฏิเสธไฟล์เดียว การแบ่งอัตโนมัติใช้พื้นที่กะทัดรัด วางแต่ละส่วนตามพิกัด XYZ ที่ระบุ"
     }
 };
 function t(k) {
@@ -696,7 +696,7 @@ async function loadFile(file) {
     try {
         const buf = new Uint8Array(await file.arrayBuffer());
         let parsed = BloxdSchemConverter.parseBloxdschemChunks(buf);
-        const normalized=BloxdChunkPolicy.plan(parsed.chunks,parsed.size),sourceOrigin={x:parsed.pos.x+normalized.offset.x,y:parsed.pos.y+normalized.offset.y,z:parsed.pos.z+normalized.offset.z};
+        const normalized=BloxdChunkPolicy.plan(parsed.chunks,parsed.size),fileOffset=BloxdChunkPolicy.filenameOffset(file.name),sourceOrigin={x:parsed.pos.x+normalized.offset.x+fileOffset.x,y:parsed.pos.y+normalized.offset.y+fileOffset.y,z:parsed.pos.z+normalized.offset.z+fileOffset.z};
         if(Object.values(normalized.offset).some(n=>n!==0)||['x','y','z'].some(k=>normalized.size[k]!==parsed.size[k])){
             const shifted={};for(const group of normalized.groups)for(const r of group)shifted[r.pos.join(',')]=r.data;
             parsed={...parsed,size:normalized.size,chunks:shifted,nCX:Math.ceil(normalized.size.x/32),nCY:Math.ceil(normalized.size.y/32),nCZ:Math.ceil(normalized.size.z/32)};
@@ -823,7 +823,7 @@ function openExportModal() {
     const sel = buildSelectedMap();
     if (!sel) { showToast(t('noSelection')); return; }
     const nCY = Math.ceil(sel.height / CHUNK);
-    const totalChunks = BloxdChunkPolicy.count(sel.chunks);
+    const totalChunks = BloxdChunkPolicy.coveredCount({x:sel.width,y:sel.height,z:sel.length});
     const rects = BloxdSchemConverter.partitionGridChunks(sel.chunks, sel.nCX, nCY, sel.nCZ, BloxdChunkPolicy.MAX_CHUNKS_PER_FILE);
     const splitParts = rects.length;
 
@@ -856,6 +856,10 @@ function selectedExportMode() {
 }
 
 async function doExport(mode) {
+    try { return await performExport(mode); }
+    catch (error) { alert(error.message || String(error)); }
+}
+async function performExport(mode) {
     closeExportModal();
     if (!current) return;
     const sel = buildSelectedMap();
