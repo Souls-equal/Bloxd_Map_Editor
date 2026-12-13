@@ -13,6 +13,7 @@ The repository remains a static GitHub Pages site. Visitors do not need to insta
 - [Phase 2 editing/asset correctness, matched benchmarks and baseline reconciliation](docs/phase2-editing-results.md)
 - [Phase 3 global performance and stress-test results](docs/phase3-global-results.md)
 - [Phase 3 pre-implementation bottleneck analysis](docs/phase3-bottlenecks.md)
+- [Phase 4 chunk architecture, optimal packing, matched results and game-validation caveat](docs/phase4-chunk-packing.md)
 - [GitHub Pages deployment contract and verification status](docs/deployment.md)
 - [Existing asset-index build utility](tools/README.md)
 
@@ -51,15 +52,28 @@ node tools/report-editing.mjs
 # Phase 3: seven pages, six tools, 1,000-instance capacity and lifecycle probes
 BENCH_REV=f79f223 BENCH_LABEL=my-global-before npm run bench:global
 BENCH_LABEL=my-global-after npm run bench:global
-npm run report:global # uses the checked-in canonical paired results
+npm run report:global # historical Phase 3 canonical results
+# Phase 4: fixed-input shared chunk export matrix, fresh process per case
+BENCH_REV=ccfa1ae BENCH_LABEL=before npm run bench:chunks
+BENCH_LABEL=after npm run bench:chunks
+npm run report:chunks
 ```
 
 Raw results are in `benchmarks/results/`. Legacy meshing is frozen verbatim from the base revision in `benchmarks/legacy-append.js`, not reconstructed as a slower strawman. Browser voxel A/B uses 15 warmup + 90 measured frames at 800×600. The grid test separately uses application antialiasing settings. On a software GPU the legacy million-voxel run can take several minutes. A five-million-voxel legacy CPU failure is expected and explicitly recorded rather than estimated.
 
 Solid volumes are best cases for greedy meshing. Alternating material/checkerboard cases demonstrate its limits. Figures are cold single-run samples, not universal frame-rate guarantees. Actual GPU VRAM and cross-device FPS require real-hardware profiling.
 
+## Chunk export policy
+
+All tools enforce **200 meaningful chunks per schematic**, including a request for a single file. Air-only/empty records are omitted; each fixed-grid map needs `ceil(occupiedChunks / 200)` files under the sparse-record model. Parts retain the same complete map frame: **paste all parts at the same XYZ anchor** shown by their guide, not at each island's occupied minimum.
+
+For lossless whole-map repacking in Schem Splitter, use **Pack full map**. The existing **Detect & Split** remains a separate object-extraction workflow that intentionally removes platform floors.
+
+**In-game sparse-paste acceptance remains unverified.** Independent Avro validation, exact reconstruction and all-tool browser tests pass, but they do not certify current Bloxd server behavior. See the Phase 4 report's compatibility caveat and in-game acceptance checklist before deployment.
+
 ## Source boundaries
 
+- `chunk-policy.js`: shared 200-chunk limit, meaningful-data rules, sparse schema-0 encoding, exact packing and coordinate translation; no rendering dependency.
 - `src/voxel/chunks.ts`: existing 32³ X-major/Z-fast layout, negative coordinate conversion, dirty-neighbor indexing and bounded halo extraction.
 - `src/voxel/mesher.ts`: engine-independent opaque surface geometry and material-ID output; colorization is separate.
 - `src/voxel/client.ts`, `worker.ts`: one in-flight chunk, transferable result buffers, real cancellation, worker-error/timeout fallback.

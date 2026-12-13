@@ -1524,7 +1524,7 @@ window.Exporter = class Exporter {
 
         // Au-delà de ce nombre de chunks, on découpe en plusieurs fichiers .bloxdschem
         // (même limite que le Terrain Editor : Bloxd.io refuse ~200+ chunks par //schematic load)
-        this.MAX_CHUNKS_PER_FILE = 180;
+        this.MAX_CHUNKS_PER_FILE = BloxdChunkPolicy.MAX_CHUNKS_PER_FILE;
 
         // Épaisseur de remplissage sous la surface d'un terrain heightmap à l'export —
         // DOIT rester identique à TerrainManager.getExportBlocks() (FILL_DEPTH = 4),
@@ -1872,6 +1872,11 @@ window.Exporter = class Exporter {
             h = Math.max(1, Number(schem.size.y) || 1);
             d = Math.max(1, Number(schem.size.z) || 1);
         }
+        if(schem?.size&&inst.mesh?.computeWorldMatrix&&window.BABYLON){
+            inst.mesh.computeWorldMatrix(true);const matrix=inst.mesh.getWorldMatrix(),co=inst._centerOffset||{x:0,z:0};
+            const points=[];for(const x of [0,w-1])for(const y of [0,h-1])for(const z of [0,d-1])points.push(BABYLON.Vector3.TransformCoordinates(new BABYLON.Vector3(x-co.x,y,z-co.z),matrix));
+            const bounds={};for(const axis of ['x','y','z']){bounds['min'+axis.toUpperCase()]=Math.floor(Math.min(...points.map(p=>p[axis])))-6;bounds['max'+axis.toUpperCase()]=Math.ceil(Math.max(...points.map(p=>p[axis])))+6;}return bounds;
+        }
         const rot = (((Number(inst.rotationY) || 0) % 360) + 360) % 360;
         if (rot % 180 === 90) { const t = w; w = d; d = t; }
         const M = 6; // marge de sécurité
@@ -1945,7 +1950,7 @@ window.Exporter = class Exporter {
         const nCY = Math.max(1, Math.ceil(sizeY / CHUNK));
 
         // ── 3) Accumulation au niveau CHUNK (la seule structure stockée) ──
-        // "cx,cy,cz" -> Int32Array(32768). 4 Ko par chunk occupé, quel que soit
+        // "cx,cy,cz" -> Int32Array(32768). 128 KiB par chunk occupé, quel que soit
         // le nombre de blocs de la scène (l'ancienne Map d'objets par bloc coûtait
         // ~100× plus et cassait au-delà de ~16,7M blocs).
         const chunks = new Map();
@@ -1960,7 +1965,7 @@ window.Exporter = class Exporter {
             if (writtenBlocks >= this.HARD_MAX_BLOCKS) { stats.truncated = true; return; }
             wx = Math.round(wx); wy = Math.round(wy); wz = Math.round(wz);
             const nx = wx - gMinX, ny = wy - yMin, nz = wz - gMinZ;
-            if (nx < 0 || ny < 0 || nz < 0) return; // hors bornes calculées (ne devrait pas arriver)
+            if (nx < 0 || ny < 0 || nz < 0) {stats.invalidBounds=true;return;} // fail closed below
             const cx = nx >> 5, cy = ny >> 5, cz = nz >> 5;
             const key = cx + ',' + cy + ',' + cz;
             let arr = chunks.get(key);
@@ -1999,8 +2004,8 @@ window.Exporter = class Exporter {
             if (writtenBlocks >= this.HARD_MAX_BLOCKS) { stats.truncated = true; break; }
 
             let schem = null;
-            try { schem = this.assetManager.getTemplateSchem(inst.name); } catch (e) { continue; }
-            if (!schem || !Array.isArray(schem.blocks) || schem.blocks.length === 0) continue;
+            try { schem = this.assetManager.getTemplateSchem(inst.name); } catch (e) { alert('Export aborted: missing asset '+inst.name); return null; }
+            if (!schem || !Array.isArray(schem.blocks) || schem.blocks.length === 0) {alert('Export aborted: missing asset '+inst.name);return null;}
 
             const co = (inst._centerOffset && typeof inst._centerOffset === 'object') ?
                 inst._centerOffset : { x: 0, z: 0 };
@@ -2123,101 +2128,21 @@ window.Exporter = class Exporter {
             alert(t('noBlocksToExport', 'No blocks to export!'));
             return null;
         }
+        if (stats.invalidBounds) {alert("Export aborted: transformed block outside calculated bounds.");return null;}
         if (stats.truncated) {
             alert(t('exportSplitTruncated',
-                'Export truncated at safety limit. For larger scenes export sections separately.'));
+                'Export aborted at safety limit; no partial map was downloaded. Export sections separately.'));
+            return null;
         }
         assetCells.clear(); // priorités déjà résolues dans les chunks
 
-        // Le format Bloxd ne sérialise pas une liste « sparse » de chunks : le
-        // nombre de chunks annoncé doit correspondre à toute la grille définie
-        // par sizeX × sizeY × sizeZ. Les fichiers produits par l'éditeur de
-        // terrain et les schems fournis remplissent les trous avec un chunk AIR.
-        // Compter seulement chunks.size créait un fichier lisible par notre
-        // prévisualiseur, mais incomplet pour le décodeur serveur de Bloxd (HTTP
-        // 400 lors du //schematic load).
-        const totalChunks = nCX * nCY * nCZ;
-        const elapsedMs = Math.round(
-            ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0
-        );
-        console.log(`[Exporter] Scène accumulée : ${totalChunks} chunks, ${stats.terrainBlocks} blocs terrain, ` +
-            `${stats.assetBlocks} blocs assets (dont ${stats.autoTerraformBlocks} auto-terraform) — ${elapsedMs} ms`);
-
-        const doSplit = !forceSingle && totalChunks > this.MAX_CHUNKS_PER_FILE;
-
-        if (!doSplit) {
-            // === UN SEUL FICHIER .bloxdschem ===
-            progress('writing', 1, 1);
-            const bytes = this._writeBinaryFromChunks(chunks, gMaxX - gMinX, sizeY, gMaxZ - gMinZ);
-            const file = { name: 'full.bloxdschem', bytes, posX: anchor.x, posY: anchor.y, posZ: anchor.z, chunkCount: totalChunks };
-            console.log(`[Exporter] Export mono-fichier : ${file.bytes.length} octets, ${totalChunks} chunks` +
-                (forceSingle ? ` (forcé, au-delà de la limite ${this.MAX_CHUNKS_PER_FILE} chunks)` : ''));
-            return { mode: 'single', anchor, files: [file], totalChunks, stats, elapsedMs: Math.round(
-                ((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0
-            ) };
-        }
-
-        // === Découpage en régions X/Z (mêmes formules que les 2 autres outils) ===
-        const mt = Math.max(1, Math.floor(Math.sqrt(this.MAX_CHUNKS_PER_FILE / nCY)));
-        // Répartit les chunks par région (une seule passe).
-        const buckets = new Map(); // "rx,rz" -> Map<chunkKey, Int32Array>
-        for (const [key, arr] of chunks) {
-            const c = key.split(',');
-            const bk = Math.floor((+c[0]) / mt) + ',' + Math.floor((+c[2]) / mt);
-            let m = buckets.get(bk);
-            if (!m) { m = new Map(); buckets.set(bk, m); }
-            m.set(key, arr);
-        }
-        const regions = [];
-        for (const bk of buckets.keys()) {
-            const p = bk.split(',');
-            regions.push([+p[0], +p[1]]);
-        }
-        regions.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-
-        const files = [];
-        let partNum = 1;
-        for (let ri = 0; ri < regions.length; ri++) {
-            const [rx, rz] = regions[ri];
-            const stx = rx * mt, etx = Math.min(nCX, stx + mt);
-            const stz = rz * mt, etz = Math.min(nCZ, stz + mt);
-
-            const regionMap = buckets.get(rx + ',' + rz);
-            // Clés relocalisées dans la région (X/Z locaux, Y global → toutes les
-            // parties partagent la même étendue Y, donc se superposent correctement).
-            const regionChunks = new Map();
-            for (const [key, arr] of regionMap) {
-                const c = key.split(',').map(Number);
-                regionChunks.set((c[0] - stx) + ',' + c[1] + ',' + (c[2] - stz), arr);
-            }
-            const bytes = this._writeBinaryFromChunks(regionChunks, (etx - stx) * CHUNK, sizeY, (etz - stz) * CHUNK);
-
-            // Libère les chunks de la région dès que sa partie est écrite.
-            for (const key of regionMap.keys()) chunks.delete(key);
-            buckets.delete(rx + ',' + rz);
-
-            const posX = anchor.x + stx * CHUNK;
-            const posY = anchor.y;
-            const posZ = anchor.z + stz * CHUNK;
-            // _writeBinaryFromChunks complète les trous de la grille avec de
-            // l'air. Le compteur affiché doit donc refléter la grille réellement
-            // présente dans le fichier, et non uniquement ses chunks non vides.
-            const regionChunkCount = (etx - stx) * nCY * (etz - stz);
-            files.push({
-                name: `${partNum}_[${posX},${posY},${posZ}].bloxdschem`,
-                bytes, posX, posY, posZ, chunkCount: regionChunkCount
-            });
-            partNum++;
-            progress('splitting', ri + 1, regions.length);
-            await this._yieldToBrowser();
-        }
-
-        console.log(`[Exporter] Scène découpée en ${files.length} parties (${totalChunks} chunks) — ` +
-            `total ${Math.round(files.reduce((s, f) => s + f.bytes.length, 0) / 1048576, 1)} Mo de .bloxdschem`);
-        return {
-            mode: 'split', anchor, files, totalChunks, stats,
-            elapsedMs: Math.round(((typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now()) - t0)
-        };
+        const outputs = BloxdChunkPolicy.buildOutputs(chunks,
+            {x:gMaxX-gMinX,y:sizeY,z:gMaxZ-gMinZ}, 'scene');
+        const files = outputs.map((p,i) => ({name:outputs.length===1?'full.bloxdschem':`${i+1}_[${anchor.x},${anchor.y},${anchor.z}].bloxdschem`,
+            bytes:p.bytes,posX:anchor.x,posY:anchor.y,posZ:anchor.z,chunkCount:p.chunks}));
+        const totalChunks=files.reduce((n,f)=>n+f.chunkCount,0);
+        return {mode:files.length>1?'split':'single',anchor,files,totalChunks,stats,
+            elapsedMs:Math.round(performance.now()-t0)};
     }
 
     /**
@@ -2246,28 +2171,7 @@ window.Exporter = class Exporter {
         const zip = new window.JSZip();
         const schemFolder = zip.folder(foldername);
 
-        let guideTxt = "============================================================\n";
-        guideTxt += "📦 SCÈNE DÉCOUPÉE EN PARTIES (<200 CHUNKS/FICHIER)\n";
-        guideTxt += "============================================================\n\n";
-        guideTxt += "Cette scène (terrain + assets) étant volumineuse, elle a été découpée en\n";
-        guideTxt += "plusieurs fichiers pour respecter la limite technique de Bloxd.io\n";
-        guideTxt += "(~200 chunks maximum par commande //schematic load).\n\n";
-        guideTxt += "⚠️ IMPORTANT : Bloxd.io ne repositionne PAS automatiquement chaque partie à sa\n";
-        guideTxt += "place dans le monde : c'est à VOUS de vous déplacer entre deux chargements,\n";
-        guideTxt += "sinon toutes les parties se superposent au même endroit.\n\n";
-        guideTxt += "INSTRUCTIONS D'IMPORTATION :\n";
-        guideTxt += `1. Placez tous les fichiers .bloxdschem du dossier "${foldername}" dans le répertoire schématiques de Bloxd.\n`;
-        guideTxt += "2. En jeu, rendez-vous à la position de l'angle de collage indiqué dans le nom du 1er fichier.\n";
-        guideTxt += "3. Pour chaque fichier ci-dessous, déplacez-vous à la position [posX,posY,posZ] indiquée dans\n";
-        guideTxt += "   son nom, PUIS chargez-le :\n\n";
-        guideTxt += "🚨 RÈGLE D'OR — ALTITUDE Y CONSTANTE :\n";
-        guideTxt += "Bloxd colle chaque schéma PAR RAPPORT À VOTRE POSITION, Y COMPRIS VOTRE HAUTEUR !\n";
-        guideTxt += `Chargez TOUTES les parties depuis EXACTEMENT la même altitude Y=${anchor.y}.\n`;
-        guideTxt += "Si vous marchez sur du terrain déjà généré (dunes, collines...), votre Y varie et\n";
-        guideTxt += "la partie suivante sera DÉCALÉE VERTICALEMENT.\n";
-        guideTxt += "👉 Astuce : passez en vol (/fly ou mode créatif), placez-vous à Y exact affiché\n";
-        guideTxt += "   à l'écran, et vérifiez ce Y avant CHAQUE //schematic load.\n\n";
-
+        let guideTxt=`Maximum ${BloxdChunkPolicy.MAX_CHUNKS_PER_FILE} meaningful chunks per file.\nPaste ALL parts at the SAME anchor (${anchor.x}, ${anchor.y}, ${anchor.z}).\n\n`;
         files.forEach(f => {
             schemFolder.file(f.name, f.bytes);
             const short = f.name.replace(/\.bloxdschem$/i, '');
@@ -2290,67 +2194,9 @@ window.Exporter = class Exporter {
 
     _yieldToBrowser() { return new Promise(r => setTimeout(r, 0)); }
 
-    /**
-     * Sérialise une grille complète de chunks en binaire .bloxdschem (Avro + RLE).
-     *
-     * Bloxd attend un enregistrement pour CHAQUE cellule de la grille annoncée
-     * dans l'en-tête, y compris celles qui ne contiennent que de l'air. Une map
-     * sparse est pratique en mémoire, mais ne constitue pas un .bloxdschem
-     * valide côté jeu : les chunks suivants sont alors lus à un mauvais offset.
-     */
+    // Shared schema-0 writer; refuses oversized direct calls.
     _writeBinaryFromChunks(chunks, sizeX, sizeY, sizeZ) {
-        const parts = [];
-        const nCX = Math.max(1, Math.ceil(sizeX / this.CHUNK));
-        const nCY = Math.max(1, Math.ceil(sizeY / this.CHUNK));
-        const nCZ = Math.max(1, Math.ceil(sizeZ / this.CHUNK));
-        const totalChunks = nCX * nCY * nCZ;
-        const airRle = this._encodeChunkRLE(new Int32Array(this.CHUNK_VOL));
-        const MAX_AVRO_BLOCK_ENTRIES = 512; // même découpage que Terrain Editor
-
-        parts.push(new Uint8Array([0, 0, 0, 0])); // header Avro v0
-        parts.push(this._writeAvroString('BloxdExport'));
-        parts.push(this._writeAvroInt(0)); // px
-        parts.push(this._writeAvroInt(0)); // py
-        parts.push(this._writeAvroInt(0)); // pz
-        parts.push(this._writeAvroInt(sizeX));
-        parts.push(this._writeAvroInt(sizeY));
-        parts.push(this._writeAvroInt(sizeZ));
-
-        // Un tableau Avro peut être découpé en plusieurs blocs. Cette forme est
-        // celle produite par les autres exporteurs du projet et évite un bloc
-        // Avro géant pour les grandes scènes.
-        let inAvroBlock = 0;
-        const startAvroBlock = (count) => parts.push(this._writeAvroInt(count));
-        for (let cx = 0; cx < nCX; cx++) {
-            for (let cy = 0; cy < nCY; cy++) {
-                for (let cz = 0; cz < nCZ; cz++) {
-                    if (inAvroBlock === 0) {
-                        startAvroBlock(Math.min(MAX_AVRO_BLOCK_ENTRIES, totalChunks - (cx * nCY * nCZ + cy * nCZ + cz)));
-                    }
-                    const key = cx + ',' + cy + ',' + cz;
-                    const arr = chunks.get(key);
-                    const rle = arr ? this._encodeChunkRLE(arr) : airRle;
-                    parts.push(this._writeAvroInt(cx));
-                    parts.push(this._writeAvroInt(cy));
-                    parts.push(this._writeAvroInt(cz));
-                    parts.push(this._writeAvroInt(rle.length)); // avro bytes
-                    parts.push(rle);
-                    inAvroBlock = (inAvroBlock + 1) % MAX_AVRO_BLOCK_ENTRIES;
-                }
-            }
-        }
-
-        parts.push(this._writeAvroInt(0)); // fin du tableau Avro
-
-        let totalLen = 0;
-        for (const p of parts) totalLen += p.length;
-        const result = new Uint8Array(totalLen);
-        let offset = 0;
-        for (const p of parts) {
-            result.set(p, offset);
-            offset += p.length;
-        }
-        return result;
+        return BloxdChunkPolicy.encodeSchem('BloxdExport', chunks, sizeX, sizeY, sizeZ);
     }
 
     _downloadBinary(bytes, filename, mime) {

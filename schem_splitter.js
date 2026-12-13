@@ -10,6 +10,7 @@ const CHUNK=32, CHUNK_VOL=32768, AIR=0;
 const LANG_KEY='bloxdTools.lang';
 const T={
     en:{
+        pack_map:"📦 Pack full map (≤{chunkLimit} chunks/file)",
         import:'Import .bloxdschem', detect:'Detect & Split', download:'Download ZIP',
         detectTitle:'Detect and separate units', downloadTitle:'Download units as ZIP',
         drop:'Drop your .bloxdschem here', unit:'unit', blocks:'blocks',
@@ -27,6 +28,7 @@ const T={
         sg_btn:'Choose a .bloxdschem',
     },
     fr:{
+        pack_map:"📦 Carte complète (≤{chunkLimit} chunks/fichier)",
         import:'Importer .bloxdschem', detect:'Détecter & Séparer', download:'Télécharger ZIP',
         detectTitle:'Détecter et séparer les unités', downloadTitle:'Télécharger les unités en ZIP',
         drop:'Déposez votre .bloxdschem ici', unit:'unité', blocks:'blocs',
@@ -43,6 +45,7 @@ const T={
         sg_btn:'Choisir un .bloxdschem',
     },
     ja:{
+        pack_map:"📦 マップ全体を梱包 (≤{chunkLimit} チャンク/ファイル)",
         import:'.bloxdschem インポート', detect:'検出&分割', download:'ZIP保存',
         detectTitle:'ユニットを検出して分離', downloadTitle:'ZIP保存',
         drop:'.bloxdschemをドロップ', unit:'ユニット', blocks:'ブロック',
@@ -58,6 +61,7 @@ const T={
         sg_btn:'.bloxdschem を選ぶ',
     },
     ko:{
+        pack_map:"📦 전체 맵 묶기 (파일당 ≤{chunkLimit} 청크)",
         import:'.bloxdschem 가져오기', detect:'감지&분할', download:'ZIP 저장',
         detectTitle:'유닛 감지 및 분리', downloadTitle:'ZIP 저장',
         drop:'.bloxdschem 드롭', unit:'유닛', blocks:'블록',
@@ -73,6 +77,7 @@ const T={
         sg_btn:'.bloxdschem 선택',
     },
     th:{
+        pack_map:"📦 รวมทั้งแผนที่ (≤{chunkLimit} ชังก์/ไฟล์)",
         import:'นำเข้า .bloxdschem', detect:'ตรวจจับ&แยก', download:'บันทึก ZIP',
         detectTitle:'ตรวจจับและแยกยูนิต', downloadTitle:'บันทึก ZIP',
         drop:'วาง .bloxdschem ที่นี่', unit:'ยูนิต', blocks:'บล็อก',
@@ -88,14 +93,13 @@ const T={
         sg_btn:'เลือก .bloxdschem',
     }
 };
-function t(k){const l=(typeof localStorage!=='undefined'&&localStorage.getItem(LANG_KEY))||'en';return(T[l]||T.en)[k]||k;}
+function t(k){const l=(typeof localStorage!=='undefined'&&localStorage.getItem(LANG_KEY))||'en';return BloxdChunkPolicy.limitText((T[l]||T.en)[k]||T.en[k]||k);}
 
 // ─── Avro decode ───
 function ruv(b,o){let x=0,s=0;for(let i=0;i<10;i++){if(o.v>=b.length)break;const c=b[o.v++];if(c<128)return x|(c<<s);x|=(c&127)<<s;s+=7;}return x;}
 function rai(b,o){const z=ruv(b,o);return(z>>>1)^-(z&1);}
 function ras(b,o){const l=rai(b,o);if(l<0||o.v+l>b.length)return'';const s=b.subarray(o.v,o.v+l);o.v+=l;return new TextDecoder().decode(s);}
 function rab(b,o){const l=rai(b,o);if(l<0||o.v+l>b.length)return new Uint8Array(0);const s=b.slice(o.v,o.v+l);o.v+=l;return s;}
-function decodeRLE(rle){const a=new Int32Array(CHUNK_VOL);const o={v:0};let i=0;while(i<CHUNK_VOL&&o.v<rle.length){const c=ruv(rle,o);const id=ruv(rle,o);for(let k=0;k<c&&i<CHUNK_VOL;k++)a[i++]=id;}return a;}
 
 function parseSchem(buf){
     const b=buf instanceof Uint8Array?buf:new Uint8Array(buf);
@@ -110,7 +114,7 @@ function parseSchem(buf){
         if(bc<0){bc=-bc;rai(b,o);}
         for(let i=0;i<bc;i++){
             const cx=rai(b,o),cy=rai(b,o),cz=rai(b,o);
-            const rle=rab(b,o);const arr=decodeRLE(rle);
+            const rle=rab(b,o);const arr=BloxdChunkPolicy.decodeRLE(rle);if(!arr)continue;
             const bX=cx*CHUNK,bY=cy*CHUNK,bZ=cz*CHUNK;
             for(let lx=0;lx<CHUNK;lx++)for(let ly=0;ly<CHUNK;ly++)for(let lz=0;lz<CHUNK;lz++){
                 const id=arr[lx*1024+ly*32+lz];if(id===AIR)continue;
@@ -135,33 +139,14 @@ function parseSchem(buf){
         }
     });
     const sX=mxX-mnX+1,sY=mxY-mnY+1,sZ=mxZ-mnZ+1;
-    return{name,blocks:finalBlocks,totalBlocks:total,size:{x:sX,y:sY,z:sZ},
+    return{name,rawSize:{x:sx,y:sy,z:sz},blocks:finalBlocks,totalBlocks:total,size:{x:sX,y:sY,z:sZ},
         rawMin:{x:mnX,y:mnY,z:mnZ},rawPos:{x:px,y:py,z:pz},aabb:{minX:0,minY:0,minZ:0,maxX:sX-1,maxY:sY-1,maxZ:sZ-1}};
-}
-
-// ─── Avro encode ───
-function wuv(n){n=Math.floor(n);const o=[];while(n>=128){o.push((n&127)|128);n=Math.floor(n/128);}o.push(n&127);return new Uint8Array(o);}
-function wai(n){n=Math.floor(n);const zz=n<0?((-n)*2-1):(n*2);return wuv(zz);}
-function was(s){const e=new TextEncoder().encode(s);const l=wai(e.length);const r=new Uint8Array(l.length+e.length);r.set(l,0);r.set(e,l.length);return r;}
-function wab(b){const l=wai(b.length);const r=new Uint8Array(l.length+b.length);r.set(l,0);r.set(b,l.length);return r;}
-function encodeRLE(arr){const p=[];let i=0;while(i<arr.length){let c=arr[i],r=1;while(i+r<arr.length&&arr[i+r]===c&&r<0x7fffffff)r++;p.push(wuv(r),wuv(c));i+=r;}return cat(p);}
-function cat(parts){let t=0;for(const p of parts)t+=p.length;const r=new Uint8Array(t);let o=0;for(const p of parts){r.set(p,o);o+=p.length;}return r;}
-function encodeSchem(name,blocksMap,sX,sY,sZ){
-    const airRle=encodeRLE(new Int32Array(CHUNK_VOL));
-    const nCX=Math.ceil(sX/CHUNK),nCY=Math.ceil(sY/CHUNK),nCZ=Math.ceil(sZ/CHUNK);
-    const total=nCX*nCY*nCZ;
-    const ps=[new Uint8Array([0,0,0,0]),was(name),wai(0),wai(0),wai(0),wai(sX),wai(sY),wai(sZ),wai(total)];
-    for(let cx=0;cx<nCX;cx++)for(let cy=0;cy<nCY;cy++)for(let cz=0;cz<nCZ;cz++){
-        ps.push(wai(cx),wai(cy),wai(cz));const a=blocksMap.get(cx+','+cy+','+cz);
-        ps.push(wab(a?encodeRLE(a):airRle));
-    }
-    ps.push(wai(0));return cat(ps);
 }
 
 // ─── Parse offset from filename (_x123_z456) ───
 function parseOffsetFromName(filename){
     const mx=filename.match(/_x(-?\d+)/i),mz=filename.match(/_z(-?\d+)/i);
-    if(mx&&mz)return{x:parseInt(mx[1],10),y:0,z:parseInt(mz[1],10)};
+    if(mx&&mz)return{x:parseInt(mx[1],10),y:Number(filename.match(/_y(-?\d+)/i)?.[1]||0),z:parseInt(mz[1],10)};
     const mx2=filename.match(/-x(-?\d+)/i),mz2=filename.match(/-z(-?\d+)/i);
     if(mx2&&mz2)return{x:parseInt(mx2[1],10),y:0,z:parseInt(mz2[1],10)};
     return null;
@@ -286,7 +271,7 @@ function detectUnitsByXZ(voxels){
     units.sort((a,b)=>b.count-a.count);
     return units;
 }
-function encodeUnit(unit,name){
+function encodeUnitParts(unit,name){
     const{blocks,aabb}=unit;const sx=aabb.maxX-aabb.minX+1,sy=aabb.maxY-aabb.minY+1,sz=aabb.maxZ-aabb.minZ+1;
     const chunkMap=new Map();
     for(const b of blocks){
@@ -295,8 +280,10 @@ function encodeUnit(unit,name){
         const k=cx+','+cy+','+cz;let arr=chunkMap.get(k);if(!arr){arr=new Int32Array(CHUNK_VOL);chunkMap.set(k,arr);}
         arr[(nx-cx*CHUNK)*1024+(ny-cy*CHUNK)*32+(nz-cz*CHUNK)]=b.id;
     }
-    return encodeSchem(name,chunkMap,sx,sy,sz);
+    return BloxdChunkPolicy.buildOutputs(chunkMap,{x:sx,y:sy,z:sz},name);
 }
+
+function encodeUnit(unit,name){const parts=encodeUnitParts(unit,name);if(parts.length!==1)throw new Error('Use encodeUnitParts for large units');return parts[0].bytes;}
 
 // ─── Block colors (palette unifiée — block_colors.js) ───
 function blockColor(id){return(typeof BloxdBlockColors!=='undefined')?BloxdBlockColors.hex(id):0x808080;}
@@ -541,6 +528,7 @@ function pickUnitAt(clientX,clientY){
 
 // ─── State ───
 let currentSchem=null,currentVoxels=null,currentUnits=null,highlightedUnit=null;
+let fullMapSources=[];
 
 async function handleImport(files){
     const parsed=[];
@@ -554,6 +542,7 @@ async function handleImport(files){
         }catch(e){console.error(e);}
     }
     if(!parsed.length)return;
+    fullMapSources=parsed;
     const schem=parsed.length>1?mergeSchems(parsed):parsed[0];
     currentSchem=schem;
     syncStartGuide();
@@ -725,6 +714,22 @@ async function handleDetect(){
     if(btnDet){btnDet.disabled=false;btnDet.style.opacity=1;}
 }
 
+function packFullMap() {
+    const chunks=new Map(),size={x:0,y:0,z:0};
+    for(const p of fullMapSources){const off=p._offset||{x:0,y:0,z:0},pos=p.rawPos||{x:0,y:0,z:0};
+        const min=p.rawMin||{x:0,y:0,z:0},shift={x:off.x+pos.x+min.x,y:off.y+pos.y+min.y,z:off.z+pos.z+min.z};
+        BloxdChunkPolicy.translateInto(chunks,p.blocks,shift);
+        for(const k of ['x','y','z'])size[k]=Math.max(size[k],off[k]+pos[k]+p.rawSize[k]);}
+    return BloxdChunkPolicy.buildOutputs(chunks,size,'map');
+}
+async function handlePackDownload() {
+    const parts=packFullMap();if(!parts.length)return;
+    if(parts.length===1){const url=URL.createObjectURL(new Blob([parts[0].bytes]));const a=document.createElement('a');a.href=url;a.download=parts[0].filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;}
+    const zip=new JSZip();for(const p of parts)zip.file(p.filename,p.bytes);
+    zip.file('GUIDE.txt','Lossless full map. Paste ALL parts at the SAME anchor.\n'+parts.map(p=>`${p.filename}: offset (${p.ox},${p.oy},${p.oz})`).join('\n'));
+    const url=URL.createObjectURL(await zip.generateAsync({type:'blob',compression:'DEFLATE'}));const a=document.createElement('a');a.href=url;a.download='map.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
 async function handleDownload(){
     if(!currentUnits||!currentUnits.length)return;
     const pEl=document.getElementById('dl-prefix'),sEl=document.getElementById('dl-start'),zEl=document.getElementById('dl-zip');
@@ -733,14 +738,11 @@ async function handleDownload(){
     const padLen=Math.max(3,String(startNum+currentUnits.length-1).length);
     const zipName=(zEl&&zEl.value||'export').trim().replace(/[^\w\-]+/g,'_')||'export';
     const zip=new JSZip();
+    const manifest={schematics:[]};
     currentUnits.forEach((u,i)=>{
         const name=prefix+String(startNum+i).padStart(padLen,'0');
-        zip.file(name+'.bloxdschem',encodeUnit(u,name));
+        for(const p of encodeUnitParts(u,name)){zip.file(p.filename,p.bytes);manifest.schematics.push({file:p.filename,name,type:'auto',biome:'classic',offset:{x:u.aabb.minX+p.ox,y:u.aabb.minY+p.oy,z:u.aabb.minZ+p.oz}});}
     });
-    const manifest={schematics:currentUnits.map((u,i)=>{
-        const name=prefix+String(startNum+i).padStart(padLen,'0');
-        return{file:name+'.bloxdschem',name,type:'auto',biome:'classic'};
-    })};
     zip.file('manifest.json',JSON.stringify(manifest,null,2));
     const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=zipName+'.zip';a.click();
@@ -814,6 +816,7 @@ function applyI18n(){
     const btnImp=document.getElementById('btn-import');
     const btnDet=document.getElementById('btn-detect');
     const btnDl=document.getElementById('btn-download');
+    const btnPack=document.getElementById('btn-pack-map');if(btnPack)btnPack.textContent=t('pack_map');
     const dropMsg=document.querySelector('.drop-msg');
     if(btnImp)btnImp.innerHTML='<span>📂</span> '+t('import');
     if(btnDet)btnDet.innerHTML='<span>✂️</span> '+t('detect');
@@ -838,6 +841,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     });
     document.getElementById('btn-detect').addEventListener('click',handleDetect);
     document.getElementById('btn-download').addEventListener('click',handleDownload);
+    document.getElementById('btn-pack-map').addEventListener('click',handlePackDownload);
     // F = recentrer sur le schem
     window.addEventListener('keydown',e=>{
         if(e.key==='f'||e.key==='F'){
