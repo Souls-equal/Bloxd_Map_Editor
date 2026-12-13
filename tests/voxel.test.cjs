@@ -49,7 +49,7 @@ test('coordinate split/index and edit invalidation, including negative chunk bou
   }
   assert.equal(V.localIndex(31,31,31),32767);
   const chunks=new Map();const dirty=V.setVoxel(chunks,-32,31,0,1234567);
-  assert.deepEqual(Array.from(dirty),['-1,0,0','-2,0,0','-1,1,0','-1,0,-1']);
+  assert.deepEqual(Array.from(dirty),['-1,0,0']); // absent/air neighbors have no faces to change
   assert.equal(V.getVoxel(chunks,-32,31,0),1234567);
   assert.equal(V.setVoxel(chunks,-32,31,0,1234567).length,0);
   assert.throws(()=>V.setVoxel(chunks,0.5,0,0,1));
@@ -109,4 +109,18 @@ test('single-mesh asset adapter preserves negative coordinates, IDs and index of
   const g=V.meshCombined(chunks);assert.equal(g.quads,12);
   assert.equal(Math.min(...g.positions),-1);assert.equal(Math.max(...g.indices),47);
   assert.deepEqual(emitted(chunks),faces(chunks));
+});
+test('dirty notifications are exact for negative boundaries, material changes and air neighbors',()=>{
+  const chunks=new Map();
+  // Three occupied face neighbors of a negative chunk corner; no diagonals needed.
+  for(const p of [[-33,-32,-32],[-32,-33,-32],[-32,-32,-33]])V.setVoxel(chunks,...p,1);
+  assert.deepEqual(Array.from(V.setVoxel(chunks,-32,-32,-32,2)).sort(),['-1,-1,-1','-2,-1,-1','-1,-2,-1','-1,-1,-2'].sort());
+  assert.deepEqual(Array.from(V.setVoxel(chunks,-32,-32,-32,3)),['-1,-1,-1']);
+  const changed=V.setVoxel(chunks,-32,-32,-32,0);assert.equal(changed.length,4);
+  // Only announced chunks can differ after an edit (full rebuild is the oracle).
+  for(const [p,id]of [[[-32,-32,-32],5],[[-32,-32,-32],7],[[-32,-32,-32],0],[[-1,-1,-1],1]]){
+    const before=new Map([...chunks.keys()].map(k=>[k,JSON.stringify(Array.from(V.meshChunk(chunks,k).positions))]));
+    const dirty=new Set(V.setVoxel(chunks,...p,id));
+    for(const [key,positions]of before)if(!dirty.has(key))assert.equal(JSON.stringify(Array.from(V.meshChunk(chunks,key).positions)),positions);
+  }
 });

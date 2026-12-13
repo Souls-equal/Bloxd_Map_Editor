@@ -892,6 +892,8 @@ window.createMeshFromSchem = function(scene, schem) {
 
     const mesh = new BABYLON.Mesh("schemMesh", scene);
     vertexData.applyToMesh(mesh);
+    // This renderer creates static, single-mesh voxel templates only.
+    mesh._bloxdStaticVoxelTemplate = true;
 
     const material = new BABYLON.StandardMaterial("schemMat", scene);
     material.specularColor = new BABYLON.Color3(0.05, 0.05, 0.05);
@@ -910,18 +912,52 @@ window.createMeshFromSchem = function(scene, schem) {
  * Instance d'asset (Babylon)
  */
 
+// Babylon routes vertex/index updates through this notification. Track a small
+// revision token without hashing large buffers or replacing existing callbacks.
+// Raw buffer mutation without a Babylon update call is not a supported upload.
+const assetGeometryRevisions = new WeakMap();
+function assetGeometryToken(mesh) {
+    const geometry = mesh.geometry;
+    if (!geometry) return null;
+    let token = assetGeometryRevisions.get(geometry);
+    if (!token) {
+        token = { revision: 0 };
+        assetGeometryRevisions.set(geometry, token);
+        const previous = geometry.onGeometryUpdated;
+        geometry.onGeometryUpdated = function (...args) {
+            token.revision++;
+            if (previous) previous.apply(this, args);
+        };
+    }
+    return { geometry, revision: token.revision };
+}
+function sameAssetGeometry(a, b) {
+    return a?.geometry === b?.geometry && a?.revision === b?.revision;
+}
+
 // Private centered source owned by the library template. Preserve source schem
 // coordinates for exports/foundations; immutable render geometry is shared by
 // ordinary clones. recenterMeshHorizontal still makes geometry unique on write.
 function centeredAssetTemplate(sourceMesh) {
-    if (sourceMesh._bloxdCenteredTemplate && !sourceMesh._bloxdCenteredTemplate.mesh.isDisposed()) return sourceMesh._bloxdCenteredTemplate;
+    const token = assetGeometryToken(sourceMesh);
+    const old = sourceMesh._bloxdCenteredTemplate;
+    if (old && !old.mesh.isDisposed() && sameAssetGeometry(old.token, token)) return old;
+    // Retire the hidden source only. Babylon retains its geometry until the
+    // last ordinary clone releases it; placed instances keep their snapshot.
+    if (old) old.mesh.dispose(false, false);
     const mesh = sourceMesh.clone(sourceMesh.name + '_centered');
     const offset = window.recenterMeshHorizontal ? window.recenterMeshHorizontal(mesh) : { x: 0, z: 0 };
     mesh.setEnabled(false); mesh.isVisible = false; mesh.isPickable = false;
     mesh.metadata = Object.assign({}, sourceMesh.metadata, { isAssetTemplate: true });
-    const cached = { mesh, offset };
+    mesh._bloxdStaticVoxelTemplate = sourceMesh._bloxdStaticVoxelTemplate === true;
+    const cached = { mesh, offset, token };
     sourceMesh._bloxdCenteredTemplate = cached;
-    sourceMesh.onDisposeObservable.addOnce(() => mesh.dispose(false, false));
+    if (!sourceMesh._bloxdCenteredDisposalObserver) {
+        sourceMesh._bloxdCenteredDisposalObserver = sourceMesh.onDisposeObservable.addOnce(() => {
+            sourceMesh._bloxdCenteredTemplate?.mesh.dispose(false, false);
+            sourceMesh._bloxdCenteredTemplate = null;
+        });
+    }
     return cached;
 }
 
@@ -956,7 +992,24 @@ window.AssetInstance = class AssetInstance {
 
     _createRenderableMesh(sourceMesh, cloneName) {
         let mesh = null;
-        if (sourceMesh && typeof sourceMesh.clone === 'function') {
+        if (sourceMesh?._bloxdStaticVoxelTemplate && sourceMesh.geometry &&
+            !sourceMesh.skeleton && !sourceMesh.morphTargetManager &&
+            !sourceMesh.animations.length && !sourceMesh.getChildren().length && !sourceMesh.parent) {
+            // Mesh.clone rescans and expands all positions for bounding info in
+            // Babylon 7.54. Static voxel sources already have immutable bounds.
+            // applyToMesh shares buffers AND uses the geometry's cached bounds.
+            // Keep ordinary Mesh semantics (editable pivots, picking, edges).
+            mesh = new BABYLON.Mesh(cloneName, this.scene);
+            sourceMesh.geometry.applyToMesh(mesh);
+            mesh.position.copyFrom(sourceMesh.position);
+            mesh.rotation.copyFrom(sourceMesh.rotation);
+            mesh.rotationQuaternion = sourceMesh.rotationQuaternion?.clone() || null;
+            mesh.scaling.copyFrom(sourceMesh.scaling);
+            mesh.setPivotMatrix(sourceMesh.getPivotMatrix().clone(), sourceMesh.isUsingPostMultiplyPivotMatrix());
+            mesh.sideOrientation = sourceMesh.sideOrientation;
+            mesh.metadata = { ...sourceMesh.metadata };
+        } else if (sourceMesh && typeof sourceMesh.clone === 'function') {
+            // Imported/custom meshes retain Babylon's complete cloning contract.
             mesh = sourceMesh.clone(cloneName);
         }
         if (!mesh) throw new Error(`Impossible de créer le mesh pour l'asset ${this.name}`);
@@ -1548,26 +1601,49 @@ window.SelectionManager = class SelectionManager {
         return !!(pick && pick.hit);
     }
 
+    _releaseEdgeCache() {
+        const entry = this._edgeCache;
+        if (!entry) return;
+        this._edgeCache = null;
+        this.scene.onBeforeRenderObservable.remove(entry.beforeRender);
+        entry.mesh.onDisposeObservable.remove(entry.onDispose);
+        entry.mesh.disableEdgesRendering();
+    }
+
+    _refreshEdgeCache(entry) {
+        if (entry.mesh.isDisposed()) { this._releaseEdgeCache(); return; }
+        const token = assetGeometryToken(entry.mesh);
+        if (!sameAssetGeometry(entry.token, token)) {
+            entry.mesh.disableEdgesRendering();
+            entry.token = token;
+        }
+        if (!entry.mesh.edgesRenderer) entry.mesh.enableEdgesRendering();
+        entry.mesh.edgesRenderer.isEnabled = entry.visible;
+    }
+
     _highlightMesh(mesh) {
-        if (!mesh) return;
-        try {
-            // Bound the reusable edge cache to one mesh. Repeated selection of
-            // the same asset need not re-extract every edge; selecting another
-            // releases the old cache rather than retaining a scene-sized cache.
-            if (this._edgeCacheMesh && this._edgeCacheMesh !== mesh) this._edgeCacheMesh.disableEdgesRendering();
-            this._edgeCacheMesh = mesh;
-            if (typeof mesh.enableEdgesRendering === 'function') {
-                if (mesh.edgesRenderer) mesh.edgesRenderer.isEnabled = true;
-                else mesh.enableEdgesRendering();
-                mesh.edgesWidth = 4.0;
-                mesh.edgesColor = new BABYLON.Color4(0.3, 1.0, 0.3, 1.0);
-            }
-        } catch (err) {}
+        if (!mesh || mesh.isDisposed()) return;
+        // Exactly one entry, including its lifecycle observers. Geometry
+        // replacement and in-place Babylon updates both invalidate the edges.
+        if (this._edgeCache?.mesh !== mesh) {
+            this._releaseEdgeCache();
+            const entry = { mesh, token: assetGeometryToken(mesh), visible: true };
+            this._edgeCache = entry;
+            entry.onDispose = mesh.onDisposeObservable.addOnce(() => this._releaseEdgeCache());
+            entry.beforeRender = this.scene.onBeforeRenderObservable.add(() => {
+                if (entry.visible) this._refreshEdgeCache(entry);
+            });
+        }
+        this._edgeCache.visible = true;
+        this._refreshEdgeCache(this._edgeCache);
+        mesh.edgesWidth = 4.0;
+        mesh.edgesColor = new BABYLON.Color4(0.3, 1.0, 0.3, 1.0);
     }
 
     _clearHighlight(mesh) {
         if (!mesh) return;
         try {
+            if (this._edgeCache?.mesh === mesh) this._edgeCache.visible = false;
             if (mesh.edgesRenderer) mesh.edgesRenderer.isEnabled = false;
         } catch (err) {}
     }
