@@ -2,10 +2,10 @@
  * Counts logical payloads, NEVER labels them physical VRAM or process memory. */
 (function(global){
   function memory(scene,chunks,manager) {
-    const voxelBuffers=new Set(),cpuBuffers=new Set(),gpuBuffers=new Set();
+    const voxelBuffers=new Set(),cpuBuffers=new Set(),cpuArrays=new Set(),gpuBuffers=new Set(),templateBuffers=new Set();
     let voxelBytes=0,cpuGeometryBytes=0,gpuLogicalBytes=0,jsGeometryNumbers=0;
     for(const arr of chunks?.values?.()||[])if(!voxelBuffers.has(arr.buffer)){voxelBuffers.add(arr.buffer);voxelBytes+=arr.buffer.byteLength;}
-    function cpu(data){if(!data)return;if(ArrayBuffer.isView(data)){if(!cpuBuffers.has(data.buffer)){cpuBuffers.add(data.buffer);cpuGeometryBytes+=data.buffer.byteLength;}}else if(Array.isArray(data))jsGeometryNumbers+=data.length;}
+    function cpu(data){if(!data)return;if(ArrayBuffer.isView(data)){if(!cpuBuffers.has(data.buffer)){cpuBuffers.add(data.buffer);cpuGeometryBytes+=data.buffer.byteLength;}}else if(Array.isArray(data)&&!cpuArrays.has(data)){cpuArrays.add(data);jsGeometryNumbers+=data.length;}}
     function gpu(buffer){if(buffer&&!gpuBuffers.has(buffer)){gpuBuffers.add(buffer);gpuLogicalBytes+=buffer.capacity||0;}}
     const templateGeometries=new Set(scene.meshes.filter(m=>m.metadata?.isAssetTemplate).map(m=>m.geometry));
     let templateCachedPayloadBytes=0;
@@ -13,9 +13,19 @@
       let bytes=0;
       for(const vb of Object.values(geometry.getVertexBuffers()||{})){cpu(vb.getData());gpu(vb.getBuffer());bytes+=vb.getBuffer()?.capacity||0;}
       cpu(geometry.getIndices());gpu(geometry.getIndexBuffer());bytes+=geometry.getIndexBuffer()?.capacity||0;
-      if(templateGeometries.has(geometry))templateCachedPayloadBytes+=bytes;
+      if(templateGeometries.has(geometry)) {
+        const buffers=[...Object.values(geometry.getVertexBuffers()||{}).map(vb=>vb.getBuffer()),geometry.getIndexBuffer()];
+        for(const b of buffers)if(b&&!templateBuffers.has(b)){templateBuffers.add(b);templateCachedPayloadBytes+=b.capacity||0;}
+      }
     }
-    return {voxelBytes,cpuGeometryArrayBufferBytes:cpuGeometryBytes,cpuGeometryJSNumbers:jsGeometryNumbers,gpuLogicalBufferCapacityBytes:gpuLogicalBytes,templateCachedPayloadBytes,
+    // EdgesRenderer owns separate buffers, not Babylon scene.geometries.
+    const edgeBuffers=new Set(),edgeArrays=new Set();let highlightLogicalBufferBytes=0,highlightJSNumbers=0,highlightEntries=0;
+    for(const mesh of scene.meshes)if(mesh.edgesRenderer){
+      highlightEntries++;const edge=mesh.edgesRenderer;
+      for(const b of [...Object.values(edge._buffers||{}).map(v=>v.getBuffer()),edge._ib])if(b&&!edgeBuffers.has(b)){edgeBuffers.add(b);highlightLogicalBufferBytes+=b.capacity||0;}
+      for(const data of [edge._linesPositions,edge._linesNormals,edge._linesIndices])if(data&&!edgeArrays.has(data)){edgeArrays.add(data);highlightJSNumbers+=data.length;}
+    }
+    return {highlightEntries,highlightLogicalBufferBytes,highlightJSNumbers,voxelBytes,cpuGeometryArrayBufferBytes:cpuGeometryBytes,cpuGeometryJSNumbers:jsGeometryNumbers,gpuLogicalBufferCapacityBytes:gpuLogicalBytes,templateCachedPayloadBytes,
       uniqueGPUBufferCount:gpuBuffers.size,geometries:scene.geometries.length,meshes:scene.meshes.length,materials:scene.materials.length,
       assetBlockObjects:Object.values(manager?.templateSchem||{}).reduce((n,s)=>n+(s.blocks?.length||0),0),
       browserHeapEstimateBytes:performance.memory?.usedJSHeapSize??null};
@@ -24,11 +34,11 @@
     const gaps=[],longTasks=[];let previous=performance.now();
     const timer=setInterval(()=>{const now=performance.now();gaps.push(now-previous);previous=now;},10);
     let observer;try{observer=new PerformanceObserver(list=>{for(const e of list.getEntries())longTasks.push(e.duration);});observer.observe({entryTypes:['longtask']});}catch{}
-    const start=performance.now();let result;
-    try{result=await action();await new Promise(r=>setTimeout(r,0));}
+    const start=performance.now();let result,actionCpuMs;
+    try{const value=action();actionCpuMs=performance.now()-start;result=await value;await new Promise(r=>setTimeout(r,0));}
     finally{clearInterval(timer);if(observer){for(const e of observer.takeRecords())longTasks.push(e.duration);observer.disconnect();}}
     const totalMs=performance.now()-start;
-    return {totalMs,heartbeatCount:gaps.length,maxHeartbeatGapMs:Math.max(0,...gaps),longTaskCount:longTasks.length,maxLongTaskMs:Math.max(0,...longTasks),result};
+    return {totalMs,actionCpuMs,heartbeatCount:gaps.length,maxHeartbeatGapMs:Math.max(performance.now()-previous,...gaps),longTaskCount:longTasks.length,maxLongTaskMs:Math.max(0,...longTasks),result};
   }
   async function frames(scene,camera,bounds,count=12) {
     await scene.whenReadyAsync();

@@ -22,10 +22,15 @@ export function setVoxel(chunks: Map<string, Int32Array>, x: number, y: number, 
   if (!arr && !id) return [];
   if (!arr) chunks.set(key,arr=new Int32Array(CHUNK_VOLUME));
   const index=localIndex(lx,ly,lz); if(arr[index]===id) return [];
+  const wasSolid=arr[index]!==0;
   arr[index]=id;
   const dirty=[key];
   for(const [local,axis] of [[lx,0],[ly,1],[lz,2]]) if(local===0 || local===31) {
-    const p=[cx,cy,cz];p[axis]+=local===0?-1:1;dirty.push(chunkKey(p[0],p[1],p[2]));
+    // All nonzero IDs are opaque. A material-only change cannot expose a
+    // neighboring face; air on the opposite side has no geometry to invalidate.
+    const direction=local===0?-1:1, neighbor=[x,y,z];neighbor[axis]+=direction;
+    if(wasSolid===(id!==0) || !getVoxel(chunks,neighbor[0],neighbor[1],neighbor[2])) continue;
+    const p=[cx,cy,cz];p[axis]+=direction;dirty.push(chunkKey(p[0],p[1],p[2]));
   }
   return dirty;
 }

@@ -1353,12 +1353,13 @@ function extractSubSchem(schem, bbox, remove, dirtyChunks) {
                         arr[idx] = AIR_ID;
                         if (dirtyChunks) {
                             dirtyChunks.add(key);
-                            if (lx === 0) dirtyChunks.add(`${cx-1},${cy},${cz}`);
-                            if (lx === 31) dirtyChunks.add(`${cx+1},${cy},${cz}`);
-                            if (ly === 0) dirtyChunks.add(`${cx},${cy-1},${cz}`);
-                            if (ly === 31) dirtyChunks.add(`${cx},${cy+1},${cz}`);
-                            if (lz === 0) dirtyChunks.add(`${cx},${cy},${cz-1}`);
-                            if (lz === 31) dirtyChunks.add(`${cx},${cy},${cz+1}`);
+                            for (const [local, axis] of [[lx,0],[ly,1],[lz,2]]) {
+                                if (local !== 0 && local !== 31) continue;
+                                const neighbor=[nx,ny,nz];neighbor[axis]+=local===0?-1:1;
+                                if (!BloxdVoxel.getVoxel(schem.blocks,...neighbor)) continue;
+                                const p=[cx,cy,cz];p[axis]+=local===0?-1:1;
+                                dirtyChunks.add(p.join(','));
+                            }
                         }
                     }
                 }
