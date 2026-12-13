@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13T09:53:41.788Z",
+  "date": "2026-12-13T11:22:00.845Z",
   "browser": "131.0.6778.0",
   "basePath": "/Bloxd_Map_Editor/",
   "report": [
@@ -63,6 +63,13 @@
         "gridReady": true,
         "webgpuAPI": true,
         "webgpuAdapter": false
+      }
+    },
+    {
+      "optimizationRegressions": {
+        "schemRealWorker": true,
+        "schemFallback": true,
+        "assetSharingHighlightDisposal": true
       }
     }
   ]

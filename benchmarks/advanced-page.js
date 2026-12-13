@@ -17,9 +17,9 @@
     try{return await VoxelProfile.frames(scene,camera,b,12);}finally{for(const loop of loops)engine.runRenderLoop(loop);}
   }
   function summarize(stats){
-    const sums={workerJobs:0,fallbackJobs:0,haloMs:0,computeMs:0,roundTripMs:0,communicationAndSchedulingMs:0,inputBytes:0,outputBytes:0,maxOutputBytes:0,maxWorkerWorkspaceEstimateBytes:0};
-    for(const s of stats.worker){sums[s.worker?'workerJobs':'fallbackJobs']++;for(const k of ['haloMs','computeMs','roundTripMs','inputBytes','outputBytes'])sums[k]+=s[k];sums.communicationAndSchedulingMs+=Math.max(0,s.roundTripMs-s.computeMs);sums.maxOutputBytes=Math.max(sums.maxOutputBytes,s.outputBytes);}
-    // Record-buffer growth is an estimate from output size, not a worker heap measurement.
+    const sums={workerJobs:0,fallbackJobs:0,haloMs:0,computeMs:0,roundTripMs:0,communicationAndSchedulingMs:0,inputBytes:0,outputBytes:0,maxOutputBytes:0,maxInputBytes:0,workerWorkspaceBytes:null};
+    for(const s of stats.worker){sums[s.worker?'workerJobs':'fallbackJobs']++;for(const k of ['haloMs','computeMs','roundTripMs','inputBytes','outputBytes'])sums[k]+=s[k];sums.communicationAndSchedulingMs+=Math.max(0,s.roundTripMs-s.computeMs);sums.maxOutputBytes=Math.max(sums.maxOutputBytes,s.outputBytes);sums.maxInputBytes=Math.max(sums.maxInputBytes,s.inputBytes);}
+    // Workspace heap is not instrumented; null is unknown, never measured zero.
     return {...stats,worker:sums};
   }
   global.runAdvancedPlacer=async function(name,scale=1){
@@ -39,7 +39,15 @@
     const stable=VoxelProfile.memory(scene,chunks);
     const movement=await camera(scene,A.getCamera(),bounds(inst));
     const operations={};
-    async function op(label,action){A.setMeshProfiling(true);const sample=await VoxelProfile.sample(async()=>{action();await idle();});sample.render=summarize(A.getMeshDiagnostics());(operations[label]??=[]).push(sample);return sample;}
+    async function op(label,action){
+      A.setMeshProfiling(true);const start=performance.now();let geometryReadyMs;
+      const sample=await VoxelProfile.sample(async()=>{action();await idle();geometryReadyMs=performance.now()-start;});
+      sample.geometryReadyMs=geometryReadyMs;
+      // CPU-observable submission, NOT GPU completion or physical display latency.
+      await new Promise(resolve=>requestAnimationFrame(()=>{scene.render();resolve();}));
+      sample.visualSubmitMs=performance.now()-start;
+      sample.render=summarize(A.getMeshDiagnostics());(operations[label]??=[]).push(sample);return sample;
+    }
     function update(keys){if(A.updateInstanceChunks)A.updateInstanceChunks(inst,keys);else A.rebuildInstanceMesh(inst);}
     function edit(x,y,z,id){const dirty=BloxdVoxel.setVoxel(inst.schem.blocks,x,y,z,id);if(dirty.length)update(dirty);}
     for(let repeat=0;repeat<3;repeat++){
@@ -80,18 +88,32 @@
     const afterFirst=VoxelProfile.memory(scene,null,manager);
     const clones=await VoxelProfile.sample(async()=>{for(let i=1;i<12;i++)instances.push(manager.addInstance(template,new BABYLON.Vector3((i%4)*24,0,Math.floor(i/4)*24),i*90));});
     const afterClones=VoxelProfile.memory(scene,null,manager);
+    const instanceScaling=[{count:1,memory:afterFirst},{count:12,memory:afterClones,creation:clones}];
+    for(const count of [24,48]){
+      const creation=await VoxelProfile.sample(()=>{while(instances.length<count)instances.push(manager.addInstance(template,new BABYLON.Vector3(instances.length*4,0,0),instances.length*90));});
+      instanceScaling.push({count,creation,memory:VoxelProfile.memory(scene,null,manager)});
+    }
+    while(instances.length>12)manager.removeInstance(instances.pop().id);
     const first=instances[0],operations={selection:[],placement:[],removal:[]};
     for(let i=0;i<3;i++){
       operations.selection.push(await VoxelProfile.sample(async()=>{appSelectionManager.selectInstance(first,true);appSelectionManager.deselect();}));
       operations.placement.push(await VoxelProfile.sample(async()=>{instances.push(manager.addInstance(template,new BABYLON.Vector3(i*12,0,0)));}));
       operations.removal.push(await VoxelProfile.sample(async()=>{manager.removeInstance(instances.pop().id);}));
     }
+    const highlightCached=VoxelProfile.memory(scene,null,manager);
+    // Explicit no-reuse control on the same asset, not a different renderer.
+    operations.uncachedSelection=[];
+    for(let i=0;i<3;i++){
+      first.mesh.disableEdgesRendering();
+      operations.uncachedSelection.push(await VoxelProfile.sample(()=>{appSelectionManager.selectInstance(first,true);appSelectionManager.deselect();}));
+    }
+    operations.alternatingSelection=[];
+    for(let i=0;i<3;i++)operations.alternatingSelection.push(await VoxelProfile.sample(()=>{appSelectionManager.selectInstance(instances[i%2],true);appSelectionManager.deselect();}));
     const movement=await camera(scene,scene.activeCamera,{center:[36,8,24],radius:150});
     const cycles=[];for(let i=0;i<3;i++){const item=manager.addInstance(template);manager.removeInstance(item.id);cycles.push(VoxelProfile.memory(scene,null,manager));}
     for(const item of instances)manager.removeInstance(item.id);
     const afterRemoval=VoxelProfile.memory(scene,null,manager);
     // Templates intentionally remain cached by the existing AssetManager API.
-    return {tool:'asset',name,scale,hash:data?.hash||null,storedVoxels:schem.blocks.length,loadedChunks:data?.loadedChunks??null,preparation,initial,clones,operations,movement,memory:{before,afterFirst,afterClones,cycles,afterRemoval},renderSize:[appEngine.getRenderWidth(),appEngine.getRenderHeight()]};
+    return {tool:'asset',name,scale,hash:data?.hash||null,storedVoxels:schem.blocks.length,loadedChunks:data?.loadedChunks??null,preparation,initial,clones,instanceScaling,operations,movement,memory:{before,afterFirst,afterClones,highlightCached,cycles,afterRemoval},renderSize:[appEngine.getRenderWidth(),appEngine.getRenderHeight()]};
   };
 })(globalThis);
-EOF

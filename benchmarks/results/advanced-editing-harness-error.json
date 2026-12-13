@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-13T11:05:50.858Z",
+  "label": "editing-before",
+  "productionRevision": "75aca1818c0b4369391b78025109d76955b97e6c",
+  "sourceSHA256": "5704bfa75732434dcaaabc5c01f93563dd1eb0ad917339bd9942ac9bb6ee18b6",
+  "node": "v22.22.3",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.60GHz",
+  "logicalCPUs": 2,
+  "platform": "linux x64",
+  "scale": 1,
+  "results": [
+    {
+      "tool": "schem",
+      "name": "adjacent-materials",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "schem",
+      "name": "random-fragments",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "schem",
+      "name": "isolated-world",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "schem",
+      "name": "terrain-caves",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "schem",
+      "name": "rooms",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "schem",
+      "name": "partial-world",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "schem",
+      "name": "house001",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "adjacent-materials",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "random-fragments",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "isolated-world",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "terrain-caves",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "rooms",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "partial-world",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    },
+    {
+      "tool": "asset",
+      "name": "house001",
+      "error": "Error: Page errors: EOF is not defined",
+      "pageErrors": [
+        "EOF is not defined"
+      ]
+    }
+  ],
+  "browser": "131.0.6778.0",
+  "conditions": {
+    "engine": "chromium",
+    "requestedGPU": "software",
+    "customExecutable": false,
+    "headless": true
+  }
+}
