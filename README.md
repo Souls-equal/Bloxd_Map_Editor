@@ -75,6 +75,14 @@ For lossless whole-map repacking in Schem Splitter, use **Pack full map**. The e
 
 **Live Bloxd acceptance remains unverified.** Coverage, complete-grid Avro validation, exact reconstruction and all-tool browser tests pass offline. Sparse omission is not relied on; actual 200/201 server rejection, part anchors and both paste orders still need in-game testing. See the report's separate acceptance checklist before deployment.
 
+## Terrain Editor: underground ores
+
+In **Settings → Underground ores**, enable **Generate ore veins** and tick any combination of Coal, Iron, Gold, Lapis Lazuli, Emerald, Diamond and Moonstone ore blocks. Adjust **Vein frequency** (0–100% chance per 4×4×4 underground area); this is not the percentage of all blocks replaced. Clear all selections or disable the option to generate no ores.
+
+Veins use the terrain seed, replace only stone at least six blocks below the surface, and leave the surface, topsoil and water intact. They are generated in schematic exports, **not the surface-only preview**. Choices persist in projects, custom presets, undo history and zone snapshots. Existing projects default to ores off.
+
+Direct, multi-zone and downloadable Python exports include the feature without changing the air-inclusive 200-chunk policy. Python ore-enabled generation uses a deep stone host layer for the veins; disabled Python projects retain the original filler behavior. The sampler is tested for JavaScript/Python parity, including negative coordinates and seeds. No browser dependency is added.
+
 ## Source boundaries
 
 - `chunk-policy.js`: shared air-inclusive spatial limit, meaningful-data rules, bounded full-grid schema-0 encoding, spatial grouping and coordinate translation; no rendering dependency.

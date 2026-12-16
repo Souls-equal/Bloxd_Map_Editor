@@ -7,11 +7,12 @@ import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import C from '../schem_converter-core.js';
 import P from '../chunk-policy.js';
+import O from '../terrain-ores.js';
 const source=await fs.readFile('terrain_editor.js','utf8');
 const start=source.indexOf('    exportPythonScript() {')+'    exportPythonScript() {'.length;
 const end=source.indexOf('\n    getBlockId(',start);
 const body=source.slice(start,end).replace(/\}\s*$/,'');
-const generate=vm.runInNewContext('(function(){'+body+'})',{Date,Math,BloxdChunkPolicy:P});
+const generate=vm.runInNewContext('(function(){'+body+'})',{Date,Math,BloxdChunkPolicy:P,BloxdTerrainOres:O});
 const writerStart=source.indexOf('        return `',source.indexOf('    getBloxdFormatPyContent()'))+'        return '.length;
 const writerEnd=source.indexOf('`;\n    }',writerStart)+1;
 const writer=vm.runInNewContext(source.slice(writerStart,writerEnd),{BloxdChunkPolicy:P});
@@ -32,3 +33,28 @@ for(const name of await fs.readdir(directory))if(name.endsWith('.bloxdschem')){
 }
 assert.equal(total,33*33);
 console.log('PASS generated Python project: partial 33×33 edges, 1,089 exact blocks, bounded header');
+
+// The selectable ore pipeline in the generated project uses NumPy arrays, not
+// per-block Python callbacks. Validate that vectorization retains scalar parity.
+const oreSettings={enabled:true,blocks:['Diamond Ore','Moonstone Ore'],abundance:100};
+execFileSync('python3',['-c',O.pythonSource(oreSettings,-1)+`
+import numpy as np
+x=np.arange(-8,9)[:,None,None]
+y=np.arange(-4,13)[None,:,None]
+z=np.arange(-5,8)[None,None,:]
+base=np.full((17,17,13),28,dtype=np.int32)
+actual=apply_ores(base,x,y,z,20)
+expected=np.array([ore_id(int(a),int(b),int(c),20,28) for a in range(-8,9) for b in range(-4,13) for c in range(-5,8)],dtype=np.int32).reshape(base.shape)
+assert np.array_equal(actual,expected)
+print('PASS Python vectorized ore sampler matches scalar sampler (negative coordinates/seed)')
+`],{env,stdio:'inherit'});
+const oreDirectory=await fs.mkdtemp('.cache/terrain-ore-python-');
+await fs.writeFile(path.join(oreDirectory,'bloxd_format.py'),writer);
+Object.assign(generator.config,{worldSizeX:16,worldSizeZ:16,minHeight:40,maxHeight:40,oreSettings});
+await fs.writeFile(path.join(oreDirectory,'generate_terrain.py'),generate.call(generator));
+execFileSync('python3',['generate_terrain.py'],{cwd:oreDirectory,env,stdio:'inherit'});
+const oreMap=C.parseBloxdschem(await fs.readFile(path.join(oreDirectory,'custom_terrain.bloxdschem')));
+assert.equal(oreMap.totalBlocks,16*16*41);let oreCount=0;const selected=new Set();
+for(const [key,id]of oreMap.blocks){const y=Number(key.split(',')[1]);if(id===45||id===465){oreCount++;selected.add(id);assert.ok(y<=66,'minimum six-block cover');}else assert.ok(id===28||id===2);if(y===72)assert.equal(id,28);}
+assert.ok(oreCount>100);assert.equal(selected.size,2);
+console.log('PASS generated Python terrain contains only selected ores below protected surface');

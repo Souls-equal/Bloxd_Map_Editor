@@ -166,6 +166,21 @@
                     </div>
 
                     <div class="form-section">
+                        <div class="section-title"><i class="fas fa-gem"></i> <span data-i18n="secOres">Minerais souterrains</span></div>
+                        <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                            <input type="checkbox" id="cfg-ores-enabled">
+                            <span data-i18n="oresEnabled">Générer des filons de minerai</span>
+                        </label>
+                        <fieldset id="cfg-ores-options" style="border:0;padding:0;margin:0;" disabled>
+                            <legend class="form-label" data-i18n="oresBlocks">Blocs de minerai</legend>
+                            <div id="cfg-ore-blocks" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;"></div>
+                            <label class="form-label" for="cfg-ore-abundance"><span data-i18n="oresAbundance">Fréquence des filons</span> <span id="val-ore-abundance" class="val-badge">15%</span></label>
+                            <input type="range" id="cfg-ore-abundance" min="0" max="100" value="15">
+                        </fieldset>
+                        <p data-i18n="oresHint" style="color:var(--text-muted);font-size:0.78rem;margin:8px 0 0;">Remplace la pierre à au moins 6 blocs sous la surface, uniquement avec les minerais cochés. Fréquence = chance de filon par zone 4×4×4. Visible dans les exports, pas dans l’aperçu de surface.</p>
+                    </div>
+
+                    <div class="form-section">
                         <div class="section-title"><i class="fas fa-folder-open"></i> <span data-i18n="secPresets">Presets & Actions</span></div>
                         <div class="form-group">
                             <select class="select-input" id="select-preset">
@@ -525,6 +540,7 @@
           `ensureJsZip()` seulement quand on exporte un .zip.
     -->
     <script defer src="chunk-policy.js"></script>
+    <script defer src="terrain-ores.js"></script>
     <script defer src="terrain_editor_babylon.min.js"></script>
     <!-- Code propre de l'éditeur -->
     <script defer src="terrain_editor.js"></script>
