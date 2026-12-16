@@ -741,6 +741,45 @@ window.I18N = {
     }
 };
 
+// Underground export controls use the existing five-language UI.
+for(const [lang,labels] of Object.entries({
+  "en": {
+    "secOres": "Underground ores",
+    "oresEnabled": "Generate ore veins",
+    "oresBlocks": "Ore blocks",
+    "oresAbundance": "Vein frequency",
+    "oresHint": "Replaces stone at least 6 blocks below the surface, using only the ores you select. Frequency = vein chance per 4×4×4 area. Ores appear in exports, not the surface preview."
+  },
+  "fr": {
+    "secOres": "Minerais souterrains",
+    "oresEnabled": "Générer des filons de minerai",
+    "oresBlocks": "Blocs de minerai",
+    "oresAbundance": "Fréquence des filons",
+    "oresHint": "Remplace la pierre à au moins 6 blocs sous la surface, uniquement avec les minerais cochés. Fréquence = chance de filon par zone 4×4×4. Visible dans les exports, pas dans l’aperçu de surface."
+  },
+  "ja": {
+    "secOres": "地下の鉱石",
+    "oresEnabled": "鉱脈を生成",
+    "oresBlocks": "鉱石ブロック",
+    "oresAbundance": "鉱脈の頻度",
+    "oresHint": "地表から6ブロック以上深い石を、選択した鉱石で置き換えます。頻度は4×4×4領域ごとの生成確率です。鉱石はエクスポートに含まれ、地表プレビューには表示されません。"
+  },
+  "ko": {
+    "secOres": "지하 광석",
+    "oresEnabled": "광맥 생성",
+    "oresBlocks": "광석 블록",
+    "oresAbundance": "광맥 빈도",
+    "oresHint": "지표 아래 6블록 이상 깊이의 돌만 선택한 광석으로 바꿉니다. 빈도는 4×4×4 영역당 광맥 확률입니다. 표면 미리보기에는 보이지 않으며 내보내기에 포함됩니다."
+  },
+  "th": {
+    "secOres": "แร่ใต้ดิน",
+    "oresEnabled": "สร้างสายแร่",
+    "oresBlocks": "บล็อกแร่",
+    "oresAbundance": "ความถี่สายแร่",
+    "oresHint": "แทนที่หินลึกอย่างน้อย 6 บล็อกด้วยแร่ที่เลือก ความถี่คือโอกาสเกิดสายแร่ต่อพื้นที่ 4×4×4 แร่จะอยู่ในไฟล์ส่งออก ไม่แสดงในภาพตัวอย่างพื้นผิว"
+  }
+})) Object.assign(window.I18N.dict[lang],labels);
+
 window.t = function(key) {
     const lang = window.I18N.lang || 'en';
     const d = window.I18N.dict[lang] || window.I18N.dict['en'];
@@ -969,6 +1008,7 @@ class TerrainGenerator {
             viewportMode: 'global', // Mode unique : grille globale (le "Focus Écran Dynamique" a été retiré ;
             // le détail au zoom est désormais assuré par les chunks 16x16 chargés à la demande, cf. getDetailChunk)
             seed: 54321,
+            oreSettings: BloxdTerrainOres.normalize(),
             baseY: 70,
             seaLevel: 88,
             minHeight: 1,
@@ -1519,6 +1559,7 @@ class TerrainGenerator {
     restoreSnapshot(snapshot) {
         if (!snapshot) return;
         Object.assign(this.config, snapshot.config);
+        this.config.oreSettings=BloxdTerrainOres.normalize(snapshot.config?.oreSettings);
         if (snapshot.biomeRules) {
             for (let key in snapshot.biomeRules) {
                 if (this.biomes[key]) this.biomes[key].rule = JSON.parse(JSON.stringify(snapshot.biomeRules[key]));
@@ -2298,6 +2339,7 @@ class TerrainGenerator {
         const p = this.presets[presetKey];
         if (!p) return;
         Object.assign(this.config, p.config);
+        this.config.oreSettings=BloxdTerrainOres.normalize(p.config?.oreSettings);
         if (p.biomes) {
             // v4.4 : setBiomesCatalog() maintient window._biomeRegistry à jour
             this.setBiomesCatalog(JSON.parse(JSON.stringify(p.biomes)));
@@ -2342,6 +2384,7 @@ class TerrainGenerator {
             throw new Error('Fichier de projet invalide (type inattendu).');
         }
         Object.assign(this.config, data.config);
+        this.config.oreSettings=BloxdTerrainOres.normalize(data.config?.oreSettings);
         if (data.biomes) {
             // v4.4 : setBiomesCatalog() maintient window._biomeRegistry à jour
             this.setBiomesCatalog(JSON.parse(JSON.stringify(data.biomes)));
@@ -2628,6 +2671,7 @@ def rle_encode_vectorized(arr_1d):
         out += _uvarint(int(val))
     return bytes(out)
 
+${BloxdTerrainOres.pythonSource(this.config.oreSettings,this.config.seed)}
 # ============================================================
 # GÉNÉRATION SCHEMATIC
 # ============================================================
@@ -2698,6 +2742,11 @@ def main():
                     block_arr = np.where(is_top, top3, block_arr)
                     block_arr = np.where(is_water, water_id, block_arr)
 
+                    if ORE_IDS and ORE_ABUNDANCE:
+                        # Deep stone host only when ores are requested; disabled
+                        # projects retain the legacy filler exactly.
+                        block_arr = np.where(is_filler & (wy < topY3-5), block_id("Stone"), block_arr)
+                        block_arr = apply_ores(block_arr, tx*CHUNK+np.arange(CHUNK)[:,None,None], wy, tz*CHUNK+np.arange(CHUNK)[None,:,None], topY3)
                     valid_x = tx*CHUNK + np.arange(CHUNK) < WORLD_SIZE_X
                     valid_z = tz*CHUNK + np.arange(CHUNK) < WORLD_SIZE_Z
                     block_arr = np.where((valid_x[:, None] & valid_z[None, :])[:, :, None], block_arr, 0)
@@ -2776,6 +2825,7 @@ if __name__ == "__main__":
         const halfWorldX = (this.config.worldSizeX || 4000) / 2;
         const halfWorldZ = (this.config.worldSizeZ || 4000) / 2;
 
+        const oreAt = BloxdTerrainOres.createSampler(this.config.oreSettings,this.config.seed);
         const stoneBlockId = this.getBlockId("Stone");
         const dirtBlockId = this.getBlockId("Dirt");
         const waterBlockId = this.getBlockId("Water");
@@ -2997,6 +3047,7 @@ if __name__ == "__main__":
                                         terrBid = waterBlockId;
                                     }
 
+                                    if (oreAt) terrBid=oreAt(wx,wy,wz,topY,terrBid);
                                     if (terrBid > 0) {
                                         blocks[idx] = terrBid;
                                         hasBlocks = true;
@@ -5795,6 +5846,7 @@ class UIManager {
         this.initTabs();
         this.initSplitters();
         this.initFormControls();
+        this.initOreControls();
         this.initEditorControls();
         this.initPaletteForm();
         this.initBiomesGrid();
@@ -5940,6 +5992,36 @@ class UIManager {
     /**
      * Synchronise les contrôles du formulaire avec generator.config
      */
+    // Underground data is generated at export time; do not rebuild surface meshes
+    // when only ore settings change. They are still part of projects/zones/undo.
+    initOreControls() {
+        const host=document.getElementById('cfg-ore-blocks');if(!host)return;
+        for(const ore of BloxdTerrainOres.CATALOG){
+            const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:6px;font-size:0.8rem;';
+            const input=document.createElement('input');input.type='checkbox';input.value=ore.name;input.name='terrain-ore';
+            label.append(input,document.createTextNode(ore.name));host.appendChild(label);
+        }
+        const enabled=document.getElementById('cfg-ores-enabled'),abundance=document.getElementById('cfg-ore-abundance');
+        let editingRange=false;
+        const update=()=>{
+            this.generator.config.oreSettings=BloxdTerrainOres.normalize({enabled:enabled.checked,abundance:abundance.value,blocks:[...host.querySelectorAll('input:checked')].map(i=>i.value)});
+            this.syncOreControls();
+        };
+        enabled.addEventListener('change',()=>{this.generator.saveStateForUndo();update();});
+        host.addEventListener('change',()=>{this.generator.saveStateForUndo();update();});
+        abundance.addEventListener('input',()=>{if(!editingRange){this.generator.saveStateForUndo();editingRange=true;}update();});
+        abundance.addEventListener('change',()=>{editingRange=false;});
+        this.syncOreControls();
+    }
+
+    syncOreControls() {
+        const settings=BloxdTerrainOres.normalize(this.generator.config.oreSettings);
+        const enabled=document.getElementById('cfg-ores-enabled'),options=document.getElementById('cfg-ores-options'),abundance=document.getElementById('cfg-ore-abundance'),value=document.getElementById('val-ore-abundance');
+        if(enabled)enabled.checked=settings.enabled;if(options)options.disabled=!settings.enabled;
+        if(abundance)abundance.value=settings.abundance;if(value)value.textContent=settings.abundance+'%';
+        document.querySelectorAll('#cfg-ore-blocks input').forEach(i=>{i.checked=settings.blocks.includes(i.value);});
+    }
+
     initFormControls() {
         const cfg = this.generator.config;
 
@@ -6540,6 +6622,7 @@ class UIManager {
     }
     
     syncUIWithConfig() {
+        this.syncOreControls();
         const cfg = this.generator.config;
         const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
         const setText = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };

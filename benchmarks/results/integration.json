@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13T16:13:35.179Z",
+  "date": "2026-12-16T07:04:09.922Z",
   "browser": "131.0.6778.0",
   "basePath": "/Bloxd_Map_Editor/",
   "report": [
@@ -87,6 +87,19 @@
         "Terrain spatial coverage, forced-single refusal, mask/partial edges/multi-zone reconstruction",
         "Asset 12 transforms, distant islands, XYZ anchors and forced/direct single refusal"
       ]
+    },
+    {
+      "terrainOres": {
+        "choices": 7,
+        "selectedIds": [
+          45,
+          465
+        ],
+        "changedBlocks": 2706,
+        "surfaceAndWaterPreserved": true,
+        "deterministic": true,
+        "multiZoneSelections": true
+      }
     }
   ]
 }
