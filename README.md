@@ -23,9 +23,11 @@ Babylon.js 7.54.3 and JSZip 3.10.1 load from the existing repository-local bundl
 
 ## Bloxd preview textures
 
-The six tools now have a **Textures : ON / OFF** toggle with 379 mapped block IDs, loaded from one small local atlas. Unmapped blocks or a failed image request keep their original colors. Textures repeat across greedy faces without adding cubes/materials per block, and shared asset copies retain their geometry. Terrain voxel surfaces and 1:1 detail overlays are supported; the coarse smooth terrain intentionally remains colored.
+The six tools now have a **Textures : ON / OFF** toggle with 380 mapped block IDs, loaded from one small local atlas. Unmapped blocks or a failed image request keep their original colors. Textures repeat across greedy faces without adding cubes/materials per block, and shared asset copies retain their geometry. Terrain voxel surfaces and 1:1 detail overlays are supported; the coarse smooth terrain intentionally remains colored.
 
 This changes previews only, not schematic data or export limits. See [implementation, reference-editor study, costs and tests](docs/bloxd-textures.md) and the [artwork provenance/rights notice](assets/bloxd-textures/NOTICE.md). The artwork remains subject to its owners' rights; no blanket redistribution/commercial permission is asserted.
+
+New Terrain Editor palettes use **Overgrown Grass Block (ID 3071)** instead of Grass Block for grass. Its grass texture covers every face. Explicit legacy palettes and imported blocks retain Grass Block (ID 4); exports do not silently rewrite them.
 
 ## Maintain / test
 

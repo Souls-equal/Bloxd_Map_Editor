@@ -260,7 +260,7 @@ window.I18N = {
             labelPaletteName: "Nom de la palette",
             labelPaletteColor: "Couleur (aperçu carte)",
             labelPaletteBlocks: "Blocs Bloxd (séparés par des virgules)",
-            paletteBlocksHint: "Noms exacts des blocs (ex : Grass Block, Red Sand, Magma). Un bloc inconnu devient Grass Block à l'export.",
+            paletteBlocksHint: "Noms exacts des blocs (ex : Overgrown Grass Block, Red Sand, Magma). Un bloc inconnu devient Overgrown Grass Block à l'export.",
             btnSavePalette: "💾 Enregistrer",
             btnCancelPalette: "Annuler",
             errPaletteName: "Donne un nom à ta palette !",
@@ -458,7 +458,7 @@ window.I18N = {
             labelPaletteName: "Palette name",
             labelPaletteColor: "Color (map preview)",
             labelPaletteBlocks: "Bloxd blocks (comma separated)",
-            paletteBlocksHint: "Exact block names (e.g. Grass Block, Red Sand, Magma). Unknown blocks fall back to Grass Block on export.",
+            paletteBlocksHint: "Exact block names (e.g. Overgrown Grass Block, Red Sand, Magma). Unknown blocks fall back to Overgrown Grass Block on export.",
             btnSavePalette: "💾 Save",
             btnCancelPalette: "Cancel",
             errPaletteName: "Give your palette a name!",
@@ -1039,7 +1039,7 @@ class TerrainGenerator {
             plain: {
                 name: 'Plaines (Plain)',
                 color: '#4ade80', // Vert prairie clair
-                blocks: ['Lime Concrete', 'Grass Block', 'Lime Wool', 'Lime Planks'],
+                blocks: ['Lime Concrete', 'Overgrown Grass Block', 'Lime Wool', 'Lime Planks'],
                 minHeight: 0,
                 maxHeight: 110
             },
@@ -2060,7 +2060,7 @@ class TerrainGenerator {
         if (!key || this.biomes[key]) return false;
         this.biomes[key] = {
             name: name || key, color: color || '#ffffff',
-            blocks: (blocks && blocks.length) ? blocks : ['Grass Block'],
+            blocks: (blocks && blocks.length) ? blocks : ['Overgrown Grass Block'],
             minHeight: 0, maxHeight: 400, custom: true,
             rule: { active: false, yMin: 0, yMax: 400, locked: false }
         };
@@ -2487,7 +2487,8 @@ class TerrainGenerator {
         let biomesPyStr = '{\n';
         for (let key in this.biomes) {
             let b = this.biomes[key];
-            let blocksStr = b.blocks.map(bl => `"${bl}"`).join(', ');
+            const blocks = (b.blocks && b.blocks.length) ? b.blocks : ['Overgrown Grass Block'];
+            let blocksStr = blocks.map(bl => `"${bl}"`).join(', ');
             biomesPyStr += `    "${key}": [${blocksStr}],\n`;
         }
         biomesPyStr += '}';
@@ -2542,7 +2543,7 @@ try:
 except FileNotFoundError:
     print("⚠️  Warning: nameToId.json not found. Using fallback block mappings.")
     NAME_TO_ID = {
-        "Air": 0, "Unloaded": 1, "Dirt": 2, "Messy Dirt": 3, "Grass Block": 4, "Sand": 5, "Clay": 6, "Gravel": 7, "Snow": 8,
+        "Air": 0, "Unloaded": 1, "Dirt": 2, "Messy Dirt": 3, "Grass Block": 4, "Overgrown Grass Block": 3071, "Sand": 5, "Clay": 6, "Gravel": 7, "Snow": 8,
         "Maple Log": 9, "Pine Log": 10, "Plum Log": 11, "Cedar Log": 12, "Aspen Log": 13, "Elm Log": 14,
         "Stone": 28, "Messy Stone": 29, "Smooth Stone": 31, "Diorite": 32, "Smooth Diorite": 33, "Andesite": 34, "Smooth Andesite": 35,
         "Granite": 36, "Smooth Granite": 37, "Sandstone": 38, "Yellowstone": 39,
@@ -2572,7 +2573,7 @@ def block_id(name: str) -> int:
     if name in NAME_TO_ID: return NAME_TO_ID[name]
     sub = _SUBSTITUTIONS.get(name)
     if sub and sub in NAME_TO_ID: return NAME_TO_ID[sub]
-    return NAME_TO_ID.get("Grass Block", 4)
+    return NAME_TO_ID.get("Overgrown Grass Block", 3071)
 
 biomes = ${biomesPyStr}
 CUSTOM_EDITS = ${editsPyStr}
@@ -2780,7 +2781,7 @@ if __name__ == "__main__":
     getBlockId(name) {
         if (!this.nameToIdMap) {
             this.nameToIdMap = {
-                "Air": 0, "Unloaded": 1, "Dirt": 2, "Messy Dirt": 3, "Grass Block": 4, "Sand": 5, "Clay": 6, "Gravel": 7, "Snow": 8,
+                "Air": 0, "Unloaded": 1, "Dirt": 2, "Messy Dirt": 3, "Grass Block": 4, "Overgrown Grass Block": 3071, "Sand": 5, "Clay": 6, "Gravel": 7, "Snow": 8,
                 "Maple Log": 9, "Pine Log": 10, "Plum Log": 11, "Cedar Log": 12, "Aspen Log": 13, "Elm Log": 14,
                 "Stone": 28, "Messy Stone": 29, "Smooth Stone": 31, "Diorite": 32, "Smooth Diorite": 33, "Andesite": 34, "Smooth Andesite": 35,
                 "Granite": 36, "Smooth Granite": 37, "Sandstone": 38, "Yellowstone": 39,
@@ -2801,7 +2802,7 @@ if __name__ == "__main__":
             };
         }
         if (this.nameToIdMap[name] !== undefined) return this.nameToIdMap[name];
-        return 4; // Grass Block fallback
+        return 3071; // Overgrown Grass Block fallback (legacy Grass Block remains ID 4)
     }
 
     exportSchematicBinary(sink = null) {
@@ -3025,7 +3026,7 @@ if __name__ == "__main__":
                                     if (bkeyMix && bkeyMix !== bkey && this.biomes[bkeyMix]) bkey = bkeyMix;
                                 }
                                 const biomeObj = this.biomes[bkey] || this.biomes["plain"];
-                                const blockList = (biomeObj && biomeObj.blocks && biomeObj.blocks.length > 0) ? biomeObj.blocks : ["Grass Block"];
+                                const blockList = (biomeObj && biomeObj.blocks && biomeObj.blocks.length > 0) ? biomeObj.blocks : ["Overgrown Grass Block"];
 
                                 for (let ly = 0; ly < CHUNK; ly++) {
                                     let wy = yBase + ly;
@@ -4572,10 +4573,10 @@ class Map3D {
     // Representative preview surface (not the export's per-block boundary dithering).
     _surfaceTextureId(biome, x, y, z) {
         const gen = this.generator;
-        const blocks = (gen.biomes[biome] || gen.biomes.plain || {}).blocks || ['Grass Block'];
+        const blocks = (gen.biomes[biome] || gen.biomes.plain || {}).blocks || ['Overgrown Grass Block'];
         let h = (x * 374761393 + y * 1274126177 + z * 668265263) ^ ((x * 374761393 + y * 1274126177 + z * 668265263) >> 13);
         h = Math.abs((h * 2147483647) ^ (h >> 16));
-        return gen.getBlockId(blocks[h % blocks.length] || 'Grass Block');
+        return gen.getBlockId(blocks[h % blocks.length] || 'Overgrown Grass Block');
     }
 
     _getTerrainMaterial() {
@@ -7379,7 +7380,7 @@ class BloxdSchemWriter:
 
     getFallbackNameToId() {
         return {
-            "Air": 0, "Dirt": 2, "Grass Block": 4, "Sand": 5, "Clay": 6, "Snow": 8,
+            "Air": 0, "Dirt": 2, "Grass Block": 4, "Overgrown Grass Block": 3071, "Sand": 5, "Clay": 6, "Snow": 8,
             "Stone": 28, "Smooth Stone": 31, "Lime Wool": 56, "Green Wool": 64,
             "Lime Baked Clay": 73, "Green Baked Clay": 81, "Orange Baked Clay": 69,
             "Lime Concrete": 91, "Green Concrete": 98, "White Concrete": 97,

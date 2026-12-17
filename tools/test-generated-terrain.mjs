@@ -58,3 +58,17 @@ assert.equal(oreMap.totalBlocks,16*16*41);let oreCount=0;const selected=new Set(
 for(const [key,id]of oreMap.blocks){const y=Number(key.split(',')[1]);if(id===45||id===465){oreCount++;selected.add(id);assert.ok(y<=66,'minimum six-block cover');}else assert.ok(id===28||id===2);if(y===72)assert.equal(id,28);}
 assert.ok(oreCount>100);assert.equal(selected.size,2);
 console.log('PASS generated Python terrain contains only selected ores below protected surface');
+
+// Overgrown grass is a real block ID, not an alias for the old Grass Block (4).
+const grassDirectory=await fs.mkdtemp('.cache/terrain-grass-python-');
+await fs.writeFile(path.join(grassDirectory,'bloxd_format.py'),writer);
+Object.assign(generator.config,{worldSizeX:16,worldSizeZ:16,minHeight:0,maxHeight:0,oreSettings:{enabled:false}});
+for(const palette of [['Overgrown Grass Block'],[]]){
+ generator.biomes={plain:{blocks:palette}};
+ await fs.writeFile(path.join(grassDirectory,'generate_terrain.py'),generate.call(generator));
+ execFileSync('python3',['generate_terrain.py'],{cwd:grassDirectory,env,stdio:'inherit'});
+ const raw=C.parseBloxdschem(await fs.readFile(path.join(grassDirectory,'custom_terrain.bloxdschem')));
+ assert.ok(P.coveredCount(raw.size)<=200);assert.equal(raw.totalBlocks,256);
+ for(const id of raw.blocks.values())assert.equal(id,3071);
+}
+console.log('PASS generated Python Overgrown Grass Block ID 3071, explicit and empty palettes');

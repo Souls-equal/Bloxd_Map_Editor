@@ -4,7 +4,7 @@
 
 The six tools load `block-texture-map.js` and `block-textures.js` locally. The default-on **Textures : ON / OFF** button (bottom right) switches back to the existing colors, without rebuilding geometry or changing any blocks. The choice persists in `localStorage` (`bloxdTools.textures`). The atlas request includes its content hash, and changed entry scripts have versioned URLs to avoid retaining an old code/image combination in browser caches. Unit-detection colors in Splitter are easier to distinguish with textures off; selection dimming remains available with textures on.
 
-379 block IDs (including metadata variants) are mapped: common ground/stone, grass with distinct top/side/bottom, ores including Moonstone, wood/logs/leaves, bricks, wool, concrete and colored planks/clay, compressed messy stones, selected slabs and trapdoors. Metadata variants reuse their verified base artwork. `assets/bloxd-textures/manifest.json` is the exact list. **Unmapped IDs remain colored**. Missing/failed atlas loading also leaves a usable colored preview, now explicitly marked **Textures indisponibles / unavailable** rather than silently showing an apparently active texture mode.
+380 block IDs (including metadata variants) are mapped: common ground/stone, grass with distinct top/side/bottom, ores including Moonstone, wood/logs/leaves, bricks, wool, concrete and colored planks/clay, compressed messy stones, selected slabs and trapdoors. Metadata variants reuse their verified base artwork. `assets/bloxd-textures/manifest.json` is the exact list. **Unmapped IDs remain colored**. Missing/failed atlas loading also leaves a usable colored preview, now explicitly marked **Textures indisponibles / unavailable** rather than silently showing an apparently active texture mode.
 
 This is preview-only. Import/export formats, coordinates, project files, ores, packing, and the **200 air-inclusive spatial chunk limit** are unchanged. No image data is inserted into exported schematics.
 
@@ -14,6 +14,14 @@ Terrain coverage:
 - 1:1 detail overlay: textures in both voxel and smooth modes, one material ID per emitted triangle, not an interpolated atlas index across biomes.
 - Coarse **smooth** surface stays colored. Its vertices are shared across biome boundaries; introducing per-biome tile IDs would interpolate invalid atlas slots or require additional geometry. Preserving the compact smooth mesh is intentional.
 - Terrain previews remain heightfield approximations. Coarse skirts use the surface block, not a fully reconstructed underground section. Palette choices/boundary blending are not an exact preview of every exported block; water remains the existing separate renderer. Underground ores are exported as before, not revealed by a new underground viewer.
+
+## Grass default: Overgrown Grass Block
+
+New plain-biome palettes and empty/unknown-block fallbacks use **Overgrown Grass Block**, ID **3071**, in both JavaScript and generated Python exports. Existing saved palettes explicitly containing `Grass Block` and imported schematics keep their original name/ID **4**; there is no global ID remapping. The atlas uses the verified existing `grass_top` image on all six faces for Overgrown grass, rather than the dirt/grass side of ordinary Grass Block. No new PNG or GPU allocation is required.
+
+The name is present in the official [Bloxdy/code-api block list](https://github.com/Bloxdy/code-api/blob/main/BLOCK_NAMES.txt). The numeric ID and `grass_top` texture association were checked against the public data entry [Overgrown Grass Block at pinned revision 9cea99d](https://github.com/imu31465/Bloxd-Data/blob/9cea99d9d6e765b1a55ae220c7288e2bc39fa90b/entries/03071_Overgrown%20Grass%20Block.json); other established IDs in that collection match this repository's table. This is registry evidence, not a new live in-game import verification.
+
+Regression tests cover exact exported ID 3071, empty palette fallback, explicit legacy ID 4 and save/load preservation, generated Python with/without the name in an external table, and textured biome surfaces/detail modes.
 
 ## Follow-up: visible flat-color report
 

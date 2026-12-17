@@ -19,7 +19,7 @@ test('Bloxd originals, atlas and canonical face mappings are pinned and internal
   if(b.aliasOf)assert.deepEqual(map.blocks[id],map.blocks[b.aliasOf]);
   for(const [i,face]of ['side','top','bottom'].entries())assert.equal(map.blocks[id][i],manifest.textures.findIndex(t=>t.name===b[face])+1);
  }
- assert.equal(Object.keys(map.blocks).length,379);
+ assert.equal(Object.keys(map.blocks).length,380);
  assert.equal(T.faceTile(4,0,1,0),map.blocks[4][1]);
  assert.equal(T.faceTile(4,0,-1,0),map.blocks[4][2]);
  assert.equal(T.faceTile(4,1,0,0),map.blocks[4][0]);

@@ -100,7 +100,7 @@ function _bcFallbackColor(name){
     return _bcRgbToHex(60+((h>>16)&127),60+((h>>8)&127),60+(h&127));
 }
 const BC_EXPLICIT = {
-    0:0x000000,1:0x1a1a22,2:BC_METAL.Dirt,3:_bcMultiply(BC_METAL.Dirt,0.92),4:0x4da64d,5:BC_METAL.Sand,6:BC_METAL.Clay,7:BC_METAL.Gravel,8:BC_METAL.Snow,
+    0:0x000000,1:0x1a1a22,2:BC_METAL.Dirt,3:_bcMultiply(BC_METAL.Dirt,0.92),4:0x4da64d,3071:0x4da64d,5:BC_METAL.Sand,6:BC_METAL.Clay,7:BC_METAL.Gravel,8:BC_METAL.Snow,
     28:BC_METAL.Stone,29:_bcMultiply(BC_METAL.Stone,0.88),31:BC_METAL['Smooth Stone'],32:BC_METAL.Diorite,33:_bcMultiply(BC_METAL.Diorite,0.98),
     34:BC_METAL.Andesite,35:_bcMultiply(BC_METAL.Andesite,0.97),36:BC_METAL.Granite,37:_bcMultiply(BC_METAL.Granite,0.98),38:BC_METAL.Sandstone,39:BC_METAL.Yellowstone,
     40:0x2e2e32,41:0x96938f,42:0x9e8e6a,43:0x4b638b,44:0x4f7c56,45:0x788f94,46:BC_METAL.Coal,47:BC_METAL.Iron,48:BC_METAL.Gold,49:BC_METAL['Lapis Lazuli'],50:BC_METAL.Emerald,
