@@ -1,0 +1,2307 @@
+{
+  "source": {
+    "repository": "Bloxdy/texture-packs",
+    "revision": "e7c5a7e17f895c7df6bfe788667ccb7cbdee00c9",
+    "directory": "default/textures",
+    "notice": "Original Bloxd artwork; rights remain with the respective owners. Not public domain. No blanket commercial/redistribution license is asserted."
+  },
+  "blocks": {
+    "2": {
+      "name": "Dirt",
+      "side": "dirt",
+      "top": "dirt",
+      "bottom": "dirt"
+    },
+    "3": {
+      "name": "Messy Dirt",
+      "side": "coarse_dirt",
+      "top": "coarse_dirt",
+      "bottom": "coarse_dirt"
+    },
+    "4": {
+      "name": "Grass Block",
+      "side": "grass_block_side",
+      "top": "grass_top",
+      "bottom": "dirt"
+    },
+    "5": {
+      "name": "Sand",
+      "side": "sand",
+      "top": "sand",
+      "bottom": "sand"
+    },
+    "6": {
+      "name": "Clay",
+      "side": "clay",
+      "top": "clay",
+      "bottom": "clay"
+    },
+    "8": {
+      "name": "Snow",
+      "side": "snow",
+      "top": "snow",
+      "bottom": "snow"
+    },
+    "28": {
+      "name": "Stone",
+      "side": "stone",
+      "top": "stone",
+      "bottom": "stone"
+    },
+    "29": {
+      "name": "Messy Stone",
+      "side": "messy_stone",
+      "top": "messy_stone",
+      "bottom": "messy_stone"
+    },
+    "147": {
+      "name": "Bedrock",
+      "side": "bedrock",
+      "top": "bedrock",
+      "bottom": "bedrock"
+    },
+    "140": {
+      "name": "Obsidian",
+      "side": "obsidian",
+      "top": "obsidian",
+      "bottom": "obsidian"
+    },
+    "31": {
+      "name": "Smooth Stone",
+      "side": "smooth_stone",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone"
+    },
+    "34": {
+      "name": "Andesite",
+      "side": "stone_andesite",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite"
+    },
+    "35": {
+      "name": "Smooth Andesite",
+      "side": "stone_andesite_smooth",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth"
+    },
+    "32": {
+      "name": "Diorite",
+      "side": "stone_diorite",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite"
+    },
+    "33": {
+      "name": "Smooth Diorite",
+      "side": "stone_diorite_smooth",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth"
+    },
+    "36": {
+      "name": "Granite",
+      "side": "stone_granite",
+      "top": "stone_granite",
+      "bottom": "stone_granite"
+    },
+    "37": {
+      "name": "Smooth Granite",
+      "side": "stone_granite_smooth",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth"
+    },
+    "40": {
+      "name": "Coal Ore",
+      "side": "coal_ore",
+      "top": "coal_ore",
+      "bottom": "coal_ore"
+    },
+    "41": {
+      "name": "Iron Ore",
+      "side": "iron_ore",
+      "top": "iron_ore",
+      "bottom": "iron_ore"
+    },
+    "42": {
+      "name": "Gold Ore",
+      "side": "gold_ore",
+      "top": "gold_ore",
+      "bottom": "gold_ore"
+    },
+    "43": {
+      "name": "Lapis Lazuli Ore",
+      "side": "lapis_ore",
+      "top": "lapis_ore",
+      "bottom": "lapis_ore"
+    },
+    "44": {
+      "name": "Emerald Ore",
+      "side": "emerald_ore",
+      "top": "emerald_ore",
+      "bottom": "emerald_ore"
+    },
+    "45": {
+      "name": "Diamond Ore",
+      "side": "diamond_ore",
+      "top": "diamond_ore",
+      "bottom": "diamond_ore"
+    },
+    "465": {
+      "name": "Moonstone Ore",
+      "side": "moonstone_ore",
+      "top": "moonstone_ore",
+      "bottom": "moonstone_ore"
+    },
+    "650": {
+      "name": "Red Sand",
+      "side": "red_sand",
+      "top": "red_sand",
+      "bottom": "red_sand"
+    },
+    "129": {
+      "name": "Stone Bricks",
+      "side": "stonebrick",
+      "top": "stonebrick",
+      "bottom": "stonebrick"
+    },
+    "136": {
+      "name": "Cracked Stone Bricks",
+      "side": "stonebrick_cracked",
+      "top": "stonebrick_cracked",
+      "bottom": "stonebrick_cracked"
+    },
+    "135": {
+      "name": "Mossy Stone Bricks",
+      "side": "stonebrick_mossy",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy"
+    },
+    "38": {
+      "name": "Sandstone",
+      "side": "sandstone_normal",
+      "top": "sandstone_top",
+      "bottom": "sandstone_top"
+    },
+    "474": {
+      "name": "Red Sandstone",
+      "side": "red_sandstone",
+      "top": "red_sandstone_top",
+      "bottom": "red_sandstone_top"
+    },
+    "9": {
+      "name": "Maple Log",
+      "side": "log_maple",
+      "top": "log_maple",
+      "bottom": "log_maple"
+    },
+    "102": {
+      "name": "Maple Leaves",
+      "side": "leaves_maple",
+      "top": "leaves_maple",
+      "bottom": "leaves_maple"
+    },
+    "10": {
+      "name": "Pine Log",
+      "side": "log_pine",
+      "top": "log_pine",
+      "bottom": "log_pine"
+    },
+    "100": {
+      "name": "Pine Leaves",
+      "side": "leaves_pine",
+      "top": "leaves_pine",
+      "bottom": "leaves_pine"
+    },
+    "11": {
+      "name": "Plum Log",
+      "side": "log_plum",
+      "top": "log_plum",
+      "bottom": "log_plum"
+    },
+    "491": {
+      "name": "Plum Leaves",
+      "side": "leaves_plum",
+      "top": "leaves_plum",
+      "bottom": "leaves_plum"
+    },
+    "12": {
+      "name": "Cedar Log",
+      "side": "log_cedar",
+      "top": "log_cedar",
+      "bottom": "log_cedar"
+    },
+    "492": {
+      "name": "Cedar Leaves",
+      "side": "leaves_cedar",
+      "top": "leaves_cedar",
+      "bottom": "leaves_cedar"
+    },
+    "13": {
+      "name": "Aspen Log",
+      "side": "log_aspen",
+      "top": "log_aspen",
+      "bottom": "log_aspen"
+    },
+    "101": {
+      "name": "Aspen Leaves",
+      "side": "leaves_aspen",
+      "top": "leaves_aspen",
+      "bottom": "leaves_aspen"
+    },
+    "14": {
+      "name": "Elm Log",
+      "side": "log_elm",
+      "top": "log_elm",
+      "bottom": "log_elm"
+    },
+    "103": {
+      "name": "Elm Leaves",
+      "side": "leaves_elm",
+      "top": "leaves_elm",
+      "bottom": "leaves_elm"
+    },
+    "1222": {
+      "name": "Cherry Log",
+      "side": "log_cherry",
+      "top": "log_cherry",
+      "bottom": "log_cherry"
+    },
+    "1226": {
+      "name": "Cherry Leaves",
+      "side": "leaves_cherry",
+      "top": "leaves_cherry",
+      "bottom": "leaves_cherry"
+    },
+    "502": {
+      "name": "Palm Log",
+      "side": "log_palm",
+      "top": "log_palm",
+      "bottom": "log_palm"
+    },
+    "493": {
+      "name": "Palm Leaves",
+      "side": "leaves_palm",
+      "top": "leaves_palm",
+      "bottom": "leaves_palm"
+    },
+    "909": {
+      "name": "Pear Log",
+      "side": "log_pear",
+      "top": "log_pear",
+      "bottom": "log_pear"
+    },
+    "911": {
+      "name": "Pear Leaves",
+      "side": "leaves_pear",
+      "top": "leaves_pear",
+      "bottom": "leaves_pear"
+    },
+    "51": {
+      "name": "White Wool",
+      "side": "wool_colored_white",
+      "top": "wool_colored_white",
+      "bottom": "wool_colored_white"
+    },
+    "97": {
+      "name": "White Concrete",
+      "side": "white_concrete",
+      "top": "white_concrete",
+      "bottom": "white_concrete"
+    },
+    "68": {
+      "name": "White Baked Clay",
+      "side": "hardened_clay_stained_white",
+      "top": "hardened_clay_stained_white",
+      "bottom": "hardened_clay_stained_white"
+    },
+    "228": {
+      "name": "White Planks",
+      "side": "white_planks",
+      "top": "white_planks",
+      "bottom": "white_planks"
+    },
+    "52": {
+      "name": "Orange Wool",
+      "side": "wool_colored_orange",
+      "top": "wool_colored_orange",
+      "bottom": "wool_colored_orange"
+    },
+    "93": {
+      "name": "Orange Concrete",
+      "side": "orange_concrete",
+      "top": "orange_concrete",
+      "bottom": "orange_concrete"
+    },
+    "69": {
+      "name": "Orange Baked Clay",
+      "side": "hardened_clay_stained_orange",
+      "top": "hardened_clay_stained_orange",
+      "bottom": "hardened_clay_stained_orange"
+    },
+    "229": {
+      "name": "Orange Planks",
+      "side": "orange_planks",
+      "top": "orange_planks",
+      "bottom": "orange_planks"
+    },
+    "53": {
+      "name": "Magenta Wool",
+      "side": "wool_colored_magenta",
+      "top": "wool_colored_magenta",
+      "bottom": "wool_colored_magenta"
+    },
+    "92": {
+      "name": "Magenta Concrete",
+      "side": "magenta_concrete",
+      "top": "magenta_concrete",
+      "bottom": "magenta_concrete"
+    },
+    "70": {
+      "name": "Magenta Baked Clay",
+      "side": "hardened_clay_stained_magenta",
+      "top": "hardened_clay_stained_magenta",
+      "bottom": "hardened_clay_stained_magenta"
+    },
+    "230": {
+      "name": "Magenta Planks",
+      "side": "magenta_planks",
+      "top": "magenta_planks",
+      "bottom": "magenta_planks"
+    },
+    "54": {
+      "name": "Light Blue Wool",
+      "side": "wool_colored_light_blue",
+      "top": "wool_colored_light_blue",
+      "bottom": "wool_colored_light_blue"
+    },
+    "90": {
+      "name": "Light Blue Concrete",
+      "side": "light_blue_concrete",
+      "top": "light_blue_concrete",
+      "bottom": "light_blue_concrete"
+    },
+    "71": {
+      "name": "Light Blue Baked Clay",
+      "side": "hardened_clay_stained_light_blue",
+      "top": "hardened_clay_stained_light_blue",
+      "bottom": "hardened_clay_stained_light_blue"
+    },
+    "231": {
+      "name": "Light Blue Planks",
+      "side": "light_blue_planks",
+      "top": "light_blue_planks",
+      "bottom": "light_blue_planks"
+    },
+    "55": {
+      "name": "Yellow Wool",
+      "side": "wool_colored_yellow",
+      "top": "wool_colored_yellow",
+      "bottom": "wool_colored_yellow"
+    },
+    "99": {
+      "name": "Yellow Concrete",
+      "side": "yellow_concrete",
+      "top": "yellow_concrete",
+      "bottom": "yellow_concrete"
+    },
+    "72": {
+      "name": "Yellow Baked Clay",
+      "side": "hardened_clay_stained_yellow",
+      "top": "hardened_clay_stained_yellow",
+      "bottom": "hardened_clay_stained_yellow"
+    },
+    "232": {
+      "name": "Yellow Planks",
+      "side": "yellow_planks",
+      "top": "yellow_planks",
+      "bottom": "yellow_planks"
+    },
+    "56": {
+      "name": "Lime Wool",
+      "side": "wool_colored_lime",
+      "top": "wool_colored_lime",
+      "bottom": "wool_colored_lime"
+    },
+    "91": {
+      "name": "Lime Concrete",
+      "side": "lime_concrete",
+      "top": "lime_concrete",
+      "bottom": "lime_concrete"
+    },
+    "73": {
+      "name": "Lime Baked Clay",
+      "side": "hardened_clay_stained_lime",
+      "top": "hardened_clay_stained_lime",
+      "bottom": "hardened_clay_stained_lime"
+    },
+    "233": {
+      "name": "Lime Planks",
+      "side": "lime_planks",
+      "top": "lime_planks",
+      "bottom": "lime_planks"
+    },
+    "57": {
+      "name": "Pink Wool",
+      "side": "wool_colored_pink",
+      "top": "wool_colored_pink",
+      "bottom": "wool_colored_pink"
+    },
+    "94": {
+      "name": "Pink Concrete",
+      "side": "pink_concrete",
+      "top": "pink_concrete",
+      "bottom": "pink_concrete"
+    },
+    "74": {
+      "name": "Pink Baked Clay",
+      "side": "hardened_clay_stained_pink",
+      "top": "hardened_clay_stained_pink",
+      "bottom": "hardened_clay_stained_pink"
+    },
+    "234": {
+      "name": "Pink Planks",
+      "side": "pink_planks",
+      "top": "pink_planks",
+      "bottom": "pink_planks"
+    },
+    "58": {
+      "name": "Gray Wool",
+      "side": "wool_colored_gray",
+      "top": "wool_colored_gray",
+      "bottom": "wool_colored_gray"
+    },
+    "84": {
+      "name": "Gray Concrete",
+      "side": "gray_concrete",
+      "top": "gray_concrete",
+      "bottom": "gray_concrete"
+    },
+    "75": {
+      "name": "Gray Baked Clay",
+      "side": "hardened_clay_stained_gray",
+      "top": "hardened_clay_stained_gray",
+      "bottom": "hardened_clay_stained_gray"
+    },
+    "235": {
+      "name": "Gray Planks",
+      "side": "gray_planks",
+      "top": "gray_planks",
+      "bottom": "gray_planks"
+    },
+    "59": {
+      "name": "Light Gray Wool",
+      "side": "wool_colored_light_grey",
+      "top": "wool_colored_light_grey",
+      "bottom": "wool_colored_light_grey"
+    },
+    "85": {
+      "name": "Light Gray Concrete",
+      "side": "light_gray_concrete",
+      "top": "light_gray_concrete",
+      "bottom": "light_gray_concrete"
+    },
+    "236": {
+      "name": "Light Gray Planks",
+      "side": "light_gray_planks",
+      "top": "light_gray_planks",
+      "bottom": "light_gray_planks"
+    },
+    "60": {
+      "name": "Cyan Wool",
+      "side": "wool_colored_cyan",
+      "top": "wool_colored_cyan",
+      "bottom": "wool_colored_cyan"
+    },
+    "89": {
+      "name": "Cyan Concrete",
+      "side": "cyan_concrete",
+      "top": "cyan_concrete",
+      "bottom": "cyan_concrete"
+    },
+    "77": {
+      "name": "Cyan Baked Clay",
+      "side": "hardened_clay_stained_cyan",
+      "top": "hardened_clay_stained_cyan",
+      "bottom": "hardened_clay_stained_cyan"
+    },
+    "237": {
+      "name": "Cyan Planks",
+      "side": "cyan_planks",
+      "top": "cyan_planks",
+      "bottom": "cyan_planks"
+    },
+    "61": {
+      "name": "Purple Wool",
+      "side": "wool_colored_purple",
+      "top": "wool_colored_purple",
+      "bottom": "wool_colored_purple"
+    },
+    "95": {
+      "name": "Purple Concrete",
+      "side": "purple_concrete",
+      "top": "purple_concrete",
+      "bottom": "purple_concrete"
+    },
+    "78": {
+      "name": "Purple Baked Clay",
+      "side": "hardened_clay_stained_purple",
+      "top": "hardened_clay_stained_purple",
+      "bottom": "hardened_clay_stained_purple"
+    },
+    "238": {
+      "name": "Purple Planks",
+      "side": "purple_planks",
+      "top": "purple_planks",
+      "bottom": "purple_planks"
+    },
+    "62": {
+      "name": "Blue Wool",
+      "side": "wool_colored_blue",
+      "top": "wool_colored_blue",
+      "bottom": "wool_colored_blue"
+    },
+    "87": {
+      "name": "Blue Concrete",
+      "side": "blue_concrete",
+      "top": "blue_concrete",
+      "bottom": "blue_concrete"
+    },
+    "79": {
+      "name": "Blue Baked Clay",
+      "side": "hardened_clay_stained_blue",
+      "top": "hardened_clay_stained_blue",
+      "bottom": "hardened_clay_stained_blue"
+    },
+    "239": {
+      "name": "Blue Planks",
+      "side": "blue_planks",
+      "top": "blue_planks",
+      "bottom": "blue_planks"
+    },
+    "63": {
+      "name": "Brown Wool",
+      "side": "wool_colored_brown",
+      "top": "wool_colored_brown",
+      "bottom": "wool_colored_brown"
+    },
+    "88": {
+      "name": "Brown Concrete",
+      "side": "brown_concrete",
+      "top": "brown_concrete",
+      "bottom": "brown_concrete"
+    },
+    "80": {
+      "name": "Brown Baked Clay",
+      "side": "hardened_clay_stained_brown",
+      "top": "hardened_clay_stained_brown",
+      "bottom": "hardened_clay_stained_brown"
+    },
+    "240": {
+      "name": "Brown Planks",
+      "side": "brown_planks",
+      "top": "brown_planks",
+      "bottom": "brown_planks"
+    },
+    "64": {
+      "name": "Green Wool",
+      "side": "wool_colored_green",
+      "top": "wool_colored_green",
+      "bottom": "wool_colored_green"
+    },
+    "98": {
+      "name": "Green Concrete",
+      "side": "green_concrete",
+      "top": "green_concrete",
+      "bottom": "green_concrete"
+    },
+    "81": {
+      "name": "Green Baked Clay",
+      "side": "hardened_clay_stained_green",
+      "top": "hardened_clay_stained_green",
+      "bottom": "hardened_clay_stained_green"
+    },
+    "241": {
+      "name": "Green Planks",
+      "side": "green_planks",
+      "top": "green_planks",
+      "bottom": "green_planks"
+    },
+    "65": {
+      "name": "Red Wool",
+      "side": "wool_colored_red",
+      "top": "wool_colored_red",
+      "bottom": "wool_colored_red"
+    },
+    "96": {
+      "name": "Red Concrete",
+      "side": "red_concrete",
+      "top": "red_concrete",
+      "bottom": "red_concrete"
+    },
+    "82": {
+      "name": "Red Baked Clay",
+      "side": "hardened_clay_stained_red",
+      "top": "hardened_clay_stained_red",
+      "bottom": "hardened_clay_stained_red"
+    },
+    "242": {
+      "name": "Red Planks",
+      "side": "red_planks",
+      "top": "red_planks",
+      "bottom": "red_planks"
+    },
+    "66": {
+      "name": "Black Wool",
+      "side": "wool_colored_black",
+      "top": "wool_colored_black",
+      "bottom": "wool_colored_black"
+    },
+    "86": {
+      "name": "Black Concrete",
+      "side": "black_concrete",
+      "top": "black_concrete",
+      "bottom": "black_concrete"
+    },
+    "83": {
+      "name": "Black Baked Clay",
+      "side": "hardened_clay_stained_black",
+      "top": "hardened_clay_stained_black",
+      "bottom": "hardened_clay_stained_black"
+    },
+    "243": {
+      "name": "Black Planks",
+      "side": "black_planks",
+      "top": "black_planks",
+      "bottom": "black_planks"
+    },
+    "15": {
+      "name": "Maple Wood Planks",
+      "side": "planks_maple",
+      "top": "planks_maple",
+      "bottom": "planks_maple"
+    },
+    "21": {
+      "name": "Barkless Maple Log",
+      "side": "stripped_maple_log",
+      "top": "stripped_maple_log",
+      "bottom": "stripped_maple_log"
+    },
+    "19": {
+      "name": "Pine Wood Planks",
+      "side": "planks_pine",
+      "top": "planks_pine",
+      "bottom": "planks_pine"
+    },
+    "25": {
+      "name": "Barkless Pine Log",
+      "side": "stripped_pine_log",
+      "top": "stripped_pine_log",
+      "bottom": "stripped_pine_log"
+    },
+    "17": {
+      "name": "Plum Wood Planks",
+      "side": "planks_plum",
+      "top": "planks_plum",
+      "bottom": "planks_plum"
+    },
+    "23": {
+      "name": "Barkless Plum Log",
+      "side": "stripped_plum_log",
+      "top": "stripped_plum_log",
+      "bottom": "stripped_plum_log"
+    },
+    "20": {
+      "name": "Cedar Wood Planks",
+      "side": "planks_cedar",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar"
+    },
+    "26": {
+      "name": "Barkless Cedar Log",
+      "side": "stripped_cedar_log",
+      "top": "stripped_cedar_log",
+      "bottom": "stripped_cedar_log"
+    },
+    "16": {
+      "name": "Aspen Wood Planks",
+      "side": "planks_aspen",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen"
+    },
+    "22": {
+      "name": "Barkless Aspen Log",
+      "side": "stripped_aspen_log",
+      "top": "stripped_aspen_log",
+      "bottom": "stripped_aspen_log"
+    },
+    "18": {
+      "name": "Elm Wood Planks",
+      "side": "planks_elm",
+      "top": "planks_elm",
+      "bottom": "planks_elm"
+    },
+    "24": {
+      "name": "Barkless Elm Log",
+      "side": "stripped_elm_log",
+      "top": "stripped_elm_log",
+      "bottom": "stripped_elm_log"
+    },
+    "1225": {
+      "name": "Cherry Wood Planks",
+      "side": "planks_cherry",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry"
+    },
+    "1223": {
+      "name": "Barkless Cherry Log",
+      "side": "stripped_cherry_log",
+      "top": "stripped_cherry_log",
+      "bottom": "stripped_cherry_log"
+    },
+    "504": {
+      "name": "Palm Wood Planks",
+      "side": "planks_palm",
+      "top": "planks_palm",
+      "bottom": "planks_palm"
+    },
+    "1112": {
+      "name": "Barkless Palm Log",
+      "side": "stripped_palm_log",
+      "top": "stripped_palm_log",
+      "bottom": "stripped_palm_log"
+    },
+    "910": {
+      "name": "Pear Wood Planks",
+      "side": "planks_pear",
+      "top": "planks_pear",
+      "bottom": "planks_pear"
+    },
+    "1113": {
+      "name": "Barkless Pear Log",
+      "side": "stripped_pear_log",
+      "top": "stripped_pear_log",
+      "bottom": "stripped_pear_log"
+    },
+    "7": {
+      "name": "Gravel",
+      "side": "gravel",
+      "top": "gravel",
+      "bottom": "gravel"
+    },
+    "128": {
+      "name": "Bricks",
+      "side": "brick",
+      "top": "brick",
+      "bottom": "brick"
+    },
+    "130": {
+      "name": "Dark Red Brick",
+      "side": "nether_brick",
+      "top": "nether_brick",
+      "bottom": "nether_brick"
+    },
+    "132": {
+      "name": "Block of Quartz",
+      "side": "quartz_block_side",
+      "top": "quartz_block_side",
+      "bottom": "quartz_block_side"
+    },
+    "133": {
+      "name": "Chiseled Block of Quartz",
+      "side": "quartz_block_chiseled",
+      "top": "quartz_block_chiseled",
+      "bottom": "quartz_block_chiseled"
+    },
+    "46": {
+      "name": "Block of Coal",
+      "side": "coal_block",
+      "top": "coal_block",
+      "bottom": "coal_block"
+    },
+    "47": {
+      "name": "Block of Iron",
+      "side": "iron_block",
+      "top": "iron_block",
+      "bottom": "iron_block"
+    },
+    "48": {
+      "name": "Block of Gold",
+      "side": "gold_block",
+      "top": "gold_block",
+      "bottom": "gold_block"
+    },
+    "49": {
+      "name": "Block of Lapis Lazuli",
+      "side": "lapis_block",
+      "top": "lapis_block",
+      "bottom": "lapis_block"
+    },
+    "50": {
+      "name": "Block of Emerald",
+      "side": "emerald_block",
+      "top": "emerald_block",
+      "bottom": "emerald_block"
+    },
+    "172": {
+      "name": "Block of Diamond",
+      "side": "diamond_block",
+      "top": "diamond_block",
+      "bottom": "diamond_block"
+    },
+    "67": {
+      "name": "Baked Clay",
+      "side": "hardened_clay",
+      "top": "hardened_clay",
+      "bottom": "hardened_clay"
+    }
+  },
+  "textures": [
+    {
+      "name": "bedrock",
+      "file": "bedrock.png",
+      "gitBlobSHA1": "a1215fab50d77ec0a245a2943a1ce3308101c817",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "black_concrete",
+      "file": "black_concrete.png",
+      "gitBlobSHA1": "0fd6200f9992673656f3f094eda2caa190224759",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "black_planks",
+      "file": "black_planks.png",
+      "gitBlobSHA1": "898dba3dbb78597aeb812e5a39674e99ef50a66f",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "blue_concrete",
+      "file": "blue_concrete.png",
+      "gitBlobSHA1": "daf0a496064dbe99fb5a3cff2ab8d9f3f67d2880",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "blue_planks",
+      "file": "blue_planks.png",
+      "gitBlobSHA1": "15f67c469eebc44783552a3c2f9fc7fdc0439a33",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "brick",
+      "file": "brick.png",
+      "gitBlobSHA1": "65d4e2300f3f9a2c228e7d58dc94c09699952321",
+      "bytes": 111,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "brown_concrete",
+      "file": "brown_concrete.png",
+      "gitBlobSHA1": "0ede6df8ed589b96559c8de394628f29f3b888b8",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "brown_planks",
+      "file": "brown_planks.png",
+      "gitBlobSHA1": "3376e8a8d8a2edd61d840d433e874ed1f3dcd318",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "clay",
+      "file": "clay.png",
+      "gitBlobSHA1": "d458c1e8ab6c9195dda007378c689fadfb195836",
+      "bytes": 121,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "coal_block",
+      "file": "coal_block.png",
+      "gitBlobSHA1": "5f4a05102f2c1a56a5063e900c380c75341e2590",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "coal_ore",
+      "file": "coal_ore.png",
+      "gitBlobSHA1": "afac310bfeb4575d79f6828ad55e98bfaa8b83ff",
+      "bytes": 140,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "coarse_dirt",
+      "file": "coarse_dirt.png",
+      "gitBlobSHA1": "d278f4a7edfddaa503163f0feebfa79c38a582d4",
+      "bytes": 144,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "cyan_concrete",
+      "file": "cyan_concrete.png",
+      "gitBlobSHA1": "a0e6191484168097d5b52e9f244a9c0229762823",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "cyan_planks",
+      "file": "cyan_planks.png",
+      "gitBlobSHA1": "0f7fb95bb0b86f1c55570cf8bacbe15a484773bc",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "diamond_block",
+      "file": "diamond_block.png",
+      "gitBlobSHA1": "5571b4690062aa9d0364d48264e732947fbd8201",
+      "bytes": 122,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "diamond_ore",
+      "file": "diamond_ore.png",
+      "gitBlobSHA1": "1acb000b41242da49b682707aaeeff6851707ef6",
+      "bytes": 141,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "dirt",
+      "file": "dirt.png",
+      "gitBlobSHA1": "168e38f23ec101eaaae833ae54b2037c75e39513",
+      "bytes": 122,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "emerald_block",
+      "file": "emerald_block.png",
+      "gitBlobSHA1": "6e758ace4b219540f6c9f3c380f8f9ae4ff7b3be",
+      "bytes": 119,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "emerald_ore",
+      "file": "emerald_ore.png",
+      "gitBlobSHA1": "736027e21709450da7dea213fc9534cc648e377c",
+      "bytes": 141,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "gold_block",
+      "file": "gold_block.png",
+      "gitBlobSHA1": "55e61c952904ff56a0919f0a0a9a3dec52c49403",
+      "bytes": 122,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "gold_ore",
+      "file": "gold_ore.png",
+      "gitBlobSHA1": "dcf773c11c41c47d53aa9495161d58a7942e7170",
+      "bytes": 141,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "grass_block_side",
+      "file": "grass_block_side.png",
+      "gitBlobSHA1": "89e38a84b63134db9dec86d10e130d4204cdea05",
+      "bytes": 167,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "grass_top",
+      "file": "grass_top.png",
+      "gitBlobSHA1": "7d20be84cd915078e15bc0f332619b811f60c2e9",
+      "bytes": 124,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "gravel",
+      "file": "gravel.png",
+      "gitBlobSHA1": "dc83e9250f3a5b7998242cc7e9c67b47ef78b018",
+      "bytes": 131,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "gray_concrete",
+      "file": "gray_concrete.png",
+      "gitBlobSHA1": "f1c13404ba8c3d7c843f99ace51104f8b6eb4bcc",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "gray_planks",
+      "file": "gray_planks.png",
+      "gitBlobSHA1": "2037385d796ff09f5dba2d47dd7945621f55a04d",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "green_concrete",
+      "file": "green_concrete.png",
+      "gitBlobSHA1": "c2b9854d3a99e39cd526f2b50c62004a6078494a",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "green_planks",
+      "file": "green_planks.png",
+      "gitBlobSHA1": "b5c111d28fc4f928dfe95c532bddee4ff16a4297",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay",
+      "file": "hardened_clay.png",
+      "gitBlobSHA1": "9a1ac28bd4def09d5b8f8a2d132a6ac399b762d1",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_black",
+      "file": "hardened_clay_stained_black.png",
+      "gitBlobSHA1": "65577049023583eecccd204cb41fd98bebbeeec0",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_blue",
+      "file": "hardened_clay_stained_blue.png",
+      "gitBlobSHA1": "7d271f359b6053bb05fc6d0078a334511bedd58d",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_brown",
+      "file": "hardened_clay_stained_brown.png",
+      "gitBlobSHA1": "bfa607950696ea8df53f4badf21875a0dd48c633",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_cyan",
+      "file": "hardened_clay_stained_cyan.png",
+      "gitBlobSHA1": "aca751e26edb4ed76eeee309fcfdf846e24b0d97",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_gray",
+      "file": "hardened_clay_stained_gray.png",
+      "gitBlobSHA1": "84701c4440e2deadb3ff75baa02cee60a6bb5ae5",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_green",
+      "file": "hardened_clay_stained_green.png",
+      "gitBlobSHA1": "6b0b85cbee5e040bbc63b3cf0dc9b20b92546155",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_light_blue",
+      "file": "hardened_clay_stained_light_blue.png",
+      "gitBlobSHA1": "8f129a706c16bb25555950174bd53e977fdd7d8c",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_lime",
+      "file": "hardened_clay_stained_lime.png",
+      "gitBlobSHA1": "049a56d9309e9c15573916498aa84cc6a5669aa0",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_magenta",
+      "file": "hardened_clay_stained_magenta.png",
+      "gitBlobSHA1": "f10b933c53489903ee79f16d722b58da8857ccd3",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_orange",
+      "file": "hardened_clay_stained_orange.png",
+      "gitBlobSHA1": "4b352a91e9f9d8ebef3aad8003982c2f810f1916",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_pink",
+      "file": "hardened_clay_stained_pink.png",
+      "gitBlobSHA1": "6fecb6b8b1a15f3ebdbd87332cf56b7eede13ce8",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_purple",
+      "file": "hardened_clay_stained_purple.png",
+      "gitBlobSHA1": "430159f8b0bb8a252ceeb7ccb19cefe25adddbac",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_red",
+      "file": "hardened_clay_stained_red.png",
+      "gitBlobSHA1": "02d10e2268377801871fe3ba4f6416f4fa9b3ecf",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_white",
+      "file": "hardened_clay_stained_white.png",
+      "gitBlobSHA1": "2c6a2c4f700f8ebae3329bb1d5295e555c88d9eb",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hardened_clay_stained_yellow",
+      "file": "hardened_clay_stained_yellow.png",
+      "gitBlobSHA1": "87e2ebd7e039ae56c992ef76670aa8522b0383af",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "iron_block",
+      "file": "iron_block.png",
+      "gitBlobSHA1": "8df4436241ee422c7de83befb96e87be450db0ea",
+      "bytes": 106,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "iron_ore",
+      "file": "iron_ore.png",
+      "gitBlobSHA1": "858935dfcabbbf7359baf71573f67db7871a5932",
+      "bytes": 141,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "lapis_block",
+      "file": "lapis_block.png",
+      "gitBlobSHA1": "32c71fb631051c936d0f6e4c4bcbce306e6e2278",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "lapis_ore",
+      "file": "lapis_ore.png",
+      "gitBlobSHA1": "c2c642e7879869ce1d92877e3fff24d48f3a1f1f",
+      "bytes": 140,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_aspen",
+      "file": "leaves_aspen.png",
+      "gitBlobSHA1": "56fcda741de76c0fcff14e8e4bcff0abda83e475",
+      "bytes": 117,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_cedar",
+      "file": "leaves_cedar.png",
+      "gitBlobSHA1": "ee5197def2b2c170709f8b221238347bbc6e29ec",
+      "bytes": 117,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_cherry",
+      "file": "leaves_cherry.png",
+      "gitBlobSHA1": "35ecb4b2c0afce578fffecad0fe04a6ee5aa3bf1",
+      "bytes": 118,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_elm",
+      "file": "leaves_elm.png",
+      "gitBlobSHA1": "fe67ba8169bb688930b804950213ff1125443caa",
+      "bytes": 102,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_maple",
+      "file": "leaves_maple.png",
+      "gitBlobSHA1": "fc90584ad437eb1e50b8669c5831f2b823348a7b",
+      "bytes": 117,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_palm",
+      "file": "leaves_palm.png",
+      "gitBlobSHA1": "0996a2cba1b9a2f084030947fb4f4735d071cc51",
+      "bytes": 118,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_pear",
+      "file": "leaves_pear.png",
+      "gitBlobSHA1": "d7a1beab8cb3123f22f34969a7df6c6a55b95a29",
+      "bytes": 118,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_pine",
+      "file": "leaves_pine.png",
+      "gitBlobSHA1": "a5fc4214cdcfcbd774e33ee4cfde51606ffdfcc4",
+      "bytes": 117,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "leaves_plum",
+      "file": "leaves_plum.png",
+      "gitBlobSHA1": "c0364c641a1743985a2ab6befea0a267afd2a42a",
+      "bytes": 117,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "light_blue_concrete",
+      "file": "light_blue_concrete.png",
+      "gitBlobSHA1": "5cc1999952f2f30bfbcbed8e71c71547cb19307a",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "light_blue_planks",
+      "file": "light_blue_planks.png",
+      "gitBlobSHA1": "b1d3d32767a9a5f3930f796a3accb4d55e107ee2",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "light_gray_concrete",
+      "file": "light_gray_concrete.png",
+      "gitBlobSHA1": "9c34d2d3b5568722ca856e4c902d14279a5742cf",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "light_gray_planks",
+      "file": "light_gray_planks.png",
+      "gitBlobSHA1": "c6957331f1357b556db32eefe83dd64803619c85",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "lime_concrete",
+      "file": "lime_concrete.png",
+      "gitBlobSHA1": "9ea6f7eca4306898866d8111e773b7e159a14cff",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "lime_planks",
+      "file": "lime_planks.png",
+      "gitBlobSHA1": "2210830651eccfd30eb5f7c659537c67233ed62f",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_aspen",
+      "file": "log_aspen.png",
+      "gitBlobSHA1": "43eae4f9c6bf36835ad82fdc70ef6f88dadc8d07",
+      "bytes": 116,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_cedar",
+      "file": "log_cedar.png",
+      "gitBlobSHA1": "52cc3e16957ff77ba6df9ab5a36404b918f52d38",
+      "bytes": 120,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_cherry",
+      "file": "log_cherry.png",
+      "gitBlobSHA1": "8eb3e94d060815d76848ce5b05c85c8a79077418",
+      "bytes": 116,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_elm",
+      "file": "log_elm.png",
+      "gitBlobSHA1": "3f8ab4c1a2afcd40f58596d4083d6f2a99f21641",
+      "bytes": 118,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_maple",
+      "file": "log_maple.png",
+      "gitBlobSHA1": "f9a743e1d318f578fb8d16532daa28ae8826cad7",
+      "bytes": 120,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_palm",
+      "file": "log_palm.png",
+      "gitBlobSHA1": "838ccf1fe22829d627eeb8e46266a5c6d954051e",
+      "bytes": 116,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_pear",
+      "file": "log_pear.png",
+      "gitBlobSHA1": "a06701851b6ebafec8778a7193a53a37f0513d39",
+      "bytes": 120,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_pine",
+      "file": "log_pine.png",
+      "gitBlobSHA1": "730260906551860ad291a0733546dda3f5c47e6a",
+      "bytes": 120,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "log_plum",
+      "file": "log_plum.png",
+      "gitBlobSHA1": "24eb3763f3f4b399de98a25052a7fc43165218f8",
+      "bytes": 120,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "magenta_concrete",
+      "file": "magenta_concrete.png",
+      "gitBlobSHA1": "8624a6f3bb1a91a9cdcd78eec8890288969c2a1e",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "magenta_planks",
+      "file": "magenta_planks.png",
+      "gitBlobSHA1": "d8b68461729cd9a9a7b41b7f81ad81ef67daca95",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "messy_stone",
+      "file": "messy_stone.png",
+      "gitBlobSHA1": "d36a941d5ff3f37f5b7e04a20f27227ec20bcfe4",
+      "bytes": 137,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "moonstone_ore",
+      "file": "moonstone_ore.png",
+      "gitBlobSHA1": "fb89e72c289ccfb97095ceeb64b39802954d1e7e",
+      "bytes": 141,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "nether_brick",
+      "file": "nether_brick.png",
+      "gitBlobSHA1": "964ca5ea7d412b384ad5701ae13b9d4a2e8e8146",
+      "bytes": 115,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "obsidian",
+      "file": "obsidian.png",
+      "gitBlobSHA1": "0f4af7be1088382400bc4c5d3c80e801c7ebba8c",
+      "bytes": 130,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "orange_concrete",
+      "file": "orange_concrete.png",
+      "gitBlobSHA1": "7c7b7ec8022519cc02c1b2c4644bbb9d9e59b9a1",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "orange_planks",
+      "file": "orange_planks.png",
+      "gitBlobSHA1": "8cd63cc264028f84d6c1adca69c64a5209a51e02",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "pink_concrete",
+      "file": "pink_concrete.png",
+      "gitBlobSHA1": "598a5dcdb0eead76b5f2fa667d2336f0a3032f2e",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "pink_planks",
+      "file": "pink_planks.png",
+      "gitBlobSHA1": "cd1d8e2c1207054bc01845b98235c3a892367e8b",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_aspen",
+      "file": "planks_aspen.png",
+      "gitBlobSHA1": "4c5821b0286493803b3eb11ffb82433766e7b6f9",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_cedar",
+      "file": "planks_cedar.png",
+      "gitBlobSHA1": "52aafa260b71ccba2123a8477d9e9ff9d3d84e39",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_cherry",
+      "file": "planks_cherry.png",
+      "gitBlobSHA1": "2f1bdb3892358458f5552df9e77ac7be0ea64840",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_elm",
+      "file": "planks_elm.png",
+      "gitBlobSHA1": "c66641990607de19a67daa7ec56535bc900e212f",
+      "bytes": 106,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_maple",
+      "file": "planks_maple.png",
+      "gitBlobSHA1": "708f757bbdb28709910acecf3851aec005f6c3df",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_palm",
+      "file": "planks_palm.png",
+      "gitBlobSHA1": "ea809231e0c0ba14631e155084036fc4d70868fa",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_pear",
+      "file": "planks_pear.png",
+      "gitBlobSHA1": "a1256ea1f959b43571b07bdb944cb16f96e9443b",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_pine",
+      "file": "planks_pine.png",
+      "gitBlobSHA1": "a969382f108cb6901ac5eba42e7782baf5ece67d",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "planks_plum",
+      "file": "planks_plum.png",
+      "gitBlobSHA1": "399456596941789d43135636eabe4119d4a5770e",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "purple_concrete",
+      "file": "purple_concrete.png",
+      "gitBlobSHA1": "0a8a20d15e4ecaaf2d83e7908f4452ee4ba4a5d4",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "purple_planks",
+      "file": "purple_planks.png",
+      "gitBlobSHA1": "c78269f75fcde3b5282181dac6993f5d84ae4efc",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "quartz_block_chiseled",
+      "file": "quartz_block_chiseled.png",
+      "gitBlobSHA1": "af58fe62b06fbbac87e7f34dd86572839d9e77d4",
+      "bytes": 121,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "quartz_block_side",
+      "file": "quartz_block_side.png",
+      "gitBlobSHA1": "ef48d8947c87394f8c5c6eb2d74b07fe2b760b18",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "red_concrete",
+      "file": "red_concrete.png",
+      "gitBlobSHA1": "1c38287376b2c3b7ae7e4f5096664982aa36e68d",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "red_planks",
+      "file": "red_planks.png",
+      "gitBlobSHA1": "f1a82fb88236f160f34a04a17c3334fc6ccd8704",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "red_sand",
+      "file": "red_sand.png",
+      "gitBlobSHA1": "33f7b79e7218542321be8dc2ea5884bad3f70e57",
+      "bytes": 124,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "red_sandstone",
+      "file": "red_sandstone.png",
+      "gitBlobSHA1": "e66ffca5cb0e02db30015c8c68f6e8385f8f90fa",
+      "bytes": 138,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "red_sandstone_top",
+      "file": "red_sandstone_top.png",
+      "gitBlobSHA1": "cd9f7b0426801669ee4293153572b4e3a730b37a",
+      "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "sand",
+      "file": "sand.png",
+      "gitBlobSHA1": "e15c6945e112bf5f09160162c21fdf88dc68742f",
+      "bytes": 125,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "sandstone_normal",
+      "file": "sandstone_normal.png",
+      "gitBlobSHA1": "506a9d5ff4373e94ed6c5a244a266d013d2484f4",
+      "bytes": 138,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "sandstone_top",
+      "file": "sandstone_top.png",
+      "gitBlobSHA1": "77f64e82b13cab0bcc7c3810708f55344ede1e8c",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "smooth_stone",
+      "file": "smooth_stone.png",
+      "gitBlobSHA1": "27ddd7220fe90bfdc6dab8ab618d668acb82eb72",
+      "bytes": 111,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "snow",
+      "file": "snow.png",
+      "gitBlobSHA1": "5ca3129bff6fbd29c90643e5166f48dc13dd1d26",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone",
+      "file": "stone.png",
+      "gitBlobSHA1": "3adf5a623f33bbb36824fdb86691101999eb5649",
+      "bytes": 124,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone_andesite",
+      "file": "stone_andesite.png",
+      "gitBlobSHA1": "102633f18b6ec0ee855ae1e2539564bb4812e206",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone_andesite_smooth",
+      "file": "stone_andesite_smooth.png",
+      "gitBlobSHA1": "62b83bb76de5982125faaa15fb725d9cf71a8adf",
+      "bytes": 131,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone_diorite",
+      "file": "stone_diorite.png",
+      "gitBlobSHA1": "8c39f6c7563c9c598bdaec7f5e82e0f77bc6dbad",
+      "bytes": 133,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone_diorite_smooth",
+      "file": "stone_diorite_smooth.png",
+      "gitBlobSHA1": "57738fd53e16a32fbde7f8197549026857fa5abc",
+      "bytes": 132,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone_granite",
+      "file": "stone_granite.png",
+      "gitBlobSHA1": "2298529dbfa5fa17da9ae9c44361efc49ef22bc4",
+      "bytes": 131,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stone_granite_smooth",
+      "file": "stone_granite_smooth.png",
+      "gitBlobSHA1": "b2edcaa7d5c002d3ce0b05981fb8165a1f39bed5",
+      "bytes": 131,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stonebrick",
+      "file": "stonebrick.png",
+      "gitBlobSHA1": "150fb53dd0f2553c01ee1e88bc76b259270f7c1b",
+      "bytes": 111,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stonebrick_cracked",
+      "file": "stonebrick_cracked.png",
+      "gitBlobSHA1": "0a0f9edda22b0579cf9b6ced3674fda7e59e94de",
+      "bytes": 127,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stonebrick_mossy",
+      "file": "stonebrick_mossy.png",
+      "gitBlobSHA1": "fc0659e1862867f4cffc798f4adfffa0cc8a84bc",
+      "bytes": 138,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_aspen_log",
+      "file": "stripped_aspen_log.png",
+      "gitBlobSHA1": "cd9ab292e2f808de4ffc83ea28e494d9f6c94d7a",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_cedar_log",
+      "file": "stripped_cedar_log.png",
+      "gitBlobSHA1": "950bb1d6b97ce9a37b72bec43496e52bbe16b163",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_cherry_log",
+      "file": "stripped_cherry_log.png",
+      "gitBlobSHA1": "ceecd08a000d121df97a4449819c212d9a71d1b7",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_elm_log",
+      "file": "stripped_elm_log.png",
+      "gitBlobSHA1": "8fd79d139f46604d072d1b2fa4c5ef723289593f",
+      "bytes": 118,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_maple_log",
+      "file": "stripped_maple_log.png",
+      "gitBlobSHA1": "4e2c80f153255f04f406b1f861803dc099674085",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_palm_log",
+      "file": "stripped_palm_log.png",
+      "gitBlobSHA1": "0c02ddb876a58a0c669bb441b3ee3412053bdd37",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_pear_log",
+      "file": "stripped_pear_log.png",
+      "gitBlobSHA1": "e706713299765570c69fdb07487b3a6f0b44894e",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_pine_log",
+      "file": "stripped_pine_log.png",
+      "gitBlobSHA1": "273756549e7d763f98093e3fec2771695010b981",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "stripped_plum_log",
+      "file": "stripped_plum_log.png",
+      "gitBlobSHA1": "82f53f922b19464751ccf3b6acdf2c4f3dc9cdfd",
+      "bytes": 113,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "white_concrete",
+      "file": "white_concrete.png",
+      "gitBlobSHA1": "7ac982527eeef9dcc1ffe4dc7454e6f24f532fd5",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "white_planks",
+      "file": "white_planks.png",
+      "gitBlobSHA1": "835f8c118772b44dc932ea3c738c58d88e66b365",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_black",
+      "file": "wool_colored_black.png",
+      "gitBlobSHA1": "252b377ddae90f25aae5026d92bcf96c99866328",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_blue",
+      "file": "wool_colored_blue.png",
+      "gitBlobSHA1": "22ca8d3e288b31e62d52eae37b876dd80a48f2cb",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_brown",
+      "file": "wool_colored_brown.png",
+      "gitBlobSHA1": "33781b4ec35a619936ad11f7c319a87e4a8d5ac4",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_cyan",
+      "file": "wool_colored_cyan.png",
+      "gitBlobSHA1": "99287ba05c908cdd74792e36f39f6d7a5d1e978d",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_gray",
+      "file": "wool_colored_gray.png",
+      "gitBlobSHA1": "eee692b93200e1d8330f03bc86e23c3d0154f831",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_green",
+      "file": "wool_colored_green.png",
+      "gitBlobSHA1": "670c147942028f62677789ca0d4a961680e32a3b",
+      "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_light_blue",
+      "file": "wool_colored_light_blue.png",
+      "gitBlobSHA1": "43c26c4fe7054f432e74d518868bbbf5bf873ad4",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_light_grey",
+      "file": "wool_colored_light_grey.png",
+      "gitBlobSHA1": "93f59c2f252dd4b4f03d1e6037878aef2fac62ba",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_lime",
+      "file": "wool_colored_lime.png",
+      "gitBlobSHA1": "f4c6c0799ae2bcf880d1bd043fecd897088fdd8f",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_magenta",
+      "file": "wool_colored_magenta.png",
+      "gitBlobSHA1": "a867f3765cea2a3cf5ed8c5786867a5a4637e8bd",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_orange",
+      "file": "wool_colored_orange.png",
+      "gitBlobSHA1": "f59d55f0ffd3103685559f3af04c16760d249433",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_pink",
+      "file": "wool_colored_pink.png",
+      "gitBlobSHA1": "80a1d875f03d0a4b77915f777b88939d81286a02",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_purple",
+      "file": "wool_colored_purple.png",
+      "gitBlobSHA1": "86f6975c6450a65ca4f3343035fa86a8d9a15d2b",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_red",
+      "file": "wool_colored_red.png",
+      "gitBlobSHA1": "acd720821bfdbeb0d973d5e81264c7d58424e7fb",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_white",
+      "file": "wool_colored_white.png",
+      "gitBlobSHA1": "190a936eb32ba4fa8a00d05aebe7159d3cadf74b",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "wool_colored_yellow",
+      "file": "wool_colored_yellow.png",
+      "gitBlobSHA1": "35033b59389d80099fb7c9f8ab3f6d308ddc945b",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "yellow_concrete",
+      "file": "yellow_concrete.png",
+      "gitBlobSHA1": "c1dfb356ae0041a4bcf1f92f597b99008f50fa9b",
+      "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "yellow_planks",
+      "file": "yellow_planks.png",
+      "gitBlobSHA1": "6bef11dbc864ea7555962ae8118a285856a1767b",
+      "bytes": 108,
+      "originalSize": [
+        8,
+        8
+      ]
+    }
+  ],
+  "atlas": {
+    "width": 1024,
+    "height": 512,
+    "tile": 32,
+    "padding": 2,
+    "columns": 16,
+    "stride": 36,
+    "sha256": "bc5bf7326bab440095667689f1941c28d0df3568a628607b40e691dd08bcd6fa"
+  }
+}

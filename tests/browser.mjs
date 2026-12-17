@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {environment} from '../tools/browser-env.mjs';
 import {optimizationBrowserTests} from './optimization-browser.mjs';
+import {textureBrowserTests} from './block-textures-browser.mjs';
 import {terrainOreBrowserTests} from './terrain-ores-browser.mjs';
 import {chunkPackingBrowserTests} from './chunk-packing-browser.mjs';
 import {globalPreviewRegressions} from './global-browser.mjs';
@@ -28,6 +29,7 @@ try {
       });
       await page.waitForFunction(expected=>SchemPlacerBabylon.state.instances[0].group.getChildMeshes().reduce((n,m)=>n+m.getTotalIndices(),0)===expected,expected);
       assert.ok(expected>0);
+      assert.ok(await page.evaluate(()=>SchemPlacerBabylon.state.instances[0].group.getChildMeshes().filter(m=>m.getTotalVertices()).every(m=>m.isVerticesDataPresent('uv5')&&m.material.pluginManager.getPlugin('BloxdAtlas'))));
       assert.ok(await page.evaluate(()=>SchemPlacerBabylon.state.instances[0].group.getChildMeshes().every(m=>m.metadata.instanceId===SchemPlacerBabylon.state.instances[0].id)));
       const initialMaterials=await page.evaluate(()=>SchemPlacerBabylon.getScene().materials.length);
       await page.evaluate(()=>SchemPlacerBabylon.rebuildInstanceMesh(SchemPlacerBabylon.state.instances[0]));
@@ -61,6 +63,7 @@ try {
         const schem=BloxdIO.parseSchemToBlockList(bytes);
         const scene=appScene;
         const mesh=createMeshFromSchem(scene,schem);const count=mesh.getTotalIndices();
+        if(!mesh.isVerticesDataPresent('uv5')||!mesh.material.pluginManager.getPlugin('BloxdAtlas'))throw Error('Missing asset textures');
         const copy=new AssetInstance('test','house',mesh,scene);copy.setPosition(11,12,13);copy.setRotation(90);
         const ok=copy.mesh.position.x===11&&copy.mesh.metadata.assetInstanceId==='test'&&count>0;
         copy.mesh.dispose();mesh.dispose(false,true);return {ok,count};
@@ -69,6 +72,7 @@ try {
       await page.waitForFunction(()=>BABYLON.Engine.Instances.some(e=>e.scenes.some(s=>s.activeCamera)));
       await page.locator('#file-input').setInputFiles('schems/house001.bloxdschem');
       await page.waitForFunction(()=>document.getElementById('info-panel').innerHTML.includes('house001'));
+      await page.waitForFunction(()=>BABYLON.Engine.Instances.some(e=>e.scenes.some(s=>s.meshes.some(m=>m.name==='chunkblocks'&&m.getVerticesData('uv6')?.some((v,i)=>i%2===0&&v>0)))));
       await page.locator('#btn-deselect-all').click();
       await page.locator('#btn-select-all').click();
       assert.equal(await page.locator('#btn-download').isDisabled(),false);
@@ -115,5 +119,6 @@ try {
   report.push({globalPreviewRegressions:await globalPreviewRegressions(env)});
   report.push({chunkPackingRegressions:await chunkPackingBrowserTests(env)});
   report.push({terrainOres:await terrainOreBrowserTests(env)});
+  report.push({textures:await textureBrowserTests(env)});
   await fs.writeFile('benchmarks/results/integration.json',JSON.stringify({date:new Date().toISOString(),browser:env.browser.version(),basePath:'/Bloxd_Map_Editor/',report},null,2)+'\n');
 } finally {await env.close();}

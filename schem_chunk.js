@@ -266,7 +266,7 @@ function initPreview() {
 function startBuild() {
     chunkMeta.forEach(m => { m.faceStart = 0; m.faceEnd = 0; });
     if (!current || !chunkMeta.length) { buildJob = null; meshJob = null; return; }
-    buildJob = { cursor: 0, pos: [], nor: [], col: [], idx: [], facesChunk: [], faceBase: [], faces: 0, limited: false };
+    buildJob = { cursor: 0, pos: [], nor: [], col: [], ids: [], idx: [], facesChunk: [], faceBase: [], faces: 0, limited: false };
     meshJob = null;
 }
 
@@ -303,6 +303,7 @@ function buildChunk(j, meta, arr, metaIndex) {
                         const corner = f.c[c];
                         j.pos.push(x + corner[0], y + corner[1], z + corner[2]);
                         j.nor.push(f.n[0], f.n[1], f.n[2]);
+                        j.ids.push(id);
                     }
                     const col = colorFor(id);
                     for (let v = 0; v < 4; v++) j.col.push(col[0], col[1], col[2], 1);
@@ -327,10 +328,12 @@ function finalizeMesh(j) {
     vd.colors = new Float32Array(j.col);
     vd.indices = new Uint32Array(j.idx);
     vd.applyToMesh(mesh);
+    if(window.BloxdTextures)BloxdTextures.apply(mesh,vd,j.ids);
     const mat = new BABYLON.StandardMaterial('chunkmat' + Date.now(), scene);
     mat.specularColor = new BABYLON.Color3(0.05, 0.05, 0.05);
     mat.backFaceCulling = true;
     mat.useVertexColors = true;
+    if(window.BloxdTextures)BloxdTextures.install(mat);
     mesh.material = mat;
     mesh.isPickable = false;
     previewMesh = mesh;

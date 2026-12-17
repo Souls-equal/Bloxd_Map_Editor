@@ -856,6 +856,7 @@ window.createMeshFromSchem = function(scene, schem) {
 
     const mesh = new BABYLON.Mesh("schemMesh", scene);
     vertexData.applyToMesh(mesh);
+    if(window.BloxdTextures)BloxdTextures.apply(mesh,vertexData,geometry.blockIds);
     // This renderer creates static, single-mesh voxel templates only.
     mesh._bloxdStaticVoxelTemplate = true;
 
@@ -863,6 +864,7 @@ window.createMeshFromSchem = function(scene, schem) {
     material.specularColor = new BABYLON.Color3(0.05, 0.05, 0.05);
     material.useVertexColors = true;
     material.backFaceCulling = true;
+    if(window.BloxdTextures)BloxdTextures.install(material);
     mesh.material = material;
 
     return mesh;
@@ -2024,6 +2026,7 @@ window.DragDropManager = class DragDropManager {
 
         if (sourceMesh.material && typeof sourceMesh.material.clone === 'function') {
             const ghostMat = sourceMesh.material.clone("ghost_material");
+            if(window.BloxdTextures)BloxdTextures.install(ghostMat);
             ghostMat.alpha = 0.45;
             ghostMat.needDepthPrePass = true;
             ghostMat.transparencyMode = BABYLON.Material.MATERIAL_ALPHABLEND;

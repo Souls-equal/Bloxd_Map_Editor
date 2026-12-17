@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T07:04:09.922Z",
+  "date": "2026-12-17T14:43:49.993Z",
   "browser": "131.0.6778.0",
   "basePath": "/Bloxd_Map_Editor/",
   "report": [
@@ -99,6 +99,14 @@
         "surfaceAndWaterPreserved": true,
         "deterministic": true,
         "multiZoneSelections": true
+      }
+    },
+    {
+      "textures": {
+        "gpuPixels": true,
+        "fallback": true,
+        "sharedClones": true,
+        "terrain": true
       }
     }
   ]
