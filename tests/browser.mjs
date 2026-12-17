@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import BlockColors from '../block_colors.js';
 import {environment} from '../tools/browser-env.mjs';
 import {optimizationBrowserTests} from './optimization-browser.mjs';
 import {visibleTextureBrowserTests} from './visible-textures-browser.mjs';
@@ -7,6 +8,8 @@ import {textureBrowserTests} from './block-textures-browser.mjs';
 import {terrainOreBrowserTests} from './terrain-ores-browser.mjs';
 import {chunkPackingBrowserTests} from './chunk-packing-browser.mjs';
 import {globalPreviewRegressions} from './global-browser.mjs';
+const catalog=JSON.parse(await fs.readFile('nameToId.json','utf8'));
+const sampledPalette=Object.values(catalog).map(id=>[id,BlockColors.hex(id)]);
 const env=await environment();const report=[];
 try {
   for(const entry of ['index.html','schem_placer.html','asset_placer.html','terrain_editor.html','schem_chunk.html','schem_converter.html','schem_splitter.html']) {
@@ -19,6 +22,7 @@ try {
     page.on('response',r=>{if(r.status()>=400)failed.push(`${r.status()} ${r.url()}`);});
     await page.route('**/*',route=>{const url=route.request().url();if(!url.startsWith(env.base)&&!url.startsWith('blob:')&&!url.startsWith('data:')){external.push(url);return route.abort();}return route.continue();});
     await page.goto(env.base+entry);await page.waitForLoadState('load');
+    if(entry!=='index.html')assert.equal(await page.evaluate(palette=>palette.every(([id,hex])=>window.BloxdBlockColors?.hex(id)===hex),sampledPalette),true,entry+': complete measured palette loaded in the real tool');
     if(entry==='schem_placer.html') {
       await page.waitForFunction(()=>window.SchemPlacerBabylon?.state);
       assert.ok(page.workers().some(w=>w.url().endsWith('/generated/voxel-worker.js')),'application uses a real worker');
