@@ -2480,6 +2480,12 @@
       "bottom": "planks_cherry",
       "name": "Cherry Slab|meta|rot4|side",
       "aliasOf": 1260
+    },
+    "3071": {
+      "name": "Overgrown Grass Block",
+      "side": "grass_top",
+      "top": "grass_top",
+      "bottom": "grass_top"
     }
   },
   "textures": [

@@ -77,7 +77,7 @@ export async function textureBrowserTests(env){
   const g=generatorInstance,r=map3dInstance;
   Object.assign(g.config,{worldSizeX:32,worldSizeZ:32,gridResolution:16,meshType:'voxel'});g.generateGrid();
   for(const row of g.grid)for(const c of row){c.biome='plain';c.height=20;}
-  for(const biome of Object.values(g.biomes))biome.blocks=['Sand'];r.container.style.display='block';
+  for(const biome of Object.values(g.biomes))biome.blocks=['Overgrown Grass Block'];r.container.style.display='block';
   // The view may live inside a hidden tab; bypass visibility gate only in test.
   const container=r.container;r.container=null;r.updateTerrain();r.container=container;r._flushChunkBuilds();
   const coarse=[...r._terrainChunks.values()].map(e=>e.mesh).filter(Boolean);
@@ -90,7 +90,7 @@ export async function textureBrowserTests(env){
   }
   for(let i=0;i<100&&!BloxdTextures.status(r.scene)?.ready;i++)await new Promise(res=>setTimeout(res,10));
   r.scene.render();await new Promise(res=>setTimeout(res,80));r.scene.render();
-  const expected=BloxdTextureMap.blocks[5][1];
+  const expected=BloxdTextureMap.blocks[3071][1];
   const ok=details.every(mesh=>{const tiles=Array.from(mesh.getVerticesData('uv6')).filter((v,i)=>i%2===0);return tiles.some(v=>v===expected)&&tiles.every(v=>v===0||v===expected)&&mesh.material.pluginManager.getPlugin('BloxdAtlas')&&mesh.isReady(true);});
   for(const mesh of details)mesh.dispose();
   return {coarse:coarseIds.length>0&&coarseIds.every(v=>v===expected),details:ok};
