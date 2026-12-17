@@ -61,12 +61,13 @@ export async function textureBrowserTests(env){
  // Missing image must remain a usable, colored preview with no shader failure.
  const fallback=await env.browser.newPage({serviceWorkers:'block'});
  fallback.on('pageerror',e=>errors.push(e.message));
- await fallback.route('**/assets/bloxd-textures/atlas.png',r=>r.abort());
+ await fallback.route('**/assets/bloxd-textures/atlas.png*',r=>r.abort());
  await fallback.goto(env.base+'schem_placer.html');
  await fallback.locator('#file-input').setInputFiles('schems/house001.bloxdschem');
  await fallback.waitForFunction(()=>BloxdTextures.status(SchemPlacerBabylon.getScene())?.failed&&SchemPlacerBabylon.getScene().meshes.some(m=>m.isVerticesDataPresent('uv5')));
  await fallback.waitForFunction(()=>{const s=SchemPlacerBabylon.getScene();s.render();return s.meshes.some(m=>m.isVerticesDataPresent('uv5')&&m.isReady(true));});
  assert.ok(await fallback.evaluate(()=>SchemPlacerBabylon.getScene().meshes.filter(m=>m.isVerticesDataPresent('uv5')).every(m=>!m.subMeshes?.[0]?.effect?.defines.includes('#define BLOXD_ATLAS\n'))));
+ assert.equal(await fallback.locator('#bloxd-textures-toggle').getAttribute('data-state'),'failed');
  await fallback.close();
  // Actual terrain coarse voxel + both 1:1 detail modes, using biome block IDs.
  const terrain=await env.browser.newPage({serviceWorkers:'block'});

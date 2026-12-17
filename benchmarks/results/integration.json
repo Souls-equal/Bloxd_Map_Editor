@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17T14:43:49.993Z",
+  "date": "2026-12-17T22:06:45.998Z",
   "browser": "131.0.6778.0",
   "basePath": "/Bloxd_Map_Editor/",
   "report": [
@@ -107,6 +107,14 @@
         "fallback": true,
         "sharedClones": true,
         "terrain": true
+      }
+    },
+    {
+      "visibleTextures": {
+        "placedHouse": 16313,
+        "denseTerrain": 16371,
+        "streamedTerrain": 16372,
+        "terrainView": 16384
       }
     }
   ]

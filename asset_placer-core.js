@@ -2519,8 +2519,11 @@ window.TerrainManager = class TerrainManager {
         const indices = total * 4 > 65535 ? new Uint32Array(total * 6) : new Uint16Array(total * 6);
         const normals = new Float32Array(total * 12);
         const colors = new Float32Array(total * 16);
+        const textureIds = new Int32Array(total * 4);
+        let textureId = 0;
         const s = { pi: 0, ii: 0, ni: 0, ci: 0, vi: 0 };
         const setV = (x, y, z, nx, ny, nz, col) => {
+            textureIds[s.pi / 3] = textureId;
             positions[s.pi++] = x; positions[s.pi++] = y; positions[s.pi++] = z;
             normals[s.ni++] = nx; normals[s.ni++] = ny; normals[s.ni++] = nz;
             colors[s.ci++] = col.r; colors[s.ci++] = col.g; colors[s.ci++] = col.b; colors[s.ci++] = 1;
@@ -2538,6 +2541,7 @@ window.TerrainManager = class TerrainManager {
         for (const [key, c] of cols) {
             const p = key.split(','); const x = +p[0], z = +p[1];
             const lx = x + 0.5, lz = z + 0.5, topY = c.y + 1;
+            textureId = c.id;
             const col = this._getBlockColor01(c.id);
             // Dessus (winding identique à l'ancien code : aucune régression sur les plateaux)
             quad([lx - 0.5, topY, lz - 0.5], [lx + 0.5, topY, lz - 0.5],
@@ -2562,10 +2566,12 @@ window.TerrainManager = class TerrainManager {
         vd.colors = colors.subarray(0, s.ci);
         const mesh = new BABYLON.Mesh(fileName || 'terrain', this.scene);
         vd.applyToMesh(mesh);
+        if(window.BloxdTextures)BloxdTextures.apply(mesh,vd,textureIds.subarray(0,s.vi));
         const mat = new BABYLON.StandardMaterial('terrainMat', this.scene);
         mat.specularColor = new BABYLON.Color3(0.05, 0.05, 0.05);
         mat.useVertexColors = true;
         mat.backFaceCulling = false;   // surface visible depuis le dessus
+        if(window.BloxdTextures)BloxdTextures.install(mat);
         mesh.material = mat;
         mesh.isPickable = true;
         mesh.metadata = { isTerrain: true };
@@ -2671,8 +2677,11 @@ window.TerrainManager = class TerrainManager {
         const indices = total * 6 > 65535 ? new Uint32Array(total * 6) : new Uint16Array(total * 6);
         const normals = new Float32Array(total * 12);
         const colors = new Float32Array(total * 16);
+        const textureIds = new Int32Array(total * 4);
+        let textureId = 0;
         const s = { pi: 0, ii: 0, ni: 0, ci: 0, vi: 0 };
         const setV = (x, y, z, nx, ny, nz, col) => {
+            textureIds[s.pi / 3] = textureId;
             positions[s.pi++] = x; positions[s.pi++] = y; positions[s.pi++] = z;
             normals[s.ni++] = nx; normals[s.ni++] = ny; normals[s.ni++] = nz;
             colors[s.ci++] = col.r; colors[s.ci++] = col.g; colors[s.ci++] = col.b; colors[s.ci++] = 1;
@@ -2689,6 +2698,7 @@ window.TerrainManager = class TerrainManager {
         for (const [key, c] of cols) {
             const p = key.split(','); const x = +p[0], z = +p[1];
             const lx = x - minX, lz = z - minZ, topY = (c.y - minY) + 1;
+            textureId = c.id;
             const col = this._getBlockColor01(c.id);
             // Dessus
             quad([lx - 0.5, topY, lz - 0.5], [lx + 0.5, topY, lz - 0.5],
@@ -2713,10 +2723,12 @@ window.TerrainManager = class TerrainManager {
         vd.colors = colors.subarray(0, s.ci);
         const mesh = new BABYLON.Mesh(fileName || 'terrain', this.scene);
         vd.applyToMesh(mesh);
+        if(window.BloxdTextures)BloxdTextures.apply(mesh,vd,textureIds.subarray(0,s.vi));
         const mat = new BABYLON.StandardMaterial('terrainSurfaceMat', this.scene);
         mat.specularColor = new BABYLON.Color3(0.05, 0.05, 0.05);
         mat.useVertexColors = true;
         mat.backFaceCulling = false;   // visible des deux côtés
+        if(window.BloxdTextures)BloxdTextures.install(mat);
         mesh.material = mat;
         mesh.isPickable = true;
         mesh.metadata = { isTerrain: true };

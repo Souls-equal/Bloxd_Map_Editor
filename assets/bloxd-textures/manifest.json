@@ -851,9 +851,1648 @@
       "side": "hardened_clay",
       "top": "hardened_clay",
       "bottom": "hardened_clay"
+    },
+    "946": {
+      "name": "Compressed Messy Stone",
+      "side": "compressed_messy_stone",
+      "top": "compressed_messy_stone",
+      "bottom": "compressed_messy_stone"
+    },
+    "947": {
+      "name": "Extra Compressed Messy Stone",
+      "side": "extra_compressed_messy_stone",
+      "top": "extra_compressed_messy_stone",
+      "bottom": "extra_compressed_messy_stone"
+    },
+    "948": {
+      "name": "Super Compressed Messy Stone",
+      "side": "super_compressed_messy_stone",
+      "top": "super_compressed_messy_stone",
+      "bottom": "super_compressed_messy_stone"
+    },
+    "949": {
+      "name": "Hyper Compressed Messy Stone",
+      "side": "hyper_compressed_messy_stone",
+      "top": "hyper_compressed_messy_stone",
+      "bottom": "hyper_compressed_messy_stone"
+    },
+    "950": {
+      "name": "Ultra Compressed Messy Stone",
+      "side": "ultra_compressed_messy_stone",
+      "top": "ultra_compressed_messy_stone",
+      "bottom": "ultra_compressed_messy_stone"
+    },
+    "951": {
+      "name": "Mega Compressed Messy Stone",
+      "side": "mega_compressed_messy_stone",
+      "top": "mega_compressed_messy_stone",
+      "bottom": "mega_compressed_messy_stone"
+    },
+    "661": {
+      "name": "Maple Slab",
+      "side": "slab_maple_side",
+      "top": "planks_maple",
+      "bottom": "planks_maple"
+    },
+    "189": {
+      "name": "Maple Trapdoor",
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor"
+    },
+    "667": {
+      "name": "Pine Slab",
+      "side": "slab_pine_side",
+      "top": "planks_pine",
+      "bottom": "planks_pine"
+    },
+    "602": {
+      "name": "Pine Trapdoor",
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor"
+    },
+    "673": {
+      "name": "Plum Slab",
+      "side": "slab_plum_side",
+      "top": "planks_plum",
+      "bottom": "planks_plum"
+    },
+    "610": {
+      "name": "Plum Trapdoor",
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor"
+    },
+    "679": {
+      "name": "Cedar Slab",
+      "side": "slab_cedar_side",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar"
+    },
+    "618": {
+      "name": "Cedar Trapdoor",
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor"
+    },
+    "685": {
+      "name": "Aspen Slab",
+      "side": "slab_aspen_side",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen"
+    },
+    "626": {
+      "name": "Aspen Trapdoor",
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor"
+    },
+    "691": {
+      "name": "Elm Slab",
+      "side": "slab_elm_side",
+      "top": "planks_elm",
+      "bottom": "planks_elm"
+    },
+    "634": {
+      "name": "Elm Trapdoor",
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor"
+    },
+    "697": {
+      "name": "Palm Slab",
+      "side": "slab_palm_side",
+      "top": "planks_palm",
+      "bottom": "planks_palm"
+    },
+    "642": {
+      "name": "Palm Trapdoor",
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor"
+    },
+    "939": {
+      "name": "Pear Slab",
+      "side": "slab_pear_side",
+      "top": "planks_pear",
+      "bottom": "planks_pear"
+    },
+    "928": {
+      "name": "Pear Trapdoor",
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor"
+    },
+    "1260": {
+      "name": "Cherry Slab",
+      "side": "slab_cherry_side",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry"
+    },
+    "1249": {
+      "name": "Cherry Trapdoor",
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor"
+    },
+    "721": {
+      "name": "Stone Slab",
+      "side": "slab_stone_side",
+      "top": "stone",
+      "bottom": "stone"
+    },
+    "727": {
+      "name": "Smooth Stone Slab",
+      "side": "slab_smooth_stone_side",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone"
+    },
+    "715": {
+      "name": "Messy Stone Slab",
+      "side": "slab_cobblestone_side",
+      "top": "messy_stone",
+      "bottom": "messy_stone"
+    },
+    "739": {
+      "name": "Stone Bricks Slab",
+      "side": "slab_stonebrick_side",
+      "top": "stonebrick",
+      "bottom": "stonebrick"
+    },
+    "751": {
+      "name": "Mossy Stone Bricks Slab",
+      "side": "slab_stonebrick_mossy_side",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy"
+    },
+    "757": {
+      "name": "Andesite Slab",
+      "side": "slab_stone_andesite_side",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite"
+    },
+    "763": {
+      "name": "Smooth Andesite Slab",
+      "side": "slab_stone_andesite_smooth_side",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth"
+    },
+    "781": {
+      "name": "Diorite Slab",
+      "side": "slab_stone_diorite_side",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite"
+    },
+    "787": {
+      "name": "Smooth Diorite Slab",
+      "side": "slab_stone_diorite_smooth_side",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth"
+    },
+    "805": {
+      "name": "Granite Slab",
+      "side": "slab_stone_granite_side",
+      "top": "stone_granite",
+      "bottom": "stone_granite"
+    },
+    "811": {
+      "name": "Smooth Granite Slab",
+      "side": "slab_stone_granite_smooth_side",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth"
+    },
+    "889": {
+      "name": "Bricks Slab",
+      "side": "slab_brick_side",
+      "top": "brick",
+      "bottom": "brick"
+    },
+    "703": {
+      "name": "Dirt Slab",
+      "side": "slab_dirt_side",
+      "top": "dirt",
+      "bottom": "dirt"
+    },
+    "190": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot1|open",
+      "aliasOf": 189
+    },
+    "191": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot2|closed",
+      "aliasOf": 189
+    },
+    "192": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot2|open",
+      "aliasOf": 189
+    },
+    "193": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot3|closed",
+      "aliasOf": 189
+    },
+    "194": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot3|open",
+      "aliasOf": 189
+    },
+    "195": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot4|closed",
+      "aliasOf": 189
+    },
+    "196": {
+      "side": "maple_trapdoor",
+      "top": "maple_trapdoor",
+      "bottom": "maple_trapdoor",
+      "name": "Maple Trapdoor|meta|rot4|open",
+      "aliasOf": 189
+    },
+    "203": {
+      "side": "log_maple",
+      "top": "log_maple",
+      "bottom": "log_maple",
+      "name": "Maple Log|TreeBase|Maple",
+      "aliasOf": 9
+    },
+    "208": {
+      "side": "leaves_pine",
+      "top": "leaves_pine",
+      "bottom": "leaves_pine",
+      "name": "Pine Leaves|TreeCanopy",
+      "aliasOf": 100
+    },
+    "209": {
+      "side": "leaves_aspen",
+      "top": "leaves_aspen",
+      "bottom": "leaves_aspen",
+      "name": "Aspen Leaves|TreeCanopy",
+      "aliasOf": 101
+    },
+    "210": {
+      "side": "leaves_maple",
+      "top": "leaves_maple",
+      "bottom": "leaves_maple",
+      "name": "Maple Leaves|TreeCanopy",
+      "aliasOf": 102
+    },
+    "211": {
+      "side": "leaves_elm",
+      "top": "leaves_elm",
+      "bottom": "leaves_elm",
+      "name": "Elm Leaves|TreeCanopy",
+      "aliasOf": 103
+    },
+    "223": {
+      "side": "dirt",
+      "top": "dirt",
+      "bottom": "dirt",
+      "name": "Dirt|GrassRoots",
+      "aliasOf": 2
+    },
+    "494": {
+      "side": "leaves_plum",
+      "top": "leaves_plum",
+      "bottom": "leaves_plum",
+      "name": "Plum Leaves|TreeCanopy",
+      "aliasOf": 491
+    },
+    "495": {
+      "side": "leaves_cedar",
+      "top": "leaves_cedar",
+      "bottom": "leaves_cedar",
+      "name": "Cedar Leaves|TreeCanopy",
+      "aliasOf": 492
+    },
+    "496": {
+      "side": "leaves_palm",
+      "top": "leaves_palm",
+      "bottom": "leaves_palm",
+      "name": "Palm Leaves|TreeCanopy",
+      "aliasOf": 493
+    },
+    "497": {
+      "side": "log_pine",
+      "top": "log_pine",
+      "bottom": "log_pine",
+      "name": "Pine Log|TreeBase|Pine",
+      "aliasOf": 10
+    },
+    "498": {
+      "side": "log_plum",
+      "top": "log_plum",
+      "bottom": "log_plum",
+      "name": "Plum Log|TreeBase|Plum",
+      "aliasOf": 11
+    },
+    "499": {
+      "side": "log_cedar",
+      "top": "log_cedar",
+      "bottom": "log_cedar",
+      "name": "Cedar Log|TreeBase|Cedar",
+      "aliasOf": 12
+    },
+    "500": {
+      "side": "log_aspen",
+      "top": "log_aspen",
+      "bottom": "log_aspen",
+      "name": "Aspen Log|TreeBase|Aspen",
+      "aliasOf": 13
+    },
+    "501": {
+      "side": "log_elm",
+      "top": "log_elm",
+      "bottom": "log_elm",
+      "name": "Elm Log|TreeBase|Elm",
+      "aliasOf": 14
+    },
+    "503": {
+      "side": "log_palm",
+      "top": "log_palm",
+      "bottom": "log_palm",
+      "name": "Palm Log|TreeBase|Palm",
+      "aliasOf": 502
+    },
+    "603": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot1|open",
+      "aliasOf": 602
+    },
+    "604": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot2|closed",
+      "aliasOf": 602
+    },
+    "605": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot2|open",
+      "aliasOf": 602
+    },
+    "606": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot3|closed",
+      "aliasOf": 602
+    },
+    "607": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot3|open",
+      "aliasOf": 602
+    },
+    "608": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot4|closed",
+      "aliasOf": 602
+    },
+    "609": {
+      "side": "pine_trapdoor",
+      "top": "pine_trapdoor",
+      "bottom": "pine_trapdoor",
+      "name": "Pine Trapdoor|meta|rot4|open",
+      "aliasOf": 602
+    },
+    "611": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot1|open",
+      "aliasOf": 610
+    },
+    "612": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot2|closed",
+      "aliasOf": 610
+    },
+    "613": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot2|open",
+      "aliasOf": 610
+    },
+    "614": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot3|closed",
+      "aliasOf": 610
+    },
+    "615": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot3|open",
+      "aliasOf": 610
+    },
+    "616": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot4|closed",
+      "aliasOf": 610
+    },
+    "617": {
+      "side": "plum_trapdoor",
+      "top": "plum_trapdoor",
+      "bottom": "plum_trapdoor",
+      "name": "Plum Trapdoor|meta|rot4|open",
+      "aliasOf": 610
+    },
+    "619": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot1|open",
+      "aliasOf": 618
+    },
+    "620": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot2|closed",
+      "aliasOf": 618
+    },
+    "621": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot2|open",
+      "aliasOf": 618
+    },
+    "622": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot3|closed",
+      "aliasOf": 618
+    },
+    "623": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot3|open",
+      "aliasOf": 618
+    },
+    "624": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot4|closed",
+      "aliasOf": 618
+    },
+    "625": {
+      "side": "cedar_trapdoor",
+      "top": "cedar_trapdoor",
+      "bottom": "cedar_trapdoor",
+      "name": "Cedar Trapdoor|meta|rot4|open",
+      "aliasOf": 618
+    },
+    "627": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot1|open",
+      "aliasOf": 626
+    },
+    "628": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot2|closed",
+      "aliasOf": 626
+    },
+    "629": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot2|open",
+      "aliasOf": 626
+    },
+    "630": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot3|closed",
+      "aliasOf": 626
+    },
+    "631": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot3|open",
+      "aliasOf": 626
+    },
+    "632": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot4|closed",
+      "aliasOf": 626
+    },
+    "633": {
+      "side": "aspen_trapdoor",
+      "top": "aspen_trapdoor",
+      "bottom": "aspen_trapdoor",
+      "name": "Aspen Trapdoor|meta|rot4|open",
+      "aliasOf": 626
+    },
+    "635": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot1|open",
+      "aliasOf": 634
+    },
+    "636": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot2|closed",
+      "aliasOf": 634
+    },
+    "637": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot2|open",
+      "aliasOf": 634
+    },
+    "638": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot3|closed",
+      "aliasOf": 634
+    },
+    "639": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot3|open",
+      "aliasOf": 634
+    },
+    "640": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot4|closed",
+      "aliasOf": 634
+    },
+    "641": {
+      "side": "elm_trapdoor",
+      "top": "elm_trapdoor",
+      "bottom": "elm_trapdoor",
+      "name": "Elm Trapdoor|meta|rot4|open",
+      "aliasOf": 634
+    },
+    "643": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot1|open",
+      "aliasOf": 642
+    },
+    "644": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot2|closed",
+      "aliasOf": 642
+    },
+    "645": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot2|open",
+      "aliasOf": 642
+    },
+    "646": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot3|closed",
+      "aliasOf": 642
+    },
+    "647": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot3|open",
+      "aliasOf": 642
+    },
+    "648": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot4|closed",
+      "aliasOf": 642
+    },
+    "649": {
+      "side": "palm_trapdoor",
+      "top": "palm_trapdoor",
+      "bottom": "palm_trapdoor",
+      "name": "Palm Trapdoor|meta|rot4|open",
+      "aliasOf": 642
+    },
+    "662": {
+      "side": "slab_maple_side",
+      "top": "planks_maple",
+      "bottom": "planks_maple",
+      "name": "Maple Slab|meta|rot1|top",
+      "aliasOf": 661
+    },
+    "663": {
+      "side": "slab_maple_side",
+      "top": "planks_maple",
+      "bottom": "planks_maple",
+      "name": "Maple Slab|meta|rot1|side",
+      "aliasOf": 661
+    },
+    "664": {
+      "side": "slab_maple_side",
+      "top": "planks_maple",
+      "bottom": "planks_maple",
+      "name": "Maple Slab|meta|rot2|side",
+      "aliasOf": 661
+    },
+    "665": {
+      "side": "slab_maple_side",
+      "top": "planks_maple",
+      "bottom": "planks_maple",
+      "name": "Maple Slab|meta|rot3|side",
+      "aliasOf": 661
+    },
+    "666": {
+      "side": "slab_maple_side",
+      "top": "planks_maple",
+      "bottom": "planks_maple",
+      "name": "Maple Slab|meta|rot4|side",
+      "aliasOf": 661
+    },
+    "668": {
+      "side": "slab_pine_side",
+      "top": "planks_pine",
+      "bottom": "planks_pine",
+      "name": "Pine Slab|meta|rot1|top",
+      "aliasOf": 667
+    },
+    "669": {
+      "side": "slab_pine_side",
+      "top": "planks_pine",
+      "bottom": "planks_pine",
+      "name": "Pine Slab|meta|rot1|side",
+      "aliasOf": 667
+    },
+    "670": {
+      "side": "slab_pine_side",
+      "top": "planks_pine",
+      "bottom": "planks_pine",
+      "name": "Pine Slab|meta|rot2|side",
+      "aliasOf": 667
+    },
+    "671": {
+      "side": "slab_pine_side",
+      "top": "planks_pine",
+      "bottom": "planks_pine",
+      "name": "Pine Slab|meta|rot3|side",
+      "aliasOf": 667
+    },
+    "672": {
+      "side": "slab_pine_side",
+      "top": "planks_pine",
+      "bottom": "planks_pine",
+      "name": "Pine Slab|meta|rot4|side",
+      "aliasOf": 667
+    },
+    "674": {
+      "side": "slab_plum_side",
+      "top": "planks_plum",
+      "bottom": "planks_plum",
+      "name": "Plum Slab|meta|rot1|top",
+      "aliasOf": 673
+    },
+    "675": {
+      "side": "slab_plum_side",
+      "top": "planks_plum",
+      "bottom": "planks_plum",
+      "name": "Plum Slab|meta|rot1|side",
+      "aliasOf": 673
+    },
+    "676": {
+      "side": "slab_plum_side",
+      "top": "planks_plum",
+      "bottom": "planks_plum",
+      "name": "Plum Slab|meta|rot2|side",
+      "aliasOf": 673
+    },
+    "677": {
+      "side": "slab_plum_side",
+      "top": "planks_plum",
+      "bottom": "planks_plum",
+      "name": "Plum Slab|meta|rot3|side",
+      "aliasOf": 673
+    },
+    "678": {
+      "side": "slab_plum_side",
+      "top": "planks_plum",
+      "bottom": "planks_plum",
+      "name": "Plum Slab|meta|rot4|side",
+      "aliasOf": 673
+    },
+    "680": {
+      "side": "slab_cedar_side",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar",
+      "name": "Cedar Slab|meta|rot1|top",
+      "aliasOf": 679
+    },
+    "681": {
+      "side": "slab_cedar_side",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar",
+      "name": "Cedar Slab|meta|rot1|side",
+      "aliasOf": 679
+    },
+    "682": {
+      "side": "slab_cedar_side",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar",
+      "name": "Cedar Slab|meta|rot2|side",
+      "aliasOf": 679
+    },
+    "683": {
+      "side": "slab_cedar_side",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar",
+      "name": "Cedar Slab|meta|rot3|side",
+      "aliasOf": 679
+    },
+    "684": {
+      "side": "slab_cedar_side",
+      "top": "planks_cedar",
+      "bottom": "planks_cedar",
+      "name": "Cedar Slab|meta|rot4|side",
+      "aliasOf": 679
+    },
+    "686": {
+      "side": "slab_aspen_side",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen",
+      "name": "Aspen Slab|meta|rot1|top",
+      "aliasOf": 685
+    },
+    "687": {
+      "side": "slab_aspen_side",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen",
+      "name": "Aspen Slab|meta|rot1|side",
+      "aliasOf": 685
+    },
+    "688": {
+      "side": "slab_aspen_side",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen",
+      "name": "Aspen Slab|meta|rot2|side",
+      "aliasOf": 685
+    },
+    "689": {
+      "side": "slab_aspen_side",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen",
+      "name": "Aspen Slab|meta|rot3|side",
+      "aliasOf": 685
+    },
+    "690": {
+      "side": "slab_aspen_side",
+      "top": "planks_aspen",
+      "bottom": "planks_aspen",
+      "name": "Aspen Slab|meta|rot4|side",
+      "aliasOf": 685
+    },
+    "692": {
+      "side": "slab_elm_side",
+      "top": "planks_elm",
+      "bottom": "planks_elm",
+      "name": "Elm Slab|meta|rot1|top",
+      "aliasOf": 691
+    },
+    "693": {
+      "side": "slab_elm_side",
+      "top": "planks_elm",
+      "bottom": "planks_elm",
+      "name": "Elm Slab|meta|rot1|side",
+      "aliasOf": 691
+    },
+    "694": {
+      "side": "slab_elm_side",
+      "top": "planks_elm",
+      "bottom": "planks_elm",
+      "name": "Elm Slab|meta|rot2|side",
+      "aliasOf": 691
+    },
+    "695": {
+      "side": "slab_elm_side",
+      "top": "planks_elm",
+      "bottom": "planks_elm",
+      "name": "Elm Slab|meta|rot3|side",
+      "aliasOf": 691
+    },
+    "696": {
+      "side": "slab_elm_side",
+      "top": "planks_elm",
+      "bottom": "planks_elm",
+      "name": "Elm Slab|meta|rot4|side",
+      "aliasOf": 691
+    },
+    "698": {
+      "side": "slab_palm_side",
+      "top": "planks_palm",
+      "bottom": "planks_palm",
+      "name": "Palm Slab|meta|rot1|top",
+      "aliasOf": 697
+    },
+    "699": {
+      "side": "slab_palm_side",
+      "top": "planks_palm",
+      "bottom": "planks_palm",
+      "name": "Palm Slab|meta|rot1|side",
+      "aliasOf": 697
+    },
+    "700": {
+      "side": "slab_palm_side",
+      "top": "planks_palm",
+      "bottom": "planks_palm",
+      "name": "Palm Slab|meta|rot2|side",
+      "aliasOf": 697
+    },
+    "701": {
+      "side": "slab_palm_side",
+      "top": "planks_palm",
+      "bottom": "planks_palm",
+      "name": "Palm Slab|meta|rot3|side",
+      "aliasOf": 697
+    },
+    "702": {
+      "side": "slab_palm_side",
+      "top": "planks_palm",
+      "bottom": "planks_palm",
+      "name": "Palm Slab|meta|rot4|side",
+      "aliasOf": 697
+    },
+    "704": {
+      "side": "slab_dirt_side",
+      "top": "dirt",
+      "bottom": "dirt",
+      "name": "Dirt Slab|meta|rot1|top",
+      "aliasOf": 703
+    },
+    "705": {
+      "side": "slab_dirt_side",
+      "top": "dirt",
+      "bottom": "dirt",
+      "name": "Dirt Slab|meta|rot1|side",
+      "aliasOf": 703
+    },
+    "706": {
+      "side": "slab_dirt_side",
+      "top": "dirt",
+      "bottom": "dirt",
+      "name": "Dirt Slab|meta|rot2|side",
+      "aliasOf": 703
+    },
+    "707": {
+      "side": "slab_dirt_side",
+      "top": "dirt",
+      "bottom": "dirt",
+      "name": "Dirt Slab|meta|rot3|side",
+      "aliasOf": 703
+    },
+    "708": {
+      "side": "slab_dirt_side",
+      "top": "dirt",
+      "bottom": "dirt",
+      "name": "Dirt Slab|meta|rot4|side",
+      "aliasOf": 703
+    },
+    "716": {
+      "side": "slab_cobblestone_side",
+      "top": "messy_stone",
+      "bottom": "messy_stone",
+      "name": "Messy Stone Slab|meta|rot1|top",
+      "aliasOf": 715
+    },
+    "717": {
+      "side": "slab_cobblestone_side",
+      "top": "messy_stone",
+      "bottom": "messy_stone",
+      "name": "Messy Stone Slab|meta|rot1|side",
+      "aliasOf": 715
+    },
+    "718": {
+      "side": "slab_cobblestone_side",
+      "top": "messy_stone",
+      "bottom": "messy_stone",
+      "name": "Messy Stone Slab|meta|rot2|side",
+      "aliasOf": 715
+    },
+    "719": {
+      "side": "slab_cobblestone_side",
+      "top": "messy_stone",
+      "bottom": "messy_stone",
+      "name": "Messy Stone Slab|meta|rot3|side",
+      "aliasOf": 715
+    },
+    "720": {
+      "side": "slab_cobblestone_side",
+      "top": "messy_stone",
+      "bottom": "messy_stone",
+      "name": "Messy Stone Slab|meta|rot4|side",
+      "aliasOf": 715
+    },
+    "722": {
+      "side": "slab_stone_side",
+      "top": "stone",
+      "bottom": "stone",
+      "name": "Stone Slab|meta|rot1|top",
+      "aliasOf": 721
+    },
+    "723": {
+      "side": "slab_stone_side",
+      "top": "stone",
+      "bottom": "stone",
+      "name": "Stone Slab|meta|rot1|side",
+      "aliasOf": 721
+    },
+    "724": {
+      "side": "slab_stone_side",
+      "top": "stone",
+      "bottom": "stone",
+      "name": "Stone Slab|meta|rot2|side",
+      "aliasOf": 721
+    },
+    "725": {
+      "side": "slab_stone_side",
+      "top": "stone",
+      "bottom": "stone",
+      "name": "Stone Slab|meta|rot3|side",
+      "aliasOf": 721
+    },
+    "726": {
+      "side": "slab_stone_side",
+      "top": "stone",
+      "bottom": "stone",
+      "name": "Stone Slab|meta|rot4|side",
+      "aliasOf": 721
+    },
+    "728": {
+      "side": "slab_smooth_stone_side",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone",
+      "name": "Smooth Stone Slab|meta|rot1|top",
+      "aliasOf": 727
+    },
+    "729": {
+      "side": "slab_smooth_stone_side",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone",
+      "name": "Smooth Stone Slab|meta|rot1|side",
+      "aliasOf": 727
+    },
+    "730": {
+      "side": "slab_smooth_stone_side",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone",
+      "name": "Smooth Stone Slab|meta|rot2|side",
+      "aliasOf": 727
+    },
+    "731": {
+      "side": "slab_smooth_stone_side",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone",
+      "name": "Smooth Stone Slab|meta|rot3|side",
+      "aliasOf": 727
+    },
+    "732": {
+      "side": "slab_smooth_stone_side",
+      "top": "smooth_stone",
+      "bottom": "smooth_stone",
+      "name": "Smooth Stone Slab|meta|rot4|side",
+      "aliasOf": 727
+    },
+    "740": {
+      "side": "slab_stonebrick_side",
+      "top": "stonebrick",
+      "bottom": "stonebrick",
+      "name": "Stone Bricks Slab|meta|rot1|top",
+      "aliasOf": 739
+    },
+    "741": {
+      "side": "slab_stonebrick_side",
+      "top": "stonebrick",
+      "bottom": "stonebrick",
+      "name": "Stone Bricks Slab|meta|rot1|side",
+      "aliasOf": 739
+    },
+    "742": {
+      "side": "slab_stonebrick_side",
+      "top": "stonebrick",
+      "bottom": "stonebrick",
+      "name": "Stone Bricks Slab|meta|rot2|side",
+      "aliasOf": 739
+    },
+    "743": {
+      "side": "slab_stonebrick_side",
+      "top": "stonebrick",
+      "bottom": "stonebrick",
+      "name": "Stone Bricks Slab|meta|rot3|side",
+      "aliasOf": 739
+    },
+    "744": {
+      "side": "slab_stonebrick_side",
+      "top": "stonebrick",
+      "bottom": "stonebrick",
+      "name": "Stone Bricks Slab|meta|rot4|side",
+      "aliasOf": 739
+    },
+    "752": {
+      "side": "slab_stonebrick_mossy_side",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy",
+      "name": "Mossy Stone Bricks Slab|meta|rot1|top",
+      "aliasOf": 751
+    },
+    "753": {
+      "side": "slab_stonebrick_mossy_side",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy",
+      "name": "Mossy Stone Bricks Slab|meta|rot1|side",
+      "aliasOf": 751
+    },
+    "754": {
+      "side": "slab_stonebrick_mossy_side",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy",
+      "name": "Mossy Stone Bricks Slab|meta|rot2|side",
+      "aliasOf": 751
+    },
+    "755": {
+      "side": "slab_stonebrick_mossy_side",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy",
+      "name": "Mossy Stone Bricks Slab|meta|rot3|side",
+      "aliasOf": 751
+    },
+    "756": {
+      "side": "slab_stonebrick_mossy_side",
+      "top": "stonebrick_mossy",
+      "bottom": "stonebrick_mossy",
+      "name": "Mossy Stone Bricks Slab|meta|rot4|side",
+      "aliasOf": 751
+    },
+    "758": {
+      "side": "slab_stone_andesite_side",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite",
+      "name": "Andesite Slab|meta|rot1|top",
+      "aliasOf": 757
+    },
+    "759": {
+      "side": "slab_stone_andesite_side",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite",
+      "name": "Andesite Slab|meta|rot1|side",
+      "aliasOf": 757
+    },
+    "760": {
+      "side": "slab_stone_andesite_side",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite",
+      "name": "Andesite Slab|meta|rot2|side",
+      "aliasOf": 757
+    },
+    "761": {
+      "side": "slab_stone_andesite_side",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite",
+      "name": "Andesite Slab|meta|rot3|side",
+      "aliasOf": 757
+    },
+    "762": {
+      "side": "slab_stone_andesite_side",
+      "top": "stone_andesite",
+      "bottom": "stone_andesite",
+      "name": "Andesite Slab|meta|rot4|side",
+      "aliasOf": 757
+    },
+    "764": {
+      "side": "slab_stone_andesite_smooth_side",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth",
+      "name": "Smooth Andesite Slab|meta|rot1|top",
+      "aliasOf": 763
+    },
+    "765": {
+      "side": "slab_stone_andesite_smooth_side",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth",
+      "name": "Smooth Andesite Slab|meta|rot1|side",
+      "aliasOf": 763
+    },
+    "766": {
+      "side": "slab_stone_andesite_smooth_side",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth",
+      "name": "Smooth Andesite Slab|meta|rot2|side",
+      "aliasOf": 763
+    },
+    "767": {
+      "side": "slab_stone_andesite_smooth_side",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth",
+      "name": "Smooth Andesite Slab|meta|rot3|side",
+      "aliasOf": 763
+    },
+    "768": {
+      "side": "slab_stone_andesite_smooth_side",
+      "top": "stone_andesite_smooth",
+      "bottom": "stone_andesite_smooth",
+      "name": "Smooth Andesite Slab|meta|rot4|side",
+      "aliasOf": 763
+    },
+    "782": {
+      "side": "slab_stone_diorite_side",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite",
+      "name": "Diorite Slab|meta|rot1|top",
+      "aliasOf": 781
+    },
+    "783": {
+      "side": "slab_stone_diorite_side",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite",
+      "name": "Diorite Slab|meta|rot1|side",
+      "aliasOf": 781
+    },
+    "784": {
+      "side": "slab_stone_diorite_side",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite",
+      "name": "Diorite Slab|meta|rot2|side",
+      "aliasOf": 781
+    },
+    "785": {
+      "side": "slab_stone_diorite_side",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite",
+      "name": "Diorite Slab|meta|rot3|side",
+      "aliasOf": 781
+    },
+    "786": {
+      "side": "slab_stone_diorite_side",
+      "top": "stone_diorite",
+      "bottom": "stone_diorite",
+      "name": "Diorite Slab|meta|rot4|side",
+      "aliasOf": 781
+    },
+    "788": {
+      "side": "slab_stone_diorite_smooth_side",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth",
+      "name": "Smooth Diorite Slab|meta|rot1|top",
+      "aliasOf": 787
+    },
+    "789": {
+      "side": "slab_stone_diorite_smooth_side",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth",
+      "name": "Smooth Diorite Slab|meta|rot1|side",
+      "aliasOf": 787
+    },
+    "790": {
+      "side": "slab_stone_diorite_smooth_side",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth",
+      "name": "Smooth Diorite Slab|meta|rot2|side",
+      "aliasOf": 787
+    },
+    "791": {
+      "side": "slab_stone_diorite_smooth_side",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth",
+      "name": "Smooth Diorite Slab|meta|rot3|side",
+      "aliasOf": 787
+    },
+    "792": {
+      "side": "slab_stone_diorite_smooth_side",
+      "top": "stone_diorite_smooth",
+      "bottom": "stone_diorite_smooth",
+      "name": "Smooth Diorite Slab|meta|rot4|side",
+      "aliasOf": 787
+    },
+    "806": {
+      "side": "slab_stone_granite_side",
+      "top": "stone_granite",
+      "bottom": "stone_granite",
+      "name": "Granite Slab|meta|rot1|top",
+      "aliasOf": 805
+    },
+    "807": {
+      "side": "slab_stone_granite_side",
+      "top": "stone_granite",
+      "bottom": "stone_granite",
+      "name": "Granite Slab|meta|rot1|side",
+      "aliasOf": 805
+    },
+    "808": {
+      "side": "slab_stone_granite_side",
+      "top": "stone_granite",
+      "bottom": "stone_granite",
+      "name": "Granite Slab|meta|rot2|side",
+      "aliasOf": 805
+    },
+    "809": {
+      "side": "slab_stone_granite_side",
+      "top": "stone_granite",
+      "bottom": "stone_granite",
+      "name": "Granite Slab|meta|rot3|side",
+      "aliasOf": 805
+    },
+    "810": {
+      "side": "slab_stone_granite_side",
+      "top": "stone_granite",
+      "bottom": "stone_granite",
+      "name": "Granite Slab|meta|rot4|side",
+      "aliasOf": 805
+    },
+    "812": {
+      "side": "slab_stone_granite_smooth_side",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth",
+      "name": "Smooth Granite Slab|meta|rot1|top",
+      "aliasOf": 811
+    },
+    "813": {
+      "side": "slab_stone_granite_smooth_side",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth",
+      "name": "Smooth Granite Slab|meta|rot1|side",
+      "aliasOf": 811
+    },
+    "814": {
+      "side": "slab_stone_granite_smooth_side",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth",
+      "name": "Smooth Granite Slab|meta|rot2|side",
+      "aliasOf": 811
+    },
+    "815": {
+      "side": "slab_stone_granite_smooth_side",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth",
+      "name": "Smooth Granite Slab|meta|rot3|side",
+      "aliasOf": 811
+    },
+    "816": {
+      "side": "slab_stone_granite_smooth_side",
+      "top": "stone_granite_smooth",
+      "bottom": "stone_granite_smooth",
+      "name": "Smooth Granite Slab|meta|rot4|side",
+      "aliasOf": 811
+    },
+    "890": {
+      "side": "slab_brick_side",
+      "top": "brick",
+      "bottom": "brick",
+      "name": "Bricks Slab|meta|rot1|top",
+      "aliasOf": 889
+    },
+    "891": {
+      "side": "slab_brick_side",
+      "top": "brick",
+      "bottom": "brick",
+      "name": "Bricks Slab|meta|rot1|side",
+      "aliasOf": 889
+    },
+    "892": {
+      "side": "slab_brick_side",
+      "top": "brick",
+      "bottom": "brick",
+      "name": "Bricks Slab|meta|rot2|side",
+      "aliasOf": 889
+    },
+    "893": {
+      "side": "slab_brick_side",
+      "top": "brick",
+      "bottom": "brick",
+      "name": "Bricks Slab|meta|rot3|side",
+      "aliasOf": 889
+    },
+    "894": {
+      "side": "slab_brick_side",
+      "top": "brick",
+      "bottom": "brick",
+      "name": "Bricks Slab|meta|rot4|side",
+      "aliasOf": 889
+    },
+    "929": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot1|open",
+      "aliasOf": 928
+    },
+    "930": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot2|closed",
+      "aliasOf": 928
+    },
+    "931": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot2|open",
+      "aliasOf": 928
+    },
+    "932": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot3|closed",
+      "aliasOf": 928
+    },
+    "933": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot3|open",
+      "aliasOf": 928
+    },
+    "934": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot4|closed",
+      "aliasOf": 928
+    },
+    "935": {
+      "side": "pear_trapdoor",
+      "top": "pear_trapdoor",
+      "bottom": "pear_trapdoor",
+      "name": "Pear Trapdoor|meta|rot4|open",
+      "aliasOf": 928
+    },
+    "937": {
+      "side": "log_pear",
+      "top": "log_pear",
+      "bottom": "log_pear",
+      "name": "Pear Log|TreeBase|Pear",
+      "aliasOf": 909
+    },
+    "938": {
+      "side": "leaves_pear",
+      "top": "leaves_pear",
+      "bottom": "leaves_pear",
+      "name": "Pear Leaves|TreeCanopy",
+      "aliasOf": 911
+    },
+    "940": {
+      "side": "slab_pear_side",
+      "top": "planks_pear",
+      "bottom": "planks_pear",
+      "name": "Pear Slab|meta|rot1|top",
+      "aliasOf": 939
+    },
+    "941": {
+      "side": "slab_pear_side",
+      "top": "planks_pear",
+      "bottom": "planks_pear",
+      "name": "Pear Slab|meta|rot1|side",
+      "aliasOf": 939
+    },
+    "942": {
+      "side": "slab_pear_side",
+      "top": "planks_pear",
+      "bottom": "planks_pear",
+      "name": "Pear Slab|meta|rot2|side",
+      "aliasOf": 939
+    },
+    "943": {
+      "side": "slab_pear_side",
+      "top": "planks_pear",
+      "bottom": "planks_pear",
+      "name": "Pear Slab|meta|rot3|side",
+      "aliasOf": 939
+    },
+    "944": {
+      "side": "slab_pear_side",
+      "top": "planks_pear",
+      "bottom": "planks_pear",
+      "name": "Pear Slab|meta|rot4|side",
+      "aliasOf": 939
+    },
+    "1114": {
+      "side": "stripped_maple_log",
+      "top": "stripped_maple_log",
+      "bottom": "stripped_maple_log",
+      "name": "Barkless Maple Log|TreeBase|Maple",
+      "aliasOf": 21
+    },
+    "1115": {
+      "side": "stripped_plum_log",
+      "top": "stripped_plum_log",
+      "bottom": "stripped_plum_log",
+      "name": "Barkless Plum Log|TreeBase|Plum",
+      "aliasOf": 23
+    },
+    "1116": {
+      "side": "stripped_cedar_log",
+      "top": "stripped_cedar_log",
+      "bottom": "stripped_cedar_log",
+      "name": "Barkless Cedar Log|TreeBase|Cedar",
+      "aliasOf": 26
+    },
+    "1117": {
+      "side": "stripped_aspen_log",
+      "top": "stripped_aspen_log",
+      "bottom": "stripped_aspen_log",
+      "name": "Barkless Aspen Log|TreeBase|Aspen",
+      "aliasOf": 22
+    },
+    "1118": {
+      "side": "stripped_elm_log",
+      "top": "stripped_elm_log",
+      "bottom": "stripped_elm_log",
+      "name": "Barkless Elm Log|TreeBase|Elm",
+      "aliasOf": 24
+    },
+    "1119": {
+      "side": "stripped_pine_log",
+      "top": "stripped_pine_log",
+      "bottom": "stripped_pine_log",
+      "name": "Barkless Pine Log|TreeBase|Pine",
+      "aliasOf": 25
+    },
+    "1120": {
+      "side": "stripped_palm_log",
+      "top": "stripped_palm_log",
+      "bottom": "stripped_palm_log",
+      "name": "Barkless Palm Log|TreeBase|Palm",
+      "aliasOf": 1112
+    },
+    "1121": {
+      "side": "stripped_pear_log",
+      "top": "stripped_pear_log",
+      "bottom": "stripped_pear_log",
+      "name": "Barkless Pear Log|TreeBase|Pear",
+      "aliasOf": 1113
+    },
+    "1224": {
+      "side": "stripped_cherry_log",
+      "top": "stripped_cherry_log",
+      "bottom": "stripped_cherry_log",
+      "name": "Barkless Cherry Log|TreeBase|Cherry",
+      "aliasOf": 1223
+    },
+    "1250": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot1|open",
+      "aliasOf": 1249
+    },
+    "1251": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot2|closed",
+      "aliasOf": 1249
+    },
+    "1252": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot2|open",
+      "aliasOf": 1249
+    },
+    "1253": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot3|closed",
+      "aliasOf": 1249
+    },
+    "1254": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot3|open",
+      "aliasOf": 1249
+    },
+    "1255": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot4|closed",
+      "aliasOf": 1249
+    },
+    "1256": {
+      "side": "cherry_trapdoor",
+      "top": "cherry_trapdoor",
+      "bottom": "cherry_trapdoor",
+      "name": "Cherry Trapdoor|meta|rot4|open",
+      "aliasOf": 1249
+    },
+    "1258": {
+      "side": "log_cherry",
+      "top": "log_cherry",
+      "bottom": "log_cherry",
+      "name": "Cherry Log|TreeBase|Cherry",
+      "aliasOf": 1222
+    },
+    "1259": {
+      "side": "leaves_cherry",
+      "top": "leaves_cherry",
+      "bottom": "leaves_cherry",
+      "name": "Cherry Leaves|TreeCanopy",
+      "aliasOf": 1226
+    },
+    "1261": {
+      "side": "slab_cherry_side",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry",
+      "name": "Cherry Slab|meta|rot1|top",
+      "aliasOf": 1260
+    },
+    "1262": {
+      "side": "slab_cherry_side",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry",
+      "name": "Cherry Slab|meta|rot1|side",
+      "aliasOf": 1260
+    },
+    "1263": {
+      "side": "slab_cherry_side",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry",
+      "name": "Cherry Slab|meta|rot2|side",
+      "aliasOf": 1260
+    },
+    "1264": {
+      "side": "slab_cherry_side",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry",
+      "name": "Cherry Slab|meta|rot3|side",
+      "aliasOf": 1260
+    },
+    "1265": {
+      "side": "slab_cherry_side",
+      "top": "planks_cherry",
+      "bottom": "planks_cherry",
+      "name": "Cherry Slab|meta|rot4|side",
+      "aliasOf": 1260
     }
   },
   "textures": [
+    {
+      "name": "aspen_trapdoor",
+      "file": "aspen_trapdoor.png",
+      "gitBlobSHA1": "33f45e6697bd587833c93e6578b4dd512179b2f3",
+      "bytes": 132,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
     {
       "name": "bedrock",
       "file": "bedrock.png",
@@ -935,6 +2574,26 @@
       ]
     },
     {
+      "name": "cedar_trapdoor",
+      "file": "cedar_trapdoor.png",
+      "gitBlobSHA1": "042b425557599ce9f74b95bc05a6647f42856c47",
+      "bytes": 155,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "cherry_trapdoor",
+      "file": "cherry_trapdoor.png",
+      "gitBlobSHA1": "04b51c3a5cd936bf233da2e4452cfece4aa4ffa1",
+      "bytes": 1958,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
       "name": "clay",
       "file": "clay.png",
       "gitBlobSHA1": "d458c1e8ab6c9195dda007378c689fadfb195836",
@@ -969,6 +2628,16 @@
       "file": "coarse_dirt.png",
       "gitBlobSHA1": "d278f4a7edfddaa503163f0feebfa79c38a582d4",
       "bytes": 144,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "compressed_messy_stone",
+      "file": "compressed_messy_stone.png",
+      "gitBlobSHA1": "0fa6d6ff5880be4014671cdf821911e0534f4d1c",
+      "bytes": 137,
       "originalSize": [
         8,
         8
@@ -1025,6 +2694,16 @@
       ]
     },
     {
+      "name": "elm_trapdoor",
+      "file": "elm_trapdoor.png",
+      "gitBlobSHA1": "12558aa4fefad499c43c09c489db9bde3e9850d0",
+      "bytes": 163,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
       "name": "emerald_block",
       "file": "emerald_block.png",
       "gitBlobSHA1": "6e758ace4b219540f6c9f3c380f8f9ae4ff7b3be",
@@ -1039,6 +2718,16 @@
       "file": "emerald_ore.png",
       "gitBlobSHA1": "736027e21709450da7dea213fc9534cc648e377c",
       "bytes": 141,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "extra_compressed_messy_stone",
+      "file": "extra_compressed_messy_stone.png",
+      "gitBlobSHA1": "dd6b460aa4a4ea725762fb6d5323d955d676ce89",
+      "bytes": 142,
       "originalSize": [
         8,
         8
@@ -1289,6 +2978,16 @@
       "file": "hardened_clay_stained_yellow.png",
       "gitBlobSHA1": "87e2ebd7e039ae56c992ef76670aa8522b0383af",
       "bytes": 96,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "hyper_compressed_messy_stone",
+      "file": "hyper_compressed_messy_stone.png",
+      "gitBlobSHA1": "5c03eb76bd117bcf0a0fcdc3b3e9b2a85329d2de",
+      "bytes": 144,
       "originalSize": [
         8,
         8
@@ -1595,6 +3294,26 @@
       ]
     },
     {
+      "name": "maple_trapdoor",
+      "file": "maple_trapdoor.png",
+      "gitBlobSHA1": "77520f793f9d444cab7bedd1f0159fbe4b64ea1e",
+      "bytes": 143,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "mega_compressed_messy_stone",
+      "file": "mega_compressed_messy_stone.png",
+      "gitBlobSHA1": "1597012d99b5aa92f741d4c2053316470a61d317",
+      "bytes": 145,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
       "name": "messy_stone",
       "file": "messy_stone.png",
       "gitBlobSHA1": "d36a941d5ff3f37f5b7e04a20f27227ec20bcfe4",
@@ -1649,6 +3368,36 @@
       "file": "orange_planks.png",
       "gitBlobSHA1": "8cd63cc264028f84d6c1adca69c64a5209a51e02",
       "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "palm_trapdoor",
+      "file": "palm_trapdoor.png",
+      "gitBlobSHA1": "0daa52338db622745f14a40da8acca7a697e77cc",
+      "bytes": 124,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "pear_trapdoor",
+      "file": "pear_trapdoor.png",
+      "gitBlobSHA1": "8efa79b1c4e6881fcc7950312c51ff233b0f7779",
+      "bytes": 129,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "pine_trapdoor",
+      "file": "pine_trapdoor.png",
+      "gitBlobSHA1": "963f72c2b445d941c40044bb88d423aaa3af0169",
+      "bytes": 120,
       "originalSize": [
         8,
         8
@@ -1759,6 +3508,16 @@
       "file": "planks_plum.png",
       "gitBlobSHA1": "399456596941789d43135636eabe4119d4a5770e",
       "bytes": 107,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "plum_trapdoor",
+      "file": "plum_trapdoor.png",
+      "gitBlobSHA1": "e0afc55752561ac67dffeeb257e0d52af2e1a4e7",
+      "bytes": 120,
       "originalSize": [
         8,
         8
@@ -1879,6 +3638,226 @@
       "file": "sandstone_top.png",
       "gitBlobSHA1": "77f64e82b13cab0bcc7c3810708f55344ede1e8c",
       "bytes": 97,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_aspen_side",
+      "file": "slab_aspen_side.png",
+      "gitBlobSHA1": "22bfe9edd64a07fbe415455f965323b4955c30ad",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_brick_side",
+      "file": "slab_brick_side.png",
+      "gitBlobSHA1": "4179f7197cfdbcb736b611cfc0f12a5d6da2ddfb",
+      "bytes": 110,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_cedar_side",
+      "file": "slab_cedar_side.png",
+      "gitBlobSHA1": "65de1988f9839822e8b7f966f5723c8796abe003",
+      "bytes": 104,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_cherry_side",
+      "file": "slab_cherry_side.png",
+      "gitBlobSHA1": "e6978e8a67194ae003ab55c69a69a95d70f63c8c",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_cobblestone_side",
+      "file": "slab_cobblestone_side.png",
+      "gitBlobSHA1": "7e8b529bc8c5888dd63fb85550d2b79f8e7452a4",
+      "bytes": 123,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_dirt_side",
+      "file": "slab_dirt_side.png",
+      "gitBlobSHA1": "848daa0029088a02858008fcee2036ea8d5a278b",
+      "bytes": 111,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_elm_side",
+      "file": "slab_elm_side.png",
+      "gitBlobSHA1": "8cf67ce98bf8f2ef94d59dd07cf753a0c234fa5b",
+      "bytes": 98,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_maple_side",
+      "file": "slab_maple_side.png",
+      "gitBlobSHA1": "553b977e18d34b6a0c424b79b7c35476da459435",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_palm_side",
+      "file": "slab_palm_side.png",
+      "gitBlobSHA1": "75d47de036a8ae9137be96081df571ff2533820c",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_pear_side",
+      "file": "slab_pear_side.png",
+      "gitBlobSHA1": "fcfc8927b50d2143bc096ec335ea97d6120a1f61",
+      "bytes": 104,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_pine_side",
+      "file": "slab_pine_side.png",
+      "gitBlobSHA1": "47e7080a56f11433ca34522151ba8ed80f492880",
+      "bytes": 104,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_plum_side",
+      "file": "slab_plum_side.png",
+      "gitBlobSHA1": "6ddb8e6633bd0166f42f57ba8bf0e279f9a4a287",
+      "bytes": 105,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_smooth_stone_side",
+      "file": "slab_smooth_stone_side.png",
+      "gitBlobSHA1": "0cd583cf09f61ab6bb9cdddeeffd007f6e617364",
+      "bytes": 110,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_andesite_side",
+      "file": "slab_stone_andesite_side.png",
+      "gitBlobSHA1": "4373e698ad0ee716f6363583e36be328adfe7b08",
+      "bytes": 112,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_andesite_smooth_side",
+      "file": "slab_stone_andesite_smooth_side.png",
+      "gitBlobSHA1": "8770b1f875ce053c1a72b22cbbba8b77fd2a6047",
+      "bytes": 122,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_diorite_side",
+      "file": "slab_stone_diorite_side.png",
+      "gitBlobSHA1": "d46375c4dd504a071c51262a5be114ad0f80ce92",
+      "bytes": 127,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_diorite_smooth_side",
+      "file": "slab_stone_diorite_smooth_side.png",
+      "gitBlobSHA1": "98233b892082353ccf683595f69e37dd4970eaf4",
+      "bytes": 123,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_granite_side",
+      "file": "slab_stone_granite_side.png",
+      "gitBlobSHA1": "95c8ce5b411bfedee153f8cfec65db4b3078f6ce",
+      "bytes": 123,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_granite_smooth_side",
+      "file": "slab_stone_granite_smooth_side.png",
+      "gitBlobSHA1": "f0bf597213780b0a1a55c20424b481ee2ebb2f1a",
+      "bytes": 122,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stone_side",
+      "file": "slab_stone_side.png",
+      "gitBlobSHA1": "abf3e6b77a44419f86cb4a28db24da87fc33822b",
+      "bytes": 112,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stonebrick_mossy_side",
+      "file": "slab_stonebrick_mossy_side.png",
+      "gitBlobSHA1": "420a25544be72ff723e10be9251b2a1d56a959e0",
+      "bytes": 132,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "slab_stonebrick_side",
+      "file": "slab_stonebrick_side.png",
+      "gitBlobSHA1": "4777971f3fcb76ae0b600a371603b9fb7b137c21",
+      "bytes": 110,
       "originalSize": [
         8,
         8
@@ -2095,6 +4074,26 @@
       ]
     },
     {
+      "name": "super_compressed_messy_stone",
+      "file": "super_compressed_messy_stone.png",
+      "gitBlobSHA1": "77efe03fdf0f1ff83f9e044f266700e8dd2dc05d",
+      "bytes": 144,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
+      "name": "ultra_compressed_messy_stone",
+      "file": "ultra_compressed_messy_stone.png",
+      "gitBlobSHA1": "4adef597d000dc655f7137ea36144a7320615c0d",
+      "bytes": 149,
+      "originalSize": [
+        8,
+        8
+      ]
+    },
+    {
       "name": "white_concrete",
       "file": "white_concrete.png",
       "gitBlobSHA1": "7ac982527eeef9dcc1ffe4dc7454e6f24f532fd5",
@@ -2302,6 +4301,6 @@
     "padding": 2,
     "columns": 16,
     "stride": 36,
-    "sha256": "bc5bf7326bab440095667689f1941c28d0df3568a628607b40e691dd08bcd6fa"
+    "sha256": "e5fc967888b8a5f8f7f98f83a1f2e967e1efb92148faded13d895b330eefe500"
   }
 }

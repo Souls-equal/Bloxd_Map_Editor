@@ -16,13 +16,16 @@ test('Bloxd originals, atlas and canonical face mappings are pinned and internal
  assert.equal(crypto.createHash('sha256').update(fs.readFileSync('assets/bloxd-textures/atlas.png')).digest('hex'),map.atlas.sha256);
  for(const [id,b] of Object.entries(manifest.blocks)){
   assert.equal(ids[b.name],+id,b.name);
+  if(b.aliasOf)assert.deepEqual(map.blocks[id],map.blocks[b.aliasOf]);
   for(const [i,face]of ['side','top','bottom'].entries())assert.equal(map.blocks[id][i],manifest.textures.findIndex(t=>t.name===b[face])+1);
  }
- assert.equal(Object.keys(map.blocks).length,141);
+ assert.equal(Object.keys(map.blocks).length,379);
  assert.equal(T.faceTile(4,0,1,0),map.blocks[4][1]);
  assert.equal(T.faceTile(4,0,-1,0),map.blocks[4][2]);
  assert.equal(T.faceTile(4,1,0,0),map.blocks[4][0]);
  assert.equal(T.faceTile(999999,0,1,0),0);
+ for(const id of [948,667,668,721,722,618,619])assert.ok(T.faceTile(id,0,1,0)>0,'real house block '+id);
+ assert.deepEqual(map.blocks[668],map.blocks[667]);
 });
 test('projected repeat coordinates retain negative/integer boundaries and do not subdivide greedy quads',()=>{
  for(const n of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){
