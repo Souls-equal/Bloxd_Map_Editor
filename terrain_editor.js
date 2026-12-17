@@ -1087,6 +1087,21 @@ class TerrainGenerator {
             }
         };
 
+        // Uniquement les nouveaux biomes intégrés : moyenne des véritables couleurs
+        // 1×1 de leurs blocs. Ne jamais recolorer une palette importée/personnalisée.
+        if (window.BloxdBlockColors) {
+            for (const biome of Object.values(this.biomes)) {
+                const rgb = [0, 0, 0];
+                for (const name of biome.blocks) {
+                    const hex = window.BloxdBlockColors.hex(this.getBlockId(name));
+                    rgb[0] += (hex >> 16) & 255;
+                    rgb[1] += (hex >> 8) & 255;
+                    rgb[2] += hex & 255;
+                }
+                biome.color = '#' + rgb.map(v => Math.round(v / biome.blocks.length).toString(16).padStart(2, '0')).join('');
+            }
+        }
+
         // v4.4 : snapshot des palettes d'origine (biomes intégrés) — permet de restaurer
         // les blocs/couleurs/nom si l'utilisateur a modifié une palette par défaut
         this.builtinBiomes = JSON.parse(JSON.stringify(this.biomes));
