@@ -27,15 +27,16 @@ function coordinates(positions,normals,ids,colors){
 function wake(state){
     for(const plugin of state.plugins){const m=plugin._material;const frozen=m.isFrozen;if(frozen)m.unfreeze();plugin.markAllDefinesAsDirty();if(frozen)m.freeze();}
     state.scene.activeCamera?.onViewMatrixChangedObservable.notifyObservers(state.scene.activeCamera);
+    updateButton();
 }
 function stateFor(scene){
     let state=states.get(scene);if(state)return state;
     const B=global.BABYLON;
     state={scene,plugins:new Set(),texture:null,ready:false,failed:false};states.set(scene,state);
     scene.onDisposeObservable.addOnce(()=>{state.texture?.dispose();state.plugins.clear();});
-    state.texture=new B.Texture(scriptBase+'assets/bloxd-textures/atlas.png',scene,true,false,B.Texture.NEAREST_SAMPLINGMODE,()=>{state.ready=true;wake(state);},()=>{state.failed=true;state.ready=false;wake(state);});
+    state.texture=new B.Texture(scriptBase+'assets/bloxd-textures/atlas.png?v='+MAP.atlas.sha256,scene,true,false,B.Texture.NEAREST_SAMPLINGMODE,()=>{state.ready=true;wake(state);},()=>{state.failed=true;state.ready=false;wake(state);});
     state.texture.wrapU=B.Texture.CLAMP_ADDRESSMODE;state.texture.wrapV=B.Texture.CLAMP_ADDRESSMODE;
-    return state;
+    updateButton();return state;
 }
 function install(material){
     const B=global.BABYLON;
@@ -88,7 +89,16 @@ function setEnabled(value){
     updateButton();
 }
 let button;
-function updateButton(){if(!button)return;button.textContent=enabled?'▦ Textures Bloxd':'◼ Couleurs / Colors';button.setAttribute('aria-pressed',String(enabled));}
+function updateButton(){
+    if(!button)return;
+    const active=[];
+    for(const engine of global.BABYLON?.EngineStore?.Instances||[])for(const scene of engine.scenes){const state=states.get(scene);if(state)active.push(state);}
+    const failed=active.length>0&&active.every(s=>s.failed),loading=active.some(s=>!s.ready&&!s.failed);
+    button.textContent=!enabled?'▦ Textures : OFF':failed?'⚠ Textures indisponibles / unavailable':loading?'▦ Textures : chargement…':'▦ Textures : ON';
+    button.dataset.state=!enabled?'off':failed?'failed':loading?'loading':'on';
+    button.setAttribute('aria-pressed',String(enabled));
+    button.title=failed?'Atlas non chargé : aperçu en couleurs. Vérifiez le réseau puis rechargez. / Atlas failed: colored fallback. Check network and reload.':'Textures Bloxd ON/OFF — blocs non couverts : couleurs. Artwork © Bloxd. Preview only.';
+}
 function mount(){
     button=document.createElement('button');button.id='bloxd-textures-toggle';button.type='button';button.title='Textures Bloxd / couleurs — blocs non couverts : couleurs. Artwork © Bloxd. Preview only.';
     button.style.cssText='position:fixed;bottom:10px;right:12px;z-index:1000;border:1px solid #40546b;border-radius:6px;padding:7px 10px;background:#152131;color:#dbeafe;font:12px system-ui;cursor:pointer;box-shadow:0 2px 8px #0005';

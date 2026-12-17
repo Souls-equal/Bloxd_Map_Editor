@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {environment} from '../tools/browser-env.mjs';
 import {optimizationBrowserTests} from './optimization-browser.mjs';
+import {visibleTextureBrowserTests} from './visible-textures-browser.mjs';
 import {textureBrowserTests} from './block-textures-browser.mjs';
 import {terrainOreBrowserTests} from './terrain-ores-browser.mjs';
 import {chunkPackingBrowserTests} from './chunk-packing-browser.mjs';
@@ -120,5 +121,6 @@ try {
   report.push({chunkPackingRegressions:await chunkPackingBrowserTests(env)});
   report.push({terrainOres:await terrainOreBrowserTests(env)});
   report.push({textures:await textureBrowserTests(env)});
+  report.push({visibleTextures:await visibleTextureBrowserTests(env)});
   await fs.writeFile('benchmarks/results/integration.json',JSON.stringify({date:new Date().toISOString(),browser:env.browser.version(),basePath:'/Bloxd_Map_Editor/',report},null,2)+'\n');
 } finally {await env.close();}

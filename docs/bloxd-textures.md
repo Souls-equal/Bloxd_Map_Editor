@@ -2,9 +2,9 @@
 
 ## What is included
 
-The six tools load `block-texture-map.js` and `block-textures.js` locally. The default-on **Textures Bloxd** button (bottom right) switches back to the existing colors, without rebuilding geometry or changing any blocks. The choice persists in `localStorage` (`bloxdTools.textures`). Unit-detection colors in Splitter are easier to distinguish with textures off; selection dimming remains available with textures on.
+The six tools load `block-texture-map.js` and `block-textures.js` locally. The default-on **Textures : ON / OFF** button (bottom right) switches back to the existing colors, without rebuilding geometry or changing any blocks. The choice persists in `localStorage` (`bloxdTools.textures`). The atlas request includes its content hash, and changed entry scripts have versioned URLs to avoid retaining an old code/image combination in browser caches. Unit-detection colors in Splitter are easier to distinguish with textures off; selection dimming remains available with textures on.
 
-141 canonical block IDs are mapped: common ground/stone, grass with distinct top/side/bottom, ores including Moonstone, wood/logs/leaves, bricks, wool, concrete and colored planks/clay. `assets/bloxd-textures/manifest.json` is the exact list. **Unmapped IDs remain colored**. Missing/failed atlas loading also leaves a usable colored preview.
+379 block IDs (including metadata variants) are mapped: common ground/stone, grass with distinct top/side/bottom, ores including Moonstone, wood/logs/leaves, bricks, wool, concrete and colored planks/clay, compressed messy stones, selected slabs and trapdoors. Metadata variants reuse their verified base artwork. `assets/bloxd-textures/manifest.json` is the exact list. **Unmapped IDs remain colored**. Missing/failed atlas loading also leaves a usable colored preview, now explicitly marked **Textures indisponibles / unavailable** rather than silently showing an apparently active texture mode.
 
 This is preview-only. Import/export formats, coordinates, project files, ores, packing, and the **200 air-inclusive spatial chunk limit** are unchanged. No image data is inserted into exported schematics.
 
@@ -14,6 +14,16 @@ Terrain coverage:
 - 1:1 detail overlay: textures in both voxel and smooth modes, one material ID per emitted triangle, not an interpolated atlas index across biomes.
 - Coarse **smooth** surface stays colored. Its vertices are shared across biome boundaries; introducing per-biome tile IDs would interpolate invalid atlas slots or require additional geometry. Preserving the compact smooth mesh is intentional.
 - Terrain previews remain heightfield approximations. Coarse skirts use the surface block, not a fully reconstructed underground section. Palette choices/boundary blending are not an exact preview of every exported block; water remains the existing separate renderer. Underground ores are exported as before, not revealed by a new underground viewer.
+
+## Follow-up: visible flat-color report
+
+The original integration was incomplete. In the actual library `house001`, the 4,780 **Super Compressed Messy Stone** blocks forming much of the roof were unmapped, as were several slabs/trapdoors and their rotated/top metadata IDs. These now use verified upstream artwork; more than 99% of that fixture's stored non-air IDs are mapped. This is an ID-coverage assertion, not a percentage of screen pixels or universal catalog coverage. Preview geometry still treats non-air blocks as opaque cubes: this does not implement true slab/trapdoor shapes or orientation.
+
+Asset Placer's **dense terrain surface** (>60,000 input blocks) and **streamed heightmap surface** were separate paths, not the asset-template mesher. They previously retained only colors. Both now receive their actual per-column block IDs, repeat coordinates and the shared atlas plugin, without changing geometry, picking, import or export data. Water keeps its separate existing transparent material.
+
+A reproduction with the merged files did show textures on supported placed blocks and the visible voxel Terrain Editor surface. Therefore this follow-up does **not** claim to have reproduced every surface being flat on the reporter's browser, nor that cache is the proven cause. Explicit ON/OFF/loading/failure state and content-versioned requests make that remaining distinction observable. Coarse smooth terrain remains the documented unsupported mode above.
+
+Tests now activate **house001 through the real library card and canvas placement**, then compare the actual application framebuffer ON/OFF/ON. They also import dense/streamed terrain and click the real Terrain Editor 3D view. Uniform-stone surfaces must contain spatial texel detail rather than only a different flat color. The capture reads immediately after rendering (normal canvases do not preserve drawing buffers), waits for image/shader readiness, and derives Terrain Editor block scale from its actual adaptive grid metadata rather than assuming the requested resolution is used.
 
 ## Findings from the requested reference
 
@@ -34,7 +44,7 @@ Not adopted:
 
 ## Implementation / costs
 
-`BloxdTextures` installs a Babylon 7.54.3 `MaterialPluginBase` on each existing voxel material. Each scene shares **one 1024×512 atlas**, 9,815 bytes as PNG (2 MiB logical RGBA8 texels, excluding driver overhead). Originals total 16,085 bytes; browsers request only the atlas, not the 144 individual PNGs or the manifest.
+`BloxdTextures` installs a Babylon 7.54.3 `MaterialPluginBase` on each existing voxel material. Each scene shares **one 1024×512 atlas**, 11,905 bytes as PNG (2 MiB logical RGBA8 texels, excluding driver overhead). Originals total 22,462 bytes; browsers request only the atlas, not the 181 individual PNGs or the manifest.
 
 Reserved standard `uv5`/`uv6` attributes store repeat coordinates, tile index (zero = original colors), and baseline color luminance (standard UV sets survive Babylon 7 geometry copying; a custom attribute does not): **16 extra logical buffer bytes per rendered vertex**, plus the CPU-side attribute and temporary build metadata. There is no per-block texture/material, extra texture draw pass, per-frame CPU UV update, face subdivision, worker-payload change, or new browser dependency. Existing material groups are retained; this is not a claim that every entire scene renders in one draw call. Schem Placer's upload-byte diagnostics include the new attribute; the shared buffer profiler already enumerates all vertex attributes.
 

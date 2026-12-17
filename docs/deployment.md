@@ -1,15 +1,12 @@
 # GitHub Pages deployment and verification
 
-## Current verified state (2026-12-12)
+## Current texture follow-up status
 
-GitHub API responses are recorded in `pages-api-status.json` and `pages-latest-build.json`:
+GitHub's Pages build API reports **built** for merged PR #26, commit `2afc5a0d28948712ad69afc0b0b270db58ec2526`. This confirms publication metadata, not live browser appearance. Direct HTTP access to the github.io host is unavailable in this sandbox.
 
-- URL: https://souls-equal.github.io/Bloxd_Map_Editor/
-- Pages source: `main`, repository root; legacy static-site deployment.
-- Latest published build: `built`, commit `f05314a193936d038a0245b76f6c076ec7d7dc98` (the original baseline).
-- HTTPS enforced.
+The follow-up for incomplete block coverage and the Asset Placer's optimized terrain paths is on the working branch and is **not yet merged or deployed**. No successful live visual/game acceptance is claimed.
 
-**The changes on `arena/4a838690-bloxd-map-editor` have not been merged or deployed.** No live HTTP verification of the new version is claimed: outbound access to the github.io domain is not available in this sandbox. Successful baseline Pages API status is not proof of a successful deployment of this branch.
+`pages-api-status.json` and `pages-latest-build.json` are the **initial audit snapshots** (baseline `f05314a193936d038a0245b76f6c076ec7d7dc98`), not current deployment proof. The site URL remains https://souls-equal.github.io/Bloxd_Map_Editor/, using `main` at the repository root and HTTPS.
 
 ## Production contract
 
