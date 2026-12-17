@@ -17,6 +17,7 @@ This remains a static, browser-only application. No mandatory Node server, execu
 
 - Existing seven HTML entry points are unchanged.
 - Runtime engine: existing local `terrain_editor_babylon.min.js` (Babylon 7.54.3).
+- Preview textures: local `block-texture-map.js`, `block-textures.js` and `assets/bloxd-textures/atlas.png`; see [coverage, costs and rights](bloxd-textures.md). No runtime request to upstream GitHub or a texture CDN.
 - ZIP support: existing `vendor/jszip.min.js` (3.10.1).
 - New typed sources: `src/voxel/`; committed browser artifacts: `generated/voxel.js`, `generated/voxel-worker.js`.
 - New worker URL resolves relative to the actual `schem_placer.js` script URL, not `/` or a development hostname. Query-string versions do not break resolution.

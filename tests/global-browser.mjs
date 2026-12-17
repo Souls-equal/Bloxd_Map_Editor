@@ -10,11 +10,15 @@ export async function globalPreviewRegressions(env){
   for(const file of ['benchmarks/fixtures.js','benchmarks/profile-tools.js','benchmarks/global-page.js',...(tool==='splitter'?['schem_converter-core.js']:[])])await page.addScriptTag({url:env.base+file});
   const result=await page.evaluate(async tool=>{
    const A=__globalTool,G=GlobalProfile,s=A.scene;s.getEngine().setSize(256,192);
-   const data=await G.fixture('solid10k'),file=new File([tool==='splitter'?data.bytes:G.legacyNBT(data)],'regression.'+(tool==='splitter'?'bloxdschem':'schematic'));
+   const data=await G.fixture('solid10k');
+   if(tool==='splitter'){for(const a of data.chunks.values())for(let i=0;i<a.length;i++)if(a[i])a[i]=4;data.bytes=BloxdChunkPolicy.encodeSchem('grass',data.chunks,...data.dimensions);}
+   const file=new File([tool==='splitter'?data.bytes:G.legacyNBT(data)],'regression.'+(tool==='splitter'?'bloxdschem':'schematic'));
    const materials=[],geometry=[];for(let i=0;i<5;i++){
     if(tool==='splitter')await A.load([file]);else await A.load(file);
     await G.displayed(tool);materials.push(s.materials.length);geometry.push(s.geometries.length);
    }
+   const preview=s.meshes.find(m=>m.name===(tool==='splitter'?'blk':'preview'));
+   if(!preview?.getVerticesData('uv6')?.some((v,i)=>i%2===0&&v>0)||!preview.material.pluginManager.getPlugin('BloxdAtlas'))throw Error('Missing real preview textures '+tool);
    if(tool==='splitter'){
     const expected=(10000-18*18*23)*36,mesh=s.meshes.find(m=>m.name==='blk');if(mesh.getTotalIndices()!==expected)throw Error('Cube surface parity');
     if(mesh.getVerticesData('position').buffer.byteLength!==(expected/36)*72*4)throw Error('Enclosed staging tail retained');

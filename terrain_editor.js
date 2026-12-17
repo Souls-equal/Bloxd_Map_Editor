@@ -4569,6 +4569,15 @@ class Map3D {
        donc aucun z-fighting introduit).
        ============================================================ */
 
+    // Representative preview surface (not the export's per-block boundary dithering).
+    _surfaceTextureId(biome, x, y, z) {
+        const gen = this.generator;
+        const blocks = (gen.biomes[biome] || gen.biomes.plain || {}).blocks || ['Grass Block'];
+        let h = (x * 374761393 + y * 1274126177 + z * 668265263) ^ ((x * 374761393 + y * 1274126177 + z * 668265263) >> 13);
+        h = Math.abs((h * 2147483647) ^ (h >> 16));
+        return gen.getBlockId(blocks[h % blocks.length] || 'Grass Block');
+    }
+
     _getTerrainMaterial() {
         if (!this._terrainMaterial) {
             const material = new BABYLON.StandardMaterial('terrainMat', this.scene);
@@ -4576,6 +4585,7 @@ class Map3D {
             material.specularPower = 64;
             // v3.6 : matériau jamais modifié après création -> figé (Babylon saute
             // toutes les vérifications de dirty-check par frame et par mesh).
+            if(window.BloxdTextures)BloxdTextures.install(material);
             material.freeze();
             this._terrainMaterial = material;
         }
@@ -4704,6 +4714,8 @@ class Map3D {
         const colors = new Float32Array(quadCount * 18);
         const normals = new Float32Array(quadCount * 18);
         const indices = new Uint32Array(quadCount * 6);
+        const textureIds = new Int32Array(quadCount * 6);
+        let surfaceId = 0;
         const cellRanges = new Map(); // 'gx,gz' -> {s, e} (offsets float locaux, pour le sink)
 
         // Indices déterministes : quad q -> triangles (v0,v2,v1) et (v0,v3,v2)
@@ -4725,6 +4737,7 @@ class Map3D {
             positions[o + 15] = v3[0]; positions[o + 16] = v3[1]; positions[o + 17] = v3[2];
             for (let k = 0; k < 6; k++) {
                 const n3 = o + k * 3;
+                textureIds[n3 / 3] = surfaceId;
                 normals[n3] = nx; normals[n3 + 1] = ny; normals[n3 + 2] = nz;
                 colors[n3] = cr; colors[n3 + 1] = cg; colors[n3 + 2] = cb;
             }
@@ -4737,6 +4750,10 @@ class Map3D {
                 const cell = row[gz];
                 const _cellStart = p;
                 const h = cell.height;
+                const meta = this.generator.currentGridMeta;
+                surfaceId = this._surfaceTextureId(cell.biome,
+                    Math.round((meta?.startWorldX || 0) + gx * (meta?.stepX || 1)), Math.round(h),
+                    Math.round((meta?.startWorldZ || 0) + gz * (meta?.stepZ || 1)));
                 const x0w = gx * scale - halfSizeX;
                 const x1w = x0w + scale;
                 const z0w = gz * scale - halfSizeZ;
@@ -4775,7 +4792,7 @@ class Map3D {
             }
         }
 
-        return { positions, colors, indices, normals, cellRanges };
+        return { positions, colors, indices, normals, cellRanges, textureIds };
     }
 
     /**
@@ -4840,6 +4857,17 @@ class Map3D {
         vd.indices = data.indices;
         vd.normals = data.normals;
         vd.applyToMesh(mesh, true);
+        // Smooth coarse mesh deliberately stays colored: its shared vertices
+        // cannot carry discontinuous biome tiles without geometry expansion.
+        if(window.BloxdTextures && data.textureIds){
+            const projected = Float32Array.from(data.positions);
+            const gridMeta = this.generator.currentGridMeta;
+            for(let i=0;i<projected.length;i+=3){
+                projected[i]=(projected[i]+meta.halfSizeX)/meta.scale*(gridMeta?.stepX||1)+(gridMeta?.startWorldX||0);
+                projected[i+2]=(projected[i+2]+meta.halfSizeZ)/meta.scale*(gridMeta?.stepZ||1)+(gridMeta?.startWorldZ||0);
+            }
+            BloxdTextures.apply(mesh,{positions:projected,normals:data.normals,colors:data.colors},data.textureIds);
+        }
         mesh.material = this._getTerrainMaterial(); // partagé + figé
         mesh.receiveShadows = true;
         mesh.isPickable = true;
@@ -5352,13 +5380,15 @@ class Map3D {
 
         const positions = [];
         const colors = [];
+        const textureIds = [];
+        let surfaceId = 0;
         const indices = [];
         const pushTri = (ax, ay, az, bx, by, bz, cx2, cy2, cz2, c) => {
             const base = positions.length / 3;
             positions.push(ax, ay, az, bx, by, bz, cx2, cy2, cz2);
             // FIX v3.5.2 : winding natif Babylon (faces cullées sinon)
             indices.push(base, base + 2, base + 1);
-            for (let k = 0; k < 3; k++) colors.push(c.r, c.g, c.b);
+            for (let k = 0; k < 3; k++) { colors.push(c.r, c.g, c.b); textureIds.push(surfaceId); }
         };
         const pushQuad = (v0, v1, v2, v3, c) => {
             pushTri(v0[0], v0[1], v0[2], v1[0], v1[1], v1[2], v2[0], v2[1], v2[2], c);
@@ -5375,6 +5405,7 @@ class Map3D {
             for (let lz = 0; lz < S; lz++) {
                 for (let lx = 0; lx < S; lx++) {
                     const wx = chunk.x0 + lx, wz = chunk.z0 + lz;
+                    surfaceId = this._surfaceTextureId(bAt(lx,lz),wx,Math.round(hAt(lx,lz)),wz);
                     const wcx = wx + 0.5, wcz = wz + 0.5;
                     const h = yScene(hVox(lx, lz), wcx, wcz);
                     const x0 = pxOf(wx), x1 = x0 + stepPx;
@@ -5406,6 +5437,7 @@ class Map3D {
             for (let lz = 0; lz < S; lz++) {
                 for (let lx = 0; lx < S; lx++) {
                     const wx = chunk.x0 + lx, wz = chunk.z0 + lz;
+                    surfaceId = this._surfaceTextureId(bAt(lx,lz),wx,Math.round(hAt(lx,lz)),wz);
                     const c = colorInto(lx, lz, colS);
                     pushQuad(
                         [pxOf(wx), yV(lx, lz), pzOf(wz)],
@@ -5417,6 +5449,7 @@ class Map3D {
             // Jupe périphérique UNIQUEMENT en bord de monde : entre chunks
             // adjacents, les sommets de bord sont identiques (cache partagé +
             // base bilinéaire continue), donc aucune jupe n'est nécessaire.
+            surfaceId = 0;
             const drop = 4 + LIFT;
             if (!chunkZm) for (let lx = 0; lx < S; lx++) {
                 const wx = chunk.x0 + lx;
@@ -5461,10 +5494,20 @@ class Map3D {
             // ≈ polygonOffset -2 : tire le détail vers la caméra, évite le z-fighting
             this._detailMaterial.zOffset = -2;
             this._detailMaterial.zOffsetUnits = -2;
+            if(window.BloxdTextures)BloxdTextures.install(this._detailMaterial);
             this._detailMaterial.freeze(); // partagé, jamais modifié ensuite
         }
         const mesh = new BABYLON.Mesh('detailChunk_' + cx + '_' + cz, this.scene);
         geom.applyToMesh(mesh);
+        if(window.BloxdTextures){
+            const projected = Float32Array.from(positions);
+            for(let i=0;i<projected.length;i+=3){
+                projected[i]=(projected[i]+halfSizeX)/scale*meta.stepX+meta.startWorldX;
+                projected[i+1]/=sBlock;
+                projected[i+2]=(projected[i+2]+halfSizeZ)/scale*meta.stepZ+meta.startWorldZ;
+            }
+            BloxdTextures.apply(mesh,{positions:projected,normals,colors},textureIds);
+        }
         mesh.material = this._detailMaterial;
         mesh.metadata = { detail: true }; // reconnu par le prédicat de picking
         mesh.isPickable = true;

@@ -21,6 +21,12 @@ The incremental migration adds a strict TypeScript voxel core, cross-chunk hidde
 
 Babylon.js 7.54.3 and JSZip 3.10.1 load from the existing repository-local bundles. React, WASM and WebGPU are not required. See the audit for the performance-based rationale and the report for the limits of the current migration.
 
+## Bloxd preview textures
+
+The six tools now have a **Textures Bloxd / Colors** toggle with 141 mapped block IDs, loaded from one small local atlas. Unmapped blocks or a failed image request keep their original colors. Textures repeat across greedy faces without adding cubes/materials per block, and shared asset copies retain their geometry. Terrain voxel surfaces and 1:1 detail overlays are supported; the coarse smooth terrain intentionally remains colored.
+
+This changes previews only, not schematic data or export limits. See [implementation, reference-editor study, costs and tests](docs/bloxd-textures.md) and the [artwork provenance/rights notice](assets/bloxd-textures/NOTICE.md). The artwork remains subject to its owners' rights; no blanket redistribution/commercial permission is asserted.
+
 ## Maintain / test
 
 Requires Node 22+ for maintainer tooling only:
@@ -103,4 +109,4 @@ Pages currently publishes `main` at the repository root. Branch changes do not b
 
 ## License
 
-See [LICENSE](LICENSE) for repository restrictions. Existing third-party bundles retain their own license terms.
+See [LICENSE](LICENSE) for repository restrictions. Existing third-party bundles retain their own license terms. Bloxd artwork is separately identified in [assets/bloxd-textures/NOTICE.md](assets/bloxd-textures/NOTICE.md); the repository license does not grant rights to that artwork.

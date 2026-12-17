@@ -402,6 +402,7 @@ function _previewApplyPartial(job,final){
     vd.positions=job.allP.subarray(0,job.pi);vd.indices=job.allI.subarray(0,job.ii);
     vd.normals=job.allN.subarray(0,job.ni);vd.colors=colors.subarray(0,job.ci);
     vd.applyToMesh(job.mesh,true);
+    if(window.BloxdTextures)BloxdTextures.apply(job.mesh,{positions:vd.positions,normals:vd.normals,colors:job.allC.subarray(0,job.ci)},job.textureIds.subarray(0,job.vo));
     job.mesh.refreshBoundingInfo();
     _needsRender=true;
 }
@@ -425,7 +426,7 @@ function _processPreviewQueue(budgetMs){
         const count=job.visible.length;
         job.allP=new Float32Array(count*72);job.allI=new Uint32Array(count*36);
         job.allN=new Float32Array(count*72);job.allC=new Float32Array(count*96);
-        job.vUnit=new Int32Array(count*24);
+        job.vUnit=new Int32Array(count*24);job.textureIds=new Int32Array(count*24);
         job.entries=job.visible;job.visible=null;job.cursor=0;job.phase='build';
         if(performance.now()-t0>budgetMs)return true;
     }
@@ -438,7 +439,7 @@ function _processPreviewQueue(budgetMs){
         for(let i=0;i<bn.length;i++)job.allN[job.ni++]=bn[i];
         for(let i=0;i<bi.length;i++)job.allI[job.ii++]=bi[i]+job.vo;
         const nv=bp.length/3;
-        for(let v=0;v<nv;v++){job.allC[job.ci++]=vivid.r;job.allC[job.ci++]=vivid.g;job.allC[job.ci++]=vivid.b;job.allC[job.ci++]=1;job.vUnit[job.vo+v]=ui;}
+        for(let v=0;v<nv;v++){job.allC[job.ci++]=vivid.r;job.allC[job.ci++]=vivid.g;job.allC[job.ci++]=vivid.b;job.allC[job.ci++]=1;job.vUnit[job.vo+v]=ui;job.textureIds[job.vo+v]=id;}
         job.vo+=nv;
         // At most one upload when yielding a slice. The old loop uploaded at
         // EVERY 512-voxel checkpoint, even with budget left in this same frame.
@@ -468,6 +469,7 @@ function renderPreview(voxels,units,highlightIdx){
     previewMesh=new BABYLON.Mesh('blk',scene);
     const mat=new BABYLON.StandardMaterial('blkmat'+Date.now(),scene);
     mat.specularColor=new BABYLON.Color3(0.05,0.05,0.05);mat.backFaceCulling=true;mat.useVertexColors=true;
+    if(window.BloxdTextures)BloxdTextures.install(mat);
     previewMesh.material=mat;
 
     _previewJob={

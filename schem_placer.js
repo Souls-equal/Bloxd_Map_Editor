@@ -679,6 +679,10 @@ function _processMeshBuildQueue(budgetMs) {
                 // Each bounded buffer is uploaded once, never the accumulated scene.
                 if (_meshProfiling) _meshStats.uploadedBytes += vd.positions.byteLength + vd.normals.byteLength + vd.indices.byteLength + vd.colors.byteLength;
                 vd.applyToMesh(entry.mesh, false);
+                if(window.BloxdTextures){
+                    const textureData=BloxdTextures.apply(entry.mesh,vd,geometry.blockIds);
+                    if(_meshProfiling)_meshStats.uploadedBytes+=textureData.byteLength;
+                }
                 entry.mesh.refreshBoundingInfo();
             }
             if (_meshProfiling) { _meshStats.applied++; _meshStats.applyMs += performance.now() - applyStart; }
@@ -700,7 +704,7 @@ function buildSchemMesh(schem){
     const mesh=new BABYLON.Mesh('sch'+Math.random().toString(36).slice(2,8),scene);
     mesh.parent=group;
     const mat=new BABYLON.StandardMaterial('sm'+mesh.name,scene);
-    mat.specularColor=new BABYLON.Color3(0.05,0.05,0.05);mat.backFaceCulling=true;mat.useVertexColors=true;mesh.material=mat;
+    mat.specularColor=new BABYLON.Color3(0.05,0.05,0.05);mat.backFaceCulling=true;mat.useVertexColors=true;if(window.BloxdTextures)BloxdTextures.install(mat);mesh.material=mat;
     mesh.isPickable=true;mesh.metadata={instanceId:null};
     _enqueueMeshBuild(mesh, blocks, getBlockColor);
     return{group,totalBlocks:tb,width:w,height:h,depth:d};
@@ -712,7 +716,7 @@ function buildLockedMesh(inst){
     const col=hexToColor3(inst.color);
     const mesh=new BABYLON.Mesh('lm'+inst.id,scene);
     const mat=new BABYLON.StandardMaterial('lmm'+inst.id,scene);
-    mat.specularColor=new BABYLON.Color3(0.05,0.05,0.05);mat.backFaceCulling=true;mat.useVertexColors=true;mesh.material=mat;
+    mat.specularColor=new BABYLON.Color3(0.05,0.05,0.05);mat.backFaceCulling=true;mat.useVertexColors=true;if(window.BloxdTextures)BloxdTextures.install(mat);mesh.material=mat;
     const group=new BABYLON.TransformNode('lg'+inst.id,scene);mesh.parent=group;
     _enqueueMeshBuild(mesh, blocks, () => col);
     return group;

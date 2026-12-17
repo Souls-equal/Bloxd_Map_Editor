@@ -325,7 +325,7 @@ function startPreviewBuild(result) {
         return a[((x & 31) << 10) + ((y & 31) << 5) + (z & 31)] !== 0;
     };
     const keys = Object.keys(grid.chunks);
-    buildJob = { grid, isSolid, keys, ki: 0, pos: [], nor: [], col: [], idx: [], base: 0, faces: 0, tooBig: false, done: false };
+    buildJob = { grid, isSolid, keys, ki: 0, pos: [], nor: [], col: [], ids: [], idx: [], base: 0, faces: 0, tooBig: false, done: false };
     // cadre caméra
     const cxm = grid.width / 2, cym = grid.height / 2, czm = grid.length / 2;
     camera.target.set(cxm, cym, czm);
@@ -395,7 +395,7 @@ function processBuildJob() {
                 if (j.isSolid(x + f.d[0], y + f.d[1], z + f.d[2])) continue;
                 if (j.faces >= FACE_CAP) { j.tooBig = true; j.done = true; finalizeMesh(j); return; }
                 const P = j.pos, N = j.nor, C = j.col, I = j.idx, b = j.base;
-                for (const corner of f.c) { P.push(x + corner[0], y + corner[1], z + corner[2]); N.push(f.n[0], f.n[1], f.n[2]); C.push(col[0], col[1], col[2], col[3]); }
+                for (const corner of f.c) { P.push(x + corner[0], y + corner[1], z + corner[2]); N.push(f.n[0], f.n[1], f.n[2]); C.push(col[0], col[1], col[2], col[3]); j.ids.push(id); }
                 I.push(b, b + 1, b + 2, b, b + 2, b + 3);
                 j.base += 4; j.faces += 2;
             }
@@ -410,12 +410,15 @@ function finalizeMesh(j) {
     const mesh = new BABYLON.Mesh('preview', scene);
     const vd = new BABYLON.VertexData();
     vd.positions = j.pos; vd.normals = j.nor; vd.colors = j.col; vd.indices = j.idx;
+    const textureNormals = j.nor.slice();
     BABYLON.VertexData.ComputeNormals(vd.positions, vd.indices, vd.normals);
     vd.applyToMesh(mesh);
+    if(window.BloxdTextures)BloxdTextures.apply(mesh,{positions:vd.positions,normals:textureNormals,colors:vd.colors},j.ids);
     const mat = new BABYLON.StandardMaterial('m', scene);
     mat.specularColor = new BABYLON.Color3(0.04, 0.04, 0.04);
     mat.backFaceCulling = false;
     mat.useVertexColors = true;      // comme le Schem Splitter
+    if(window.BloxdTextures)BloxdTextures.install(mat);
     mesh.material = mat;
     previewMesh = mesh;
     if (j.tooBig) consoleWarn(t('preview_too_big'));
