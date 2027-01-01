@@ -282,6 +282,9 @@
                             <button class="tool-btn" id="tool-box" data-i18n="toolBox" data-i18n-title="toolBoxTitle" title="Poser un pavé (plateau) de terrain">
                                 <i class="fas fa-cube"></i><span>Pavé</span>
                             </button>
+                            <button class="tool-btn" id="tool-schem" data-i18n="toolSchem" data-i18n-title="toolSchemTitle" title="Disperser plusieurs schematics (arbres, maisons, rochers)">
+                                <i class="fas fa-tree"></i><span>Schematics</span>
+                            </button>
                         </div>
                     </div>
 
@@ -316,6 +319,29 @@
                                 <span data-i18n="labelStampBiome">Appliquer aussi le biome sélectionné</span>
                             </label>
                         </div>
+                    </div>
+
+                    <!-- PARAMÈTRES DU BRUSH SCHEMATICS (arbres, maisons, rochers) -->
+                    <div class="form-section" id="schem-params" style="display: none; background: rgba(74, 222, 128, 0.06); border: 1px solid #4ade80; border-radius: 2px; padding: 12px;">
+                        <div class="section-title" style="color: #4ade80;"><i class="fas fa-tree"></i> <span data-i18n="secSchemBrush">Brush Schematics</span></div>
+                        <button type="button" class="btn btn-secondary" id="btn-open-schem-library" style="width: 100%; margin-bottom: 8px;" data-i18n="btnOpenSchemLibrary">Choisir des schematics</button>
+                        <div id="schem-selection-summary" style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">Aucun schematic sélectionné</div>
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="labelSchemCount">Schematics par passage</span> <span class="val-badge" id="val-schem-count">12</span></label>
+                            <input type="range" id="schem-count" min="1" max="40" value="12">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><span data-i18n="labelSchemSpacing">Espacement minimum (blocs)</span> <span class="val-badge" id="val-schem-spacing">14</span></label>
+                            <input type="range" id="schem-spacing" min="2" max="128" value="14">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; color: var(--text-muted);">
+                                <input type="checkbox" id="schem-random-rotation" checked>
+                                <span data-i18n="labelSchemRotation">Rotation aléatoire</span>
+                            </label>
+                        </div>
+                        <button type="button" class="btn btn-secondary" id="btn-clear-schem-selection" style="width: 100%; margin-top: 10px; padding: 6px; font-size: 0.78rem;">Effacer la sélection</button>
+                        <p style="color: var(--text-muted); font-size: 0.75rem; margin: 8px 0 0;" data-i18n="schemBrushHint">Clique ou glisse sur la carte pour semer les schematics sélectionnés.</p>
                     </div>
 
                     <div class="form-section">
@@ -546,7 +572,10 @@
     <script defer src="terrain_editor_babylon.min.js"></script>
     <!-- Code propre de l'éditeur -->
     <script defer src="block_colors.js?v=texture-averages-1"></script>
-    <script defer src="terrain_editor.js?v=texture-averages-1"></script>
+    <script defer src="generated/voxel.js"></script>
+    <script defer src="schem_placer-preview.js"></script>
+    <script defer src="terrain_editor.js?v=schem-brush-1"></script>
+    <script defer src="terrain-schem-brush.js?v=1"></script>
     <script defer src="sidebar_collapse.js"></script>
     <script defer src="welcome.js"></script>
     <script defer src="app-cache.js"></script>

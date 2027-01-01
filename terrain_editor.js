@@ -2981,7 +2981,10 @@ if __name__ == "__main__":
         // PAS les bornes théoriques minHeight/maxHeight de la config (qui gonflaient
         // artificiellement le nombre de chunks Y à exporter, la plupart vides).
         const yLo = Math.min(minTopY, this.config.baseY, this.config.seaLevel);
-        const yHi = Math.max(maxTopY, this.config.seaLevel);
+        // Les schematics posés par le brush peuvent dépasser le relief (arbres,
+        // toits, etc.). Élargir le cadre vertical avant de créer les chunks.
+        const schematicMaxY = this.getSchematicExportMaxY ? this.getSchematicExportMaxY() : -Infinity;
+        const yHi = Math.max(maxTopY, this.config.seaLevel, schematicMaxY);
 
         // FIX ERREUR 400 : comme posX/posZ, le champ posY du header DOIT rester à 0,
         // sinon le serveur Bloxd rejette le fichier (HTTP 400). On écrit donc toujours
@@ -3068,6 +3071,30 @@ if __name__ == "__main__":
                                         blocks[idx] = terrBid;
                                         hasBlocks = true;
                                     }
+                                }
+                            }
+                        }
+
+                        // Fusion de la couche sparse des schematics posés par le
+                        // brush. Seuls les blocs non-air sont écrits : l'air d'un
+                        // arbre ne doit jamais effacer le terrain sous lui.
+                        if (this.getSchematicExportChunk) {
+                            const schematicChunk = this.getSchematicExportChunk(tx, cy, tz);
+                            if (schematicChunk) {
+                                for (let idx = 0; idx < schematicChunk.length; idx++) {
+                                    const schematicId = schematicChunk[idx];
+                                    if (!schematicId) continue;
+                                    const lx = idx >> 10, ly = (idx >> 5) & 31, lz = idx & 31;
+                                    const wx = worldX0 + lx, wz = worldZ0 + lz;
+                                    if (wx >= exportSizeX || wz >= exportSizeZ) continue;
+                                    if (this.shapeMask && this.currentGridMeta) {
+                                        const m = this.currentGridMeta;
+                                        const gx = Math.floor((wx - halfWorldX - m.startWorldX) / m.stepX);
+                                        const gz = Math.floor((wz - halfWorldZ - m.startWorldZ) / m.stepZ);
+                                        if (!this.isInShape(gx, gz)) continue;
+                                    }
+                                    blocks[idx] = schematicId;
+                                    hasBlocks = true;
                                 }
                             }
                         }
@@ -3619,6 +3646,10 @@ class Map2D {
         // par-dessus la vraie résolution 1:1, chunk par chunk, uniquement pour
         // les chunks présents à l'écran (calcul à la demande + cache LRU).
         this.renderDetailChunks(ctx, resX, resZ);
+
+        // Les schematics sont une couche sparse au-dessus du terrain (y compris
+        // lorsque les chunks de détail ne sont pas visibles à ce zoom).
+        if (typeof this.renderSchematicOverlay === 'function') this.renderSchematicOverlay(ctx);
 
         // Contour de toute la carte
         ctx.strokeStyle = '#38bdf8';
@@ -4278,6 +4309,12 @@ class Map3D {
         });
 
         const handleDown = (e) => {
+            // Modern browsers emit pointerdown followed by a compatibility
+            // mousedown for the same gesture. Without this guard a schematic
+            // click would save two undo entries and stamp twice.
+            const downAt = Date.now();
+            if (e.type === 'mousedown' && this._lastPointerDownAt && downAt - this._lastPointerDownAt < 250) return;
+            if (e.type === 'pointerdown') this._lastPointerDownAt = downAt;
             if (e.button === 0 && window.map2dInstance && window.map2dInstance.activeTab === 'editor' && !e.shiftKey && !e.ctrlKey) {
                 // La caméra est déjà « muette » en mode éditeur (updateControlsMode :
                 // buttons = []) ; on stoppe quand même la propagation par sécurité
@@ -6623,6 +6660,7 @@ class UIManager {
         if (btnReset) btnReset.addEventListener('click', () => {
             if (this.generator && typeof this.generator.saveStateForUndo === 'function') this.generator.saveStateForUndo();
             if (this.generator.customEdits) this.generator.customEdits.clear();
+            if (this.generator.restoreSchematicPlacements) this.generator.restoreSchematicPlacements([]);
             this.generator.generateGrid(false);
             this.map2d.render();
             this.map3d.updateTerrain();
@@ -6655,7 +6693,9 @@ class UIManager {
                 name: name,
                 config: JSON.parse(JSON.stringify(this.generator.config)),
                 biomes: JSON.parse(JSON.stringify(this.generator.biomes)),
-                customEdits: this.generator.getSerializedCustomEdits()
+                customEdits: this.generator.getSerializedCustomEdits(),
+                schematicPlacements: this.generator.getSerializedSchematicPlacements
+                    ? this.generator.getSerializedSchematicPlacements() : []
             };
 
             // Save to localStorage
@@ -7108,6 +7148,9 @@ class UIManager {
                         const parsed = teParseBloxdschem(ev.target.result);
                         if (this.generator.saveStateForUndo) this.generator.saveStateForUndo();
                         const res = this.generator.importFromBloxdschemBlocks(parsed);
+                        // This command replaces the terrain, including the old
+                        // sparse object layer; undo can still restore it.
+                        if (this.generator.restoreSchematicPlacements) this.generator.restoreSchematicPlacements([]);
                         refreshAfterLoad();
                         if (!res || !res.columns) alert('Aucun bloc solide trouvé dans ce fichier.');
                     } catch (err) {
@@ -7506,10 +7549,13 @@ class ZoneManager {
     saveCurrent() {
         const z = this.zones[this.activeIdx];
         if (!z) return;
+        const schematicPlacements = this.gen.getSerializedSchematicPlacements
+            ? this.gen.getSerializedSchematicPlacements() : [];
         z.state = {
             config: JSON.parse(JSON.stringify(this.gen.config)),
             customEdits: this.gen.getSerializedCustomEdits(),
-            biomeRules: this.gen.getSerializedBiomeRules()
+            biomeRules: this.gen.getSerializedBiomeRules(),
+            schematicPlacements
         };
         z.worldSizeX = this.gen.config.worldSizeX;
         z.worldSizeZ = this.gen.config.worldSizeZ;
@@ -7536,6 +7582,7 @@ class ZoneManager {
             this.gen.redoStack = [];
             this.gen.initPermutationTable(z.seed);
             this.gen.generateGrid(false);
+            if (this.gen.restoreSchematicPlacements) this.gen.restoreSchematicPlacements([]);
         }
         // Rafraîchir les vues
         if (this.ui) this.ui.syncUIWithConfig();
@@ -7581,6 +7628,7 @@ class ZoneManager {
         this.gen.redoStack = [];
         this.gen.initPermutationTable(z.seed);
         this.gen.generateGrid(false);
+        if (this.gen.restoreSchematicPlacements) this.gen.restoreSchematicPlacements([]);
         if (this.ui) this.ui.syncUIWithConfig();
         if (this.map2d) this.map2d.render();
         if (this.map3d) this.map3d.updateTerrain();
@@ -7611,6 +7659,7 @@ class ZoneManager {
             this.gen.redoStack = [];
             this.gen.initPermutationTable(z.seed);
             this.gen.generateGrid(false);
+            if (this.gen.restoreSchematicPlacements) this.gen.restoreSchematicPlacements([]);
         }
         if (this.ui) this.ui.syncUIWithConfig();
         if (this.map2d) this.map2d.render();
@@ -7643,6 +7692,7 @@ class ZoneManager {
                 this.gen.customEdits = new Map();
                 this.gen.initPermutationTable(z.seed);
                 this.gen.generateGrid(false);
+                if (this.gen.restoreSchematicPlacements) this.gen.restoreSchematicPlacements([]);
             }
             const bytes = exportFn();
             results.push({ zone: z, bytes, offset: { x: z.offsetX, z: z.offsetZ } });
@@ -7651,6 +7701,8 @@ class ZoneManager {
         const active = this.zones[this.activeIdx];
         if (active.state) {
             this.gen.restoreSnapshot(active.state);
+        } else if (this.gen.restoreSchematicPlacements) {
+            this.gen.restoreSchematicPlacements([]);
         }
         return results;
     }
@@ -7695,6 +7747,7 @@ class ZoneManager {
             this.gen.customEdits = new Map();
             this.gen.initPermutationTable(z.seed);
             this.gen.generateGrid(false);
+            if (this.gen.restoreSchematicPlacements) this.gen.restoreSchematicPlacements([]);
         }
         if (this.ui) this.ui.syncUIWithConfig();
         if (this.map2d) this.map2d.render();
@@ -7868,9 +7921,11 @@ function initApp() {
         const zoneManager = new window.ZoneManager(generator, map2d, map3d, ui);
         window.zoneManager = zoneManager;
 
-        // Synchronisation initiale et premier affichage
+        // Synchronisation initiale et premier affichage. Recadrer la carte dès
+        // sa création évite de laisser la grille 256×256 dans le coin supérieur
+        // gauche au lieu d'occuper la vue disponible.
         ui.syncUIWithConfig();
-        map2d.render();
+        map2d.resetView();
         map3d.updateTerrain();
         ui.updateStatsBar();
 
