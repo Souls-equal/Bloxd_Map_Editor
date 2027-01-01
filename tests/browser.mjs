@@ -90,6 +90,27 @@ try {
         const undo=g.undo(),afterUndo=g.grid[8][8].height,redo=g.redo(),afterRedo=g.grid[8][8].height;
         return {before,raised,undo,afterUndo,redo,afterRedo};
       });assert.ok(terrain.raised>terrain.before);assert.equal(terrain.afterUndo,terrain.before);assert.equal(terrain.afterRedo,terrain.raised);report.push({entry,terrain});
+      // On short viewports the grid used to compress auto rows to the card
+      // borders, hiding both the preview and the card information.
+      await page.setViewportSize({width:1540,height:654});
+      await page.locator('#tab-btn-editor').click();
+      await page.locator('#tool-schem').click();
+      await page.locator('.schem-library-search').fill('tree001');
+      await page.waitForFunction(()=>document.querySelectorAll('.schem-card').length===1);
+      await page.waitForFunction(()=>{const canvas=document.querySelector('.schem-card-preview canvas');return canvas&&getComputedStyle(canvas).display==='block';});
+      const library=await page.evaluate(()=>{
+        const card=document.querySelector('.schem-card'),canvas=card.querySelector('canvas');
+        const height=selector=>card.querySelector(selector).getBoundingClientRect().height;
+        const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+        let nontransparent=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i])nontransparent++;
+        return {cardHeight:card.getBoundingClientRect().height,previewHeight:height('.schem-card-preview'),infoHeight:height('.schem-card-info'),nontransparent};
+      });
+      assert.ok(library.cardHeight>=library.previewHeight+library.infoHeight,'schematic cards must not be clipped to their borders');
+      assert.ok(library.nontransparent>0,'schematic preview must contain rendered pixels');
+      await page.locator('.schem-card').click();
+      assert.equal(await page.locator('.schem-card.selected').count(),1);
+      assert.ok(await page.locator('.schem-card.selected canvas').isVisible(),'selected schematic preview stays visible');
+      report.push({entry,schematicLibraryLayout:library,selectedPreviewRetained:true});
     } else report.push({entry,boot:true});
     assert.deepEqual(errors,[],entry+' JavaScript errors');
     assert.deepEqual(failed,[],entry+' failed local resources');

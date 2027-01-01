@@ -958,6 +958,9 @@ input[type=range]::-webkit-slider-thumb {
 .schem-library-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    /* Keep each card at its content height when the modal is height-constrained.
+       Otherwise auto rows can shrink to the card borders and hide the preview. */
+    grid-auto-rows: max-content;
     gap: 10px;
     max-height: 52vh;
     overflow-y: auto;
